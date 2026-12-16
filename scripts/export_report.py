@@ -119,7 +119,10 @@ def main():
                     ]
                 )
             )
-            story.extend([table, Spacer(1, 8)])
+            if rows[0][0].getPlainText() == "Pillar":
+                story.append(KeepTogether([table, Spacer(1, 8)]))
+            else:
+                story.extend([table, Spacer(1, 8)])
             continue
         if line.startswith("# "):
             story.extend(

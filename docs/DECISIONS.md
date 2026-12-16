@@ -1,6 +1,6 @@
 # Architecture Decision Records
 
-Status: keputusan desain di dalam kode; belum divalidasi melalui deployment AWS.
+Status: diterapkan pada AWS Academy; bukti dan batas pengujian dijelaskan dalam REPORT.md.
 
 ## ADR-001: AWS Academy dan role bawaan
 
@@ -33,8 +33,9 @@ Konteks: tugas memerlukan Kubernetes lintas zone; managed control plane menambah
 Keputusan: satu server dan dua agent pada tiga VM, aplikasi minimal dua replika dan HPA 60%.
 Alternatif: EKS, autoscaled agents, atau tiga server dengan embedded etcd.
 Konsekuensi: pod dapat bertambah dari dua ke enam; node tidak otomatis bertambah.
-Kapasitas awal tiga VM ber-RAM 2 GiB, dengan permintaan aplikasi 100m CPU/128 MiB per pod.
-Prometheus/Grafana bersaing untuk kapasitas; resource requests dan hasil load test menentukan rightsizing.
+Kapasitas awal tiga VM ber-RAM 2 GiB. Server kemudian menjadi t3.medium 4 GiB setelah
+monitoring dan control plane mengalami contention. Agent tetap t3.small 2 GiB.
+Permintaan aplikasi 100m CPU/128 MiB per pod. Pengukuran menunjukkan HPA 2 ke 6 lalu kembali 2.
 Kegagalan server kontrol menghentikan penjadwalan baru walaupun pod yang sudah berjalan dapat tetap melayani.
 Drill zone B membuktikan skenario yang didukung, bukan toleransi terhadap setiap kegagalan zone.
 
@@ -46,7 +47,8 @@ streaming replication, logical backup 10 menit, snapshot per jam dan retensi tuj
 `credcheck` menegakkan password di server; `admin` memiliki schema dan app_rw hanya DML.
 Alternatif: synchronous replication mengurangi kehilangan data tetapi dapat menahan write saat replica gagal.
 Konsekuensi: async replication dapat kehilangan transaksi yang belum direplikasi.
-RPO 15 menit dan RTO 30 menit merupakan target desain; pencapaian harus diukur melalui drill.
+RPO 15 menit dan RTO 30 menit merupakan target desain. Drill failover terukur 49,578 detik,
+0 baris hilang pada standby yang sudah menyusul; ini tidak menjamin RPO nol pada crash mendadak.
 Operator bertanggung jawab atas patching, failover, restore dan verifikasi backup.
 
 ## ADR-005: TLS lab dan secret pada runtime

@@ -1,0 +1,6 @@
+{
+  "requests": 2355,
+  "failures": 7,
+  "p95_ms": 703.0,
+  "samples": "evidence\\graceful-rollout.csv"
+}

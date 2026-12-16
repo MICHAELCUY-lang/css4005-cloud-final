@@ -1,0 +1,14 @@
+{
+  "checked_at": "2026-12-16T20:57:01.471756+00:00",
+  "method": "Redeploy previously scanned immutable image through the same release renderer",
+  "info": {
+    "app": "campus-library",
+    "owner": "MICHAEL BRYAN MANDEY (S26078853)",
+    "version": "4afc8bd074fd4b91bac8a28c3f0f20d2fd4389de",
+    "git_sha": "4afc8bd074fd4b91bac8a28c3f0f20d2fd4389de",
+    "hostname": "campus-app-5b7f6d955-k2j6r",
+    "db_engine": "postgresql",
+    "storage_backend": "s3",
+    "analytics": false
+  }
+}

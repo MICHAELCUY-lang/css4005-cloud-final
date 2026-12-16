@@ -1,201 +1,193 @@
 # CSS4005 Final Project Report
 
-**IMPLEMENTATION REPORT - VERIFICATION IN PROGRESS.**
-AWS resources and the three-node cluster were deployed. PostgreSQL asynchronous streaming,
-password settings and backup timers were verified. The application did not reach Ready:
-default pod CIDRs conflicted with the VPC. A tested fix is prepared but not applied because
-the Learner Lab session revoked its credentials. Failure drills and monitoring remain pending.
-Configuration was selected at the user's request; it is not an instructor-issued personal variant.
+**Operational implementation with measured evidence.** Campus Library runs on AWS Academy behind an HTTPS ALB. Tests below distinguish measured outcomes from design targets and untested scenarios. Configuration is a project selection requested by the student, not an instructor-issued personal variant.
 
 ## 0. Cover
 
 | Field | Value |
 |---|---|
-| Student | MICHAEL BRYAN MANDEY - S26078853 |
+| Student | MICHAEL BRYAN MANDEY, S26078853 |
 | Course / stream | CSS4005-ENG1 |
-| Track | AWS Academy Learner Lab |
-| Region / zones | us-east-1; first two available zones chosen by Terraform |
+| Platform | AWS Academy Learner Lab, us-east-1 |
+| Availability zones | us-east-1a and us-east-1b |
 | Repository | https://github.com/MICHAELCUY-lang/css4005-cloud-final |
-| Demo video | Not recorded |
-| Submission date | Not submitted |
+| Report date | 17 December 2026, local time; operational evidence uses UTC |
+| Demo | Live deployment retained; no demo video recorded |
 
 ## 1. Variant applied
 
-These are project choices rather than an official variant. Source: `config/project.json`.
+The student chose to skip the missing personal variant. Values below are explicit project choices in `config/project.json`. An official variant may change assessment eligibility and must be reconciled if the instructor supplies one.
 
-| Field | Chosen value | Implementation / live evidence |
+| Field | Chosen value | Implementation / evidence |
 |---|---|---|
-| theme | campus-library | APP_NAME in generated ConfigMap; live evidence pending |
-| resource_prefix | ci-bryan-final | Terraform tags, names and namespace |
-| vpc_cidr | 10.42.0.0/16 | Network module |
-| traffic_pattern | steady | HPA; fixed-node capacity plan in ADR-003 |
-| rpo | 15 min | Async replication, 10-minute logical backup; measured result pending |
-| rto | 30 min | Restore and failover drill pending |
-| monthly_budget_usd | 15 | Lab credit counter evidence pending; no AWS Budgets in lab |
-| db_engine | postgresql | Two VM roles in compute module and bootstrap |
-| clickhouse_required | no | No ClickHouse VM |
-| cluster | k3s-fixed-3-nodes | One server and two agents |
-| hpa_cpu_target | 60 | Generated HPA |
-| password_min_length | 14 | credcheck, app configuration, cloud password CI check |
-| password_require_symbol | yes | Same three enforcement paths |
-| alert_cpu_pct | 70 | CloudWatch CPU alarms |
-| alert_5xx_per_min | 10 | CloudWatch target 5xx alarm |
-| backup_retention_days | 7 | S3 lifecycle and snapshot cleanup |
+| theme / prefix | campus-library / ci-bryan-final | /info and AWS tags |
+| VPC | 10.42.0.0/16 | Six subnets, two zones |
+| traffic | steady | Measured HTTPS load and HPA samples |
+| RPO / RTO | 15 min / 30 min | Controlled failover: 49.578 s, zero observed lost rows |
+| monthly budget | USD 15 | Continuous deployment exceeds this target |
+| database | PostgreSQL, no ClickHouse | Separate primary and replica VMs |
+| cluster | k3s-fixed-3-nodes | One server, two agents |
+| HPA | CPU 60%, 2 to 6 replicas | Actual scale-up and scale-down recorded |
+| password | At least 14 characters, symbol required | credcheck and application configuration |
+| alerts | CPU 70%, target 5xx >10/min | CloudWatch alarms |
+| backup retention | 7 days | Object lifecycle and snapshot cleanup |
 
 ## 2. Architecture
 
 ### 2.1 Diagram
 
-See `README.md`. Capture deployed zone names and reconcile the diagram after apply.
+The diagram shows the application path and database replication. The ALB spans both public subnets. Private S3 gateway access, ECR, CloudWatch and SSM support the workload. Pod CIDR is `10.244.0.0/16`; service CIDR is `10.96.0.0/12`.
 
 ### 2.2 Shared responsibility
 
-AWS operates physical infrastructure, virtualization and managed service availability.
-The project owner manages guest OS patching, k3s, database installation and permissions,
-backup/restore, replication, network policies, secrets, application deployments and costs.
-Self-hosting PostgreSQL keeps backup validation, patching and failover under the owner's responsibility.
+AWS operates facilities, hardware, virtualization and managed service infrastructure. The project owner manages Linux patching, k3s, PostgreSQL, schema permissions, application releases, backup verification, network rules, secret rotation and cost. PostgreSQL runs outside Kubernetes as required. A managed database would reduce infrastructure administration, but recovery testing and data-access policy would still belong to the owner.
 
-### 2.3 Architecture Decision Records
+### 2.3 Architecture decisions
 
-Five records are in `docs/DECISIONS.md`: Learner Lab identity, single NAT, fixed k3s,
-self-hosted PostgreSQL, and TLS/runtime secrets.
+`docs/DECISIONS.md` records five decisions: Academy identities, one NAT across two zones, fixed three-node k3s, asynchronous self-hosted PostgreSQL, and lab TLS/runtime secrets. Alternatives and consequences accompany each decision. Single-control-plane, single-NAT and monitoring capacity limitations remain explicit.
 
 ## 3. Networking
 
-| Tier | Zone | CIDR | Default route |
+| Tier | us-east-1a CIDR | us-east-1b CIDR | Default route |
 |---|---|---|---|
-| public | A | 10.42.0.0/24 | Internet gateway |
-| public | B | 10.42.1.0/24 | Internet gateway |
-| app | A | 10.42.10.0/24 | One NAT in A |
-| app | B | 10.42.11.0/24 | One NAT in A |
-| db | A | 10.42.20.0/24 | One NAT in A |
-| db | B | 10.42.21.0/24 | One NAT in A |
+| public | 10.42.0.0/24 | 10.42.1.0/24 | Internet gateway |
+| app | 10.42.10.0/24 | 10.42.11.0/24 | NAT in zone A |
+| database | 10.42.20.0/24 | 10.42.21.0/24 | NAT in zone A |
 
-Security-group references permit internet 80/443 only at the ALB, ALB-to-app port 80,
-cluster-private 6443/10250/8472, app-to-DB 5432, and DB-to-DB replication 5432.
-DB NACL permits database connections from private tier CIDRs plus ephemeral return TCP traffic.
-The security group remains the narrower stateful layer. External DB reachability test: pending.
+Only the ALB accepts internet 80/443. HTTP redirects to HTTPS. Security-group references permit ALB-to-node 80, cluster-private control/kubelet/overlay traffic, app-to-DB 5432 and DB replication 5432. Database NACLs add subnet filtering and ephemeral return ports. All five permanent VMs have private addresses only and use SSM instead of inbound SSH.
 
-## 4. Compute, Linux and the Kubernetes cluster
+A temporary no-ingress VM in the public subnet attempted TCP 5432 to both database private IPs. Both attempts failed. The VM and its security group were removed afterward. Evidence: `evidence/public-db-isolation.json`. This verifies the tested source tier; it does not substitute for auditing every future network change.
 
-Launch templates and cloud-init are in `infra/modules/compute` and `infra/cloud-init.yaml.tftpl`.
-Boot uses instance-role access to SSM; no password value is embedded in user data.
-SSM replaces public SSH. Database and app run under postgres and UID 10001 respectively;
-k3s and provisioning require root. Automatic security updates are enabled.
+## 4. Compute, Linux and Kubernetes
 
-Manifests contain two replicas, CPU/memory requests/limits, startup/liveness/readiness probes,
-zone spread preferences, ConfigMap, runtime Secret, HPA and disruption budget.
-Images use git SHA tags. Node placement across us-east-1a and us-east-1b was verified in
-`evidence/cloud-configuration.json`. The corrected pod/service ranges are 10.244.0.0/16
-and 10.96.0.0/12; non-overlap is tested. The cluster must be rebuilt with these ranges
-before rolling update, rollback and failure drills.
+Terraform launch templates provision Ubuntu 22.04 with cloud-init. The cluster has one t3.medium server (4 GiB) and two t3.small agents (2 GiB each). Two t3.micro VMs host PostgreSQL. Automatic security updates are enabled. App processes use UID 10001, a read-only root filesystem, dropped capabilities, seccomp RuntimeDefault and no service-account token. Kubernetes provisioning and database administration require privileged host access.
 
-## 5. Load balancing and auto scaling
+The server initially had 2 GiB. Monitoring and control-plane contention justified resizing it to 4 GiB. A maintenance request recording captured 66 failures out of 519 requests during that recovery. A later Terraform metadata refresh restarted four VMs and interrupted a CI attempt. Lifecycle rules now ignore inherited instance user-data and launch-template version drift, and the final plan reported no changes. These maintenance effects are separate from the release test.
 
-ALB covers both public subnets and forwards to Traefik on private nodes, with /readyz checks.
-HTTP redirects to HTTPS using a self-signed lab certificate. HPA ranges from two to six pods.
-Node count is fixed; capacity limits and the control-plane single point of failure are in ADR-003.
-Run `scripts/load_test.py` and collect actual graphs, scaling and self-healing evidence: pending.
+The first k3s pod range overlapped the VPC. Rebuilding the three cluster nodes with 10.244.0.0/16 fixed routing; regression tests reject overlapping ranges. Database disks were preserved. This is a measured cluster repair, not evidence of a complete clean destroy/apply of every resource.
+
+The app has two baseline replicas, requests of 100m CPU/128 MiB, limits of 500m/512 MiB, startup/liveness/readiness probes and a PDB with minAvailable 1. Readiness checks database and storage. Zone-spread preferences allow degraded operation when capacity fails. Traefik has two replicas with required zone anti-affinity and a rollout policy allowing one unavailable ingress replica. A pod preStop delay lets endpoint removal propagate before uvicorn shuts down.
+
+## 5. Load balancing and autoscaling
+
+ALB health checks `/readyz` on private nodes. TLS uses a lab self-signed certificate imported into ACM. Automated tests validate the exported public certificate explicitly. Browsers require certificate trust handling. A production deployment needs a domain and trusted certificate.
+
+The 180-second test used 64 concurrent workers with a target rate of 200 requests/second. The generator completed 17,478 requests, with 1 failure (0.0057%) and overall p95 latency 969 ms. The achieved throughput was below the configured target; client/network latency and concurrency constrain this closed-loop generator. This test does not establish sustained production capacity or an SLA.
+
+![Measured throughput, latency and errors from the HTTPS load test](evidence/figures/load-test.png)
+
+Forty-one HPA observations show desired replicas rising from 2 to 6 and ready replicas following, then returning to 2 after load ceased and the scale-down stabilization interval elapsed. Nodes remain fixed, so HPA cannot add host capacity.
+
+![Ready and desired replicas measured during scaling and stabilization](evidence/figures/hpa-scaling.png)
 
 ## 6. Storage
 
-Files and backups use separate S3 buckets with public access blocked, AES256 encryption,
-versioning, TLS-only policy and lifecycle rules. Signed attachment URLs expire after 60 seconds.
-Database data uses encrypted 16 GiB disks separate from encrypted OS disks.
-Snapshots are scheduled hourly with seven-day project-scoped retention.
-Versioning, encryption, public-access settings and lifecycle were read back from AWS in
-`evidence/cloud-configuration.json`. Live URL-expiry and snapshot evidence: pending.
+Separate files and backup buckets enforce block-public-access, AES256 encryption, versioning, TLS-only access and lifecycle retention. Files use a 60-second signed URL. The live attachment test observed redirect 307, immediate object retrieval 200 and expired retrieval 403. Signed URLs and credential values were excluded from evidence.
+
+Five encrypted 12 GiB OS disks and two encrypted 16 GiB database disks separate data from root filesystems. Logical backups run every ten minutes and upload to S3. Snapshot timers run hourly and retain project-tagged snapshots for seven days. Read-back settings and snapshot metadata appear in cloud evidence.
 
 ## 7. Self-hosted database
 
-Ubuntu PostgreSQL 14 is configured as primary and streaming replica on separate private VM subnets.
-`admin` owns the schema; `app_rw` has DML and sequence access; `app_ro` has SELECT.
-The app does not create schema in cloud deployment. credcheck enforces password length and character rules.
-Logical backups use pg_dump every ten minutes and S3 upload; snapshots run hourly.
+PostgreSQL 14 uses asynchronous streaming between two private VM data disks. `admin` owns the schema, `app_rw` has DML/sequence access and `app_ro` has SELECT. Cloud deployment disables automatic schema creation by the application. Live negative tests rejected app_rw CREATE TABLE, app_ro INSERT and a weak login password. credcheck reports minimum length 14 and at least one special character.
 
-Streaming replication, replica recovery mode, minimum password length 14, one required symbol,
-and three systemd timers were verified on AWS. Restore timing, denied-role actions,
-weak-password rejection and measured failover RPO/RTO still need real-cloud tests.
+A logical dump restored into a fresh database in **0.474 seconds**, preserving the test marker and the source row count at that point. Logical backup upload and encrypted snapshot creation also passed. This tiny test database does not predict restore time for a larger dataset.
 
-| Responsibility | This self-hosted design | Managed RDS alternative |
+The failover drill checked a caught-up replica, fenced the old primary, promoted the standby, changed the app endpoint and waited for public readiness. Recovery took **49.578 seconds**, below the 1,800-second target. All three rows and the restore marker survived. The observed row loss was zero in this controlled test. Asynchronous replication still permits loss of transactions that have not reached the replica; zero-loss failover is not guaranteed.
+
+Both data directories were preserved before rejoining from fresh base backups. Failback restored primary 10.42.20.10 and replica 10.42.21.10, with one streaming standby and matching row counts. Evidence: `evidence/database-verification.json` and `evidence/db-failover.json`.
+
+| Responsibility | Self-hosted implementation | Managed database alternative |
 |---|---|---|
-| Backups | Owner schedules and verifies scripts/snapshots | Service automates configured backups; owner still tests recovery |
-| Patching | Owner patches OS, database and extensions | Service manages infrastructure and supported DB maintenance |
-| Failover | Operator promotes replica and changes endpoint | Configured multi-AZ service can automate failover |
-| Monitoring | Owner installs agents and configures alarms | Built-in service metrics plus owner-defined alerts |
-| Cost and effort | VMs/disks plus significant operator time | Managed-service charges, with less infrastructure operation |
-
-The assignment requires self-hosting. A real organization should compare measured workload cost,
-availability needs and staffing before choosing a managed database.
+| Backup and recovery | Owner schedules dumps/snapshots and tests restore | Service automates configured backups; owner tests recovery |
+| Patching | Owner patches OS, engine and extension | Service handles supported infrastructure/engine maintenance |
+| Failover | Operator fences, promotes and changes endpoint | Configured multi-AZ service can automate failover |
+| Monitoring | Owner installs agents and metrics | Service provides native metrics; owner configures alerts |
+| Cost | VM/storage charges plus operating effort | Service charges with reduced infrastructure administration |
 
 ## 8. Identity and secrets
 
-Learner Lab forces LabInstanceProfile rather than newly scoped roles. This is a documented least-privilege gap.
-An ideal app policy is in `docs/ideal-app-policy.json`; it is explanatory and is not attached in the lab.
-SSM SecureString stores generated passwords, app key, cluster join token and Grafana password.
-The deployment fetches secrets at runtime; app files use mode 0400 and k3s secret encryption is enabled.
-Terraform state remains sensitive despite redaction and gitignore. Rotation plan: ADR-005.
-Git-history and image secret scans passed in the completed GitHub CI run recorded below.
+Academy supplies voclabs and LabInstanceProfile. Its permissions exceed application needs, which remains an accepted lab restriction. `docs/ideal-app-policy.json` documents the narrower production policy and is not attached to the lab profile. IMDSv2 is required.
+
+Generated secrets live in SSM SecureString. Instance-role access fetches them at boot or deployment; they do not appear in user data, Git or the image. Kubernetes secret encryption is enabled. An init container copies app secrets into memory-backed storage owned by UID 10001 with mode 0400. Terraform state and local plan files remain sensitive and are ignored by Git. Rotation procedure: create replacement credentials with equivalent grants, update SSM, roll out and verify new connections, then revoke the old account.
 
 ## 9. Containers and CI/CD
 
-Dockerfile retains the upstream multi-stage build and non-root runtime.
-CI defines lint, tests, Terraform validation/mock tests, gitleaks, Trivy image/IaC scans,
-and an optional self-hosted deploy job using the instance profile.
-CI passed at https://github.com/MICHAELCUY-lang/css4005-cloud-final/actions/runs/49850513394.
-This covers tests, Terraform validation/mock tests, gitleaks, image build, Trivy image and IaC checks.
-An earlier run failed because gitignore excluded the secrets module; the root-only ignore rule fixed it.
-The image tagged 4afc8bd074fd4b91bac8a28c3f0f20d2fd4389de was scanned and pushed to ECR.
-Deployment timed out because of the pod-network conflict. The user approved a dedicated runner,
-but registration could not proceed after the lab session revoked credentials.
-Deploy-on-main remains disabled until the runner and repository variables exist. Rollback is pending.
+The upstream multi-stage Dockerfile retains only runtime dependencies and application code under a non-root user. The Python base image uses a digest-pinned public ECR mirror. Official GHCR Gitleaks and public ECR Trivy mirrors avoid the Docker Hub authentication/rate-limit failures observed during implementation.
 
-## 10. Security checks - findings table
+Push to main runs Ruff, 28 pytest cases, Terraform formatting/validation and one mocked topology test, a complete-history secret scan, image build, CRITICAL image vulnerability scan and CRITICAL IaC scan. A repository-specific runner on agent A uses the lab instance profile to build/scan/push an immutable git-SHA image to ECR and waits for Kubernetes rollout readiness. The student explicitly approved this runner. No permanent cloud access key is stored in GitHub.
 
-| Check | Finding | Severity | Status |
+Run 49898236707 completed all four jobs successfully after a maintenance-interrupted attempt was rerun. URL: https://github.com/MICHAELCUY-lang/css4005-cloud-final/actions/runs/49898236707. `evidence/ci-success.json` records job timestamps and commit 5b02ca5c05145149a80e5289d5a8222c3360f85b.
+
+The initial release observation recorded **8 failures from 278 requests** in a 60-second interval covering rollout. A preStop endpoint-propagation delay was added afterward. The full 15-minute recording also spans maintenance and database drills and must not be cited as a release-only result. Subsequent release and rollback observations are recorded separately in the evidence index.
+
+## 10. Security findings
+
+| Check | Finding | Severity | Outcome |
 |---|---|---|---|
-| App DB privileges | Template app initialized schema as app_rw | Medium | Cloud mode disables DDL; actual denied-action evidence pending |
-| Password configuration | Template required symbols unconditionally | Medium | Symbol requirement now configurable and tested |
-| Attachment delivery | Template proxied downloads through app | Requirement gap | S3 presigned redirect implemented; expiry evidence pending |
-| IAM | LabRole has more access than an app needs | Medium | Accepted lab restriction; ideal policy documented |
-| TLS trust | Self-signed lab certificate | Medium | Accepted lab choice; verified domain/cert needed for public deployment |
-| Control plane/NAT | Single failure points in zone A | Availability limitation | Documented; drill supports zone B failure only |
-| gitleaks / Trivy | Completed CI checks passed | No blocking finding | CI run 49850513394; one synthetic test fixture is specifically excluded |
-| Network / storage review | Bucket settings read back; live network denial tests pending | Pending | Complete end-to-end checks after the session resumes |
+| DB privilege | Upstream app initialized schema with app_rw | Medium | Cloud schema initialization disabled; live denied-action tests pass |
+| Password | Symbols were not configurable in upstream app | Medium | Configurable policy plus server credcheck enforcement |
+| Signed files | App proxy did not demonstrate expiry | Requirement gap | S3 redirect and 200-to-403 expiry verified |
+| Network | Public-tier access to DB must fail | High if exposed | Both TCP tests blocked; probe resources removed |
+| IAM | Lab profile broader than ideal policy | Medium | Documented lab limitation |
+| TLS | Lab certificate is self-signed | Medium | Explicit CA validation for tests; public trust remains a limitation |
+| Availability | Single control plane and NAT in zone A | Material limitation | No claim of full zone-A tolerance |
+| Release | Eight transient failed requests observed | Reliability issue | Added graceful endpoint-propagation delay; repeat observation retained |
+| Secret/image/IaC scans | CI passed CRITICAL gates | No blocking result at tested commit | Historical synthetic URL fixture excluded by exact fingerprint only |
+
+Scans are point-in-time checks, not proof that all lower-severity findings or all possible attacks are absent. The cloud DB and object-storage checks complement the scanners.
 
 ## 11. Infrastructure as Code
 
-Modules: network, compute (including external database), storage, secrets and monitoring.
-Provider selections are locked in `.terraform.lock.hcl`. State and plan files are ignored by Git.
-Terraform validate and one mocked topology test passed locally. AWS resources were provisioned after
-the documented Learner Lab adjustments; a clean destroy/apply rebuild has not yet been measured.
-Timed destroy/apply rebuild: pending.
+Modules cover network, compute, storage, secrets and monitoring. Provider versions are locked. State and plans stay local and outside the public repository. Terraform validation and mocked topology tests pass. The final read-back plan reported no changes after lifecycle correction.
+
+An Academy service policy denies GetBucketObjectLockConfiguration, called by the provider during bucket refresh. The implementation keeps the policy intact: a narrowly scoped helper handles bucket create/head/tag/delete-empty, while native Terraform resources manage encryption, versioning, public block, lifecycle and TLS-only policy. Ownership and project tags guard destructive helper actions. Non-empty buckets require explicit cleanup.
+
+A full clean destroy/apply timing remains unmeasured. Rebuilding all three k3s nodes while preserving the database demonstrated the cluster-repair path, but does not satisfy a separate full-environment rebuild measurement. `docs/RUNBOOK.md` gives the reproducible apply and teardown procedures.
 
 ## 12. Monitoring and logging
 
-CloudWatch definitions cover ALB traffic, errors and p95 latency, CPU alarms for all five VMs,
-unhealthy targets, centralized app/DB logs and a request_id query.
-Agents send host memory/disk metrics and the DB timer sends connections/lag/disk metrics.
-The private Prometheus/Grafana installer adds Kubernetes/node dashboards and app RED metrics.
-Dashboard screenshots, SNS delivery and one firing/resolving alert: pending.
+CloudWatch centralizes app and PostgreSQL logs with seven-day retention. A real query returned JSON request events containing method, path, status, duration_ms and request_id. The saved request query supports tracing by a chosen ID. Host agents publish memory/disk metrics; database timers publish connections, disk usage and replication heartbeat lag.
+
+CloudWatch dashboards cover ALB requests/5xx/p95, VM CPU, host memory and database metrics. Eight alarms cover CPU on all five VMs plus target errors, p95 latency and unhealthy targets. Alarm and OK actions publish to the project SNS topic. No human email subscription has been configured, so SNS publication must not be described as confirmed email delivery.
+
+The private kube-prometheus-stack installation is deployed, with Prometheus scraping app endpoints and node metrics and Grafana reporting database health OK. Kubernetes dashboards and the campus RED dashboard are installed. Grafana/Prometheus are not publicly exposed. This small monitoring deployment is itself not highly available.
+
+The controlled alarm test uses an additional registered target on closed port 18080. It exercises real health-check metrics and removes only the injected target afterward. Firing, resolution and action history are retained in `evidence/alarm-drill.json` and `evidence/cloud-operations.json` when collection completes.
 
 ## 13. High availability, Well-Architected and cost
 
-Zone and database failure results: pending. Single server/NAT limitations must remain visible in the defense.
+The zone-B drill stops agent B and the standby DB VM while the zone-A primary remains active. It simulates failure of workload VMs, not physical loss of all AWS AZ services. Observations and external requests are in `evidence/zone-b-drill.json` and `evidence/zone-b-availability.csv`. The server control plane and NAT remain in zone A, so the design cannot claim symmetric zone-failure tolerance.
 
-- Operational excellence: infrastructure, deployment and backup procedures are code; live rebuild/drill evidence pending.
-- Security: private tiers, references between SGs, encrypted storage, runtime secrets and scans are specified.
-- Reliability: replica, backup schedules, pod replicas and probes are specified; actual recovery must be measured.
-- Performance efficiency: HPA and resource limits exist; rightsizing awaits load-test data.
-- Cost optimization: k3s instead of EKS, single NAT, S3 gateway endpoint, short retention and prompt teardown.
-- Sustainability: keep capacity small and avoid running the temporary platform after evidence collection.
+| Pillar | Implementation and trade-off |
+|---|---|
+| Operational excellence | Terraform, guarded SSM commands, CI gates and recorded recovery procedures; full clean rebuild timing still needed |
+| Security | Private tiers, runtime secrets, restricted containers, encrypted disks/buckets, SQL denials and scans; lab IAM and certificate trust remain gaps |
+| Reliability | Pod replicas, two ingress zones, standby DB and tested restore/failover; one control plane/NAT and manual DB promotion limit HA |
+| Performance efficiency | Measured HPA 2 to 6 and back; server resized from observed contention; fixed agents cap scaling |
+| Cost optimization | k3s avoids an EKS control-plane charge; one NAT, S3 gateway, short retention and teardown reduce cost |
+| Sustainability | Small DB VMs, demand-driven pod replicas and prompt shutdown/teardown reduce unused capacity |
 
-Pricing Calculator estimate, actual lab spend, available credit screenshot and teardown proof: pending.
-No claim is made that the platform can run continuously within USD 15/month.
+At published us-east-1 on-demand rates and 730 hours/month, the baseline is **USD 143.505/month**, before LCU usage, transfer, S3/ECR, logs, snapshots, surplus T3 CPU credits and tax. One illustrative ALB LCU adds USD 5.84/month. This estimate assumes no Free Tier discount and is reconstructed from published prices, not an exported Pricing Calculator quote. It exceeds the chosen USD 15 continuous-month target. Academy credit supports limited lab operation, not an unlimited free deployment.
 
-## 14. Reflection
+| Baseline component | USD/month |
+|---|---|
+| One t3.medium control plane | 30.368 |
+| Two t3.small agents | 30.368 |
+| Two t3.micro database VMs | 15.184 |
+| One NAT gateway, hours only | 32.850 |
+| ALB, hours only | 16.425 |
+| Three public IPv4 addresses, assumed minimum | 10.950 |
+| 92 GiB gp3 | 7.360 |
+| Total before variable charges | 143.505 |
 
-The student's own hardest problem, learning and next steps must be written after hands-on operation.
-Sources: official assignment/rubric, upstream repository commit recorded in README, k3s/Kubernetes,
-AWS/Terraform documentation and credcheck. AI assisted implementation and local verification.
-The student must review and understand the source before defense.
+The Academy page showed **USD 30.10 used of USD 50**, leaving USD 19.90, during this session. This is cumulative account credit use and cannot all be attributed to this project. `evidence/cost-estimate.json` records the scope and rates. Sources: [AWS EC2 rightsizing price examples](https://docs.aws.amazon.com/prescriptive-guidance/latest/optimize-costs-microsoft-workloads/right-size-selection.html), [VPC pricing](https://aws.amazon.com/vpc/pricing/), [ALB pricing](https://aws.amazon.com/elasticloadbalancing/pricing/) and [AWS gp3 pricing example](https://docs.aws.amazon.com/prescriptive-guidance/latest/optimize-costs-microsoft-workloads/ebs-migrate-gp2-gp3.html).
+
+Keep the deployment only for the required demonstration period. After grading, remove the dedicated runner, empty only project buckets/ECR, destroy Terraform resources and delete project backup snapshots. Verify no project ALB, NAT/EIP, VM, volume, image or bucket remains. Teardown has not been executed; the live environment is retained for defense. Record the required demo first if tearing down before defense.
+
+## 14. Reflection and disclosure
+
+The most consequential implementation issue was the overlap between the original k3s pod range and the VPC. Separating address spaces resolved routing rather than weakening probes or network controls. Monitoring contention also demonstrated why instance sizing needs observed memory and readiness data. The metadata-triggered restart showed that an in-place Terraform update can still interrupt a service, and led to a lifecycle correction.
+
+Recovery testing distinguished a backup file from a usable restore and a configured standby from a working failover. The measured 49.578-second promotion and restored marker provide concrete evidence, while the small database and caught-up replica limit what can be generalized. The next production changes would be redundant control-plane/egress capacity, scoped workload identity, trusted TLS, monitoring redundancy and automated fenced DB failover.
+
+AI assisted implementation, troubleshooting, documentation and test automation. The student must review the repository, repeat the demonstration and explain the decisions during oral defense. This report does not claim an instructor-issued variant, unmeasured clean rebuild, human SNS delivery, or completed teardown. Sources include the supplied assignment/rubric, the official campus-app template at commit 2130e2b56864c4f24a1c8f9594def5a1977ad043 and the linked provider documentation.

@@ -1,0 +1,509 @@
+{
+  "checked_at": "2026-12-16T21:03:03.792538+00:00",
+  "alarms": [
+    {
+      "AlarmName": "ci-bryan-final-agent_a-cpu",
+      "StateValue": "OK",
+      "StateUpdatedTimestamp": "2026-12-16 20:03:31.500000+00:00",
+      "AlarmActions": [
+        "arn:aws:sns:us-east-1:470415945184:ci-bryan-final-alerts"
+      ],
+      "OKActions": [
+        "arn:aws:sns:us-east-1:470415945184:ci-bryan-final-alerts"
+      ]
+    },
+    {
+      "AlarmName": "ci-bryan-final-agent_b-cpu",
+      "StateValue": "OK",
+      "StateUpdatedTimestamp": "2026-12-16 20:02:28.823000+00:00",
+      "AlarmActions": [
+        "arn:aws:sns:us-east-1:470415945184:ci-bryan-final-alerts"
+      ],
+      "OKActions": [
+        "arn:aws:sns:us-east-1:470415945184:ci-bryan-final-alerts"
+      ]
+    },
+    {
+      "AlarmName": "ci-bryan-final-errors",
+      "StateValue": "OK",
+      "StateUpdatedTimestamp": "2026-12-16 20:52:47.946000+00:00",
+      "AlarmActions": [
+        "arn:aws:sns:us-east-1:470415945184:ci-bryan-final-alerts"
+      ],
+      "OKActions": [
+        "arn:aws:sns:us-east-1:470415945184:ci-bryan-final-alerts"
+      ]
+    },
+    {
+      "AlarmName": "ci-bryan-final-latency",
+      "StateValue": "OK",
+      "StateUpdatedTimestamp": "2026-12-16 16:30:13.438000+00:00",
+      "AlarmActions": [
+        "arn:aws:sns:us-east-1:470415945184:ci-bryan-final-alerts"
+      ],
+      "OKActions": [
+        "arn:aws:sns:us-east-1:470415945184:ci-bryan-final-alerts"
+      ]
+    },
+    {
+      "AlarmName": "ci-bryan-final-primary-cpu",
+      "StateValue": "OK",
+      "StateUpdatedTimestamp": "2026-12-16 20:02:33.933000+00:00",
+      "AlarmActions": [
+        "arn:aws:sns:us-east-1:470415945184:ci-bryan-final-alerts"
+      ],
+      "OKActions": [
+        "arn:aws:sns:us-east-1:470415945184:ci-bryan-final-alerts"
+      ]
+    },
+    {
+      "AlarmName": "ci-bryan-final-replica-cpu",
+      "StateValue": "OK",
+      "StateUpdatedTimestamp": "2026-12-16 20:03:34.743000+00:00",
+      "AlarmActions": [
+        "arn:aws:sns:us-east-1:470415945184:ci-bryan-final-alerts"
+      ],
+      "OKActions": [
+        "arn:aws:sns:us-east-1:470415945184:ci-bryan-final-alerts"
+      ]
+    },
+    {
+      "AlarmName": "ci-bryan-final-server-cpu",
+      "StateValue": "OK",
+      "StateUpdatedTimestamp": "2026-12-16 20:02:06.414000+00:00",
+      "AlarmActions": [
+        "arn:aws:sns:us-east-1:470415945184:ci-bryan-final-alerts"
+      ],
+      "OKActions": [
+        "arn:aws:sns:us-east-1:470415945184:ci-bryan-final-alerts"
+      ]
+    },
+    {
+      "AlarmName": "ci-bryan-final-unhealthy",
+      "StateValue": "OK",
+      "StateUpdatedTimestamp": "2026-12-16 20:58:30.455000+00:00",
+      "AlarmActions": [
+        "arn:aws:sns:us-east-1:470415945184:ci-bryan-final-alerts"
+      ],
+      "OKActions": [
+        "arn:aws:sns:us-east-1:470415945184:ci-bryan-final-alerts"
+      ]
+    }
+  ],
+  "unhealthy_alarm_history": [
+    {
+      "AlarmName": "ci-bryan-final-unhealthy",
+      "AlarmType": "MetricAlarm",
+      "Timestamp": "2026-12-16 20:58:30.505000+00:00",
+      "HistoryItemType": "Action",
+      "HistorySummary": "Successfully executed action arn:aws:sns:us-east-1:470415945184:ci-bryan-final-alerts",
+      "HistoryData": "{\"actionState\":\"Succeeded\",\"stateUpdateTimestamp\":1797454710455,\"notificationResource\":\"arn:aws:sns:us-east-1:470415945184:ci-bryan-final-alerts\",\"publishedMessage\":\"{\\\"default\\\":\\\"{\\\\\\\"AlarmName\\\\\\\":\\\\\\\"ci-bryan-final-unhealthy\\\\\\\",\\\\\\\"AlarmDescription\\\\\\\":null,\\\\\\\"AWSAccountId\\\\\\\":\\\\\\\"470415945184\\\\\\\",\\\\\\\"AlarmConfigurationUpdatedTimestamp\\\\\\\":\\\\\\\"2026-12-16T16:29:22.353+0000\\\\\\\",\\\\\\\"NewStateValue\\\\\\\":\\\\\\\"OK\\\\\\\",\\\\\\\"NewStateReason\\\\\\\":\\\\\\\"Threshold Crossed: 1 datapoint [0.0 (16/12/26 20:55:00)] was not greater than the threshold (0.0).\\\\\\\",\\\\\\\"StateChangeTime\\\\\\\":\\\\\\\"2026-12-16T20:58:30.455+0000\\\\\\\",\\\\\\\"Region\\\\\\\":\\\\\\\"US East (N. Virginia)\\\\\\\",\\\\\\\"AlarmArn\\\\\\\":\\\\\\\"arn:aws:cloudwatch:us-east-1:470415945184:alarm:ci-bryan-final-unhealthy\\\\\\\",\\\\\\\"OldStateValue\\\\\\\":\\\\\\\"ALARM\\\\\\\",\\\\\\\"ActionExecutedAfterMuteWindow\\\\\\\":false,\\\\\\\"OKActions\\\\\\\":[\\\\\\\"arn:aws:sns:us-east-1:470415945184:ci-bryan-final-alerts\\\\\\\"],\\\\\\\"AlarmActions\\\\\\\":[\\\\\\\"arn:aws:sns:us-east-1:470415945184:ci-bryan-final-alerts\\\\\\\"],\\\\\\\"InsufficientDataActions\\\\\\\":[],\\\\\\\"Trigger\\\\\\\":{\\\\\\\"MetricName\\\\\\\":\\\\\\\"UnHealthyHostCount\\\\\\\",\\\\\\\"Namespace\\\\\\\":\\\\\\\"AWS/ApplicationELB\\\\\\\",\\\\\\\"StatisticType\\\\\\\":\\\\\\\"Statistic\\\\\\\",\\\\\\\"Statistic\\\\\\\":\\\\\\\"MAXIMUM\\\\\\\",\\\\\\\"Unit\\\\\\\":null,\\\\\\\"Dimensions\\\\\\\":[{\\\\\\\"value\\\\\\\":\\\\\\\"targetgroup/ci-bryan-final-app/ebf5ccbb36784171\\\\\\\",\\\\\\\"name\\\\\\\":\\\\\\\"TargetGroup\\\\\\\"},{\\\\\\\"value\\\\\\\":\\\\\\\"app/ci-bryan-final-alb/0b39196a998addb7\\\\\\\",\\\\\\\"name\\\\\\\":\\\\\\\"LoadBalancer\\\\\\\"}],\\\\\\\"Period\\\\\\\":60,\\\\\\\"EvaluationPeriods\\\\\\\":2,\\\\\\\"ComparisonOperator\\\\\\\":\\\\\\\"GreaterThanThreshold\\\\\\\",\\\\\\\"Threshold\\\\\\\":0.0,\\\\\\\"TreatMissingData\\\\\\\":\\\\\\\"notBreaching\\\\\\\",\\\\\\\"EvaluateLowSampleCountPercentile\\\\\\\":\\\\\\\"\\\\\\\"}}\\\",\\\"sms\\\":\\\"OK: \\\\\\\"ci-bryan-final-unhealthy\\\\\\\" in US East (N. Virginia)\\\",\\\"email\\\":\\\"You are receiving this email because your Amazon CloudWatch Alarm \\\\\\\"ci-bryan-final-unhealthy\\\\\\\" in the US East (N. Virginia) region has entered the OK state, because \\\\\\\"Threshold Crossed: 1 datapoint [0.0 (16/12/26 20:55:00)] was not greater than the threshold (0.0).\\\\\\\" at \\\\\\\"Wednesday 16 December, 2026 20:58:30 UTC\\\\\\\".\\\\n\\\\nView this alarm in the AWS Management Console:\\\\nhttps://us-east-1.console.aws.amazon.com/cloudwatch/deeplink.js?region=us-east-1#alarmsV2:alarm/ci-bryan-final-unhealthy\\\\n\\\\nAlarm Details:\\\\n- Name:                       ci-bryan-final-unhealthy\\\\n- Description:                \\\\n- State Change:               ALARM -> OK\\\\n- Reason for State Change:    Threshold Crossed: 1 datapoint [0.0 (16/12/26 20:55:00)] was not greater than the threshold (0.0).\\\\n- Timestamp:                  Wednesday 16 December, 2026 20:58:30 UTC\\\\n- AWS Account:                470415945184\\\\n- Alarm Arn:                  arn:aws:cloudwatch:us-east-1:470415945184:alarm:ci-bryan-final-unhealthy\\\\n\\\\nThreshold:\\\\n- The alarm is in the ALARM state when the metric is GreaterThanThreshold 0.0 for at least 2 of the last 2 period(s) of 60 seconds. \\\\n\\\\nMonitored Metric:\\\\n- MetricNamespace:                     AWS/ApplicationELB\\\\n- MetricName:                          UnHealthyHostCount\\\\n- Dimensions:                          [TargetGroup = targetgroup/ci-bryan-final-app/ebf5ccbb36784171] [LoadBalancer = app/ci-bryan-final-alb/0b39196a998addb7]\\\\n- Period:                              60 seconds\\\\n- Statistic:                           Maximum\\\\n- Unit:                                not specified\\\\n- TreatMissingData:                    notBreaching\\\\n\\\\n\\\\nState Change Actions:\\\\n- OK: [arn:aws:sns:us-east-1:470415945184:ci-bryan-final-alerts]\\\\n- ALARM: [arn:aws:sns:us-east-1:470415945184:ci-bryan-final-alerts]\\\\n- INSUFFICIENT_DATA: \\\\n\\\"}\",\"error\":null,\"muteWindowEndTimestamp\":null}"
+    },
+    {
+      "AlarmName": "ci-bryan-final-unhealthy",
+      "AlarmType": "MetricAlarm",
+      "Timestamp": "2026-12-16 20:58:30.455000+00:00",
+      "HistoryItemType": "StateUpdate",
+      "HistorySummary": "Alarm updated from ALARM to OK",
+      "HistoryData": "{\"version\":\"1.0\",\"oldState\":{\"stateValue\":\"ALARM\",\"stateReason\":\"Threshold Crossed: 2 datapoints [1.0 (16/12/26 20:52:00), 1.0 (16/12/26 20:51:00)] were greater than the threshold (0.0).\",\"stateReasonData\":{\"version\":\"1.0\",\"queryDate\":\"2026-12-16T20:55:30.455+0000\",\"startDate\":\"2026-12-16T20:51:00.000+0000\",\"statistic\":\"Maximum\",\"period\":60,\"recentDatapoints\":[1.0,1.0],\"threshold\":0.0,\"evaluatedDatapoints\":[{\"timestamp\":\"2026-12-16T20:52:00.000+0000\",\"sampleCount\":2.0,\"value\":1.0},{\"timestamp\":\"2026-12-16T20:51:00.000+0000\",\"sampleCount\":2.0,\"value\":1.0}]}},\"newState\":{\"stateValue\":\"OK\",\"stateReason\":\"Threshold Crossed: 1 datapoint [0.0 (16/12/26 20:55:00)] was not greater than the threshold (0.0).\",\"stateReasonData\":{\"version\":\"1.0\",\"queryDate\":\"2026-12-16T20:58:30.452+0000\",\"startDate\":\"2026-12-16T20:54:00.000+0000\",\"statistic\":\"Maximum\",\"period\":60,\"recentDatapoints\":[1.0,0.0],\"threshold\":0.0,\"evaluatedDatapoints\":[{\"timestamp\":\"2026-12-16T20:55:00.000+0000\",\"sampleCount\":2.0,\"value\":0.0}]}}}"
+    },
+    {
+      "AlarmName": "ci-bryan-final-unhealthy",
+      "AlarmType": "MetricAlarm",
+      "Timestamp": "2026-12-16 20:55:30.499000+00:00",
+      "HistoryItemType": "Action",
+      "HistorySummary": "Successfully executed action arn:aws:sns:us-east-1:470415945184:ci-bryan-final-alerts",
+      "HistoryData": "{\"actionState\":\"Succeeded\",\"stateUpdateTimestamp\":1797454530457,\"notificationResource\":\"arn:aws:sns:us-east-1:470415945184:ci-bryan-final-alerts\",\"publishedMessage\":\"{\\\"default\\\":\\\"{\\\\\\\"AlarmName\\\\\\\":\\\\\\\"ci-bryan-final-unhealthy\\\\\\\",\\\\\\\"AlarmDescription\\\\\\\":null,\\\\\\\"AWSAccountId\\\\\\\":\\\\\\\"470415945184\\\\\\\",\\\\\\\"AlarmConfigurationUpdatedTimestamp\\\\\\\":\\\\\\\"2026-12-16T16:29:22.353+0000\\\\\\\",\\\\\\\"NewStateValue\\\\\\\":\\\\\\\"ALARM\\\\\\\",\\\\\\\"NewStateReason\\\\\\\":\\\\\\\"Threshold Crossed: 2 datapoints [1.0 (16/12/26 20:52:00), 1.0 (16/12/26 20:51:00)] were greater than the threshold (0.0).\\\\\\\",\\\\\\\"StateChangeTime\\\\\\\":\\\\\\\"2026-12-16T20:55:30.457+0000\\\\\\\",\\\\\\\"Region\\\\\\\":\\\\\\\"US East (N. Virginia)\\\\\\\",\\\\\\\"AlarmArn\\\\\\\":\\\\\\\"arn:aws:cloudwatch:us-east-1:470415945184:alarm:ci-bryan-final-unhealthy\\\\\\\",\\\\\\\"OldStateValue\\\\\\\":\\\\\\\"OK\\\\\\\",\\\\\\\"ActionExecutedAfterMuteWindow\\\\\\\":false,\\\\\\\"OKActions\\\\\\\":[\\\\\\\"arn:aws:sns:us-east-1:470415945184:ci-bryan-final-alerts\\\\\\\"],\\\\\\\"AlarmActions\\\\\\\":[\\\\\\\"arn:aws:sns:us-east-1:470415945184:ci-bryan-final-alerts\\\\\\\"],\\\\\\\"InsufficientDataActions\\\\\\\":[],\\\\\\\"Trigger\\\\\\\":{\\\\\\\"MetricName\\\\\\\":\\\\\\\"UnHealthyHostCount\\\\\\\",\\\\\\\"Namespace\\\\\\\":\\\\\\\"AWS/ApplicationELB\\\\\\\",\\\\\\\"StatisticType\\\\\\\":\\\\\\\"Statistic\\\\\\\",\\\\\\\"Statistic\\\\\\\":\\\\\\\"MAXIMUM\\\\\\\",\\\\\\\"Unit\\\\\\\":null,\\\\\\\"Dimensions\\\\\\\":[{\\\\\\\"value\\\\\\\":\\\\\\\"targetgroup/ci-bryan-final-app/ebf5ccbb36784171\\\\\\\",\\\\\\\"name\\\\\\\":\\\\\\\"TargetGroup\\\\\\\"},{\\\\\\\"value\\\\\\\":\\\\\\\"app/ci-bryan-final-alb/0b39196a998addb7\\\\\\\",\\\\\\\"name\\\\\\\":\\\\\\\"LoadBalancer\\\\\\\"}],\\\\\\\"Period\\\\\\\":60,\\\\\\\"EvaluationPeriods\\\\\\\":2,\\\\\\\"ComparisonOperator\\\\\\\":\\\\\\\"GreaterThanThreshold\\\\\\\",\\\\\\\"Threshold\\\\\\\":0.0,\\\\\\\"TreatMissingData\\\\\\\":\\\\\\\"notBreaching\\\\\\\",\\\\\\\"EvaluateLowSampleCountPercentile\\\\\\\":\\\\\\\"\\\\\\\"}}\\\",\\\"sms\\\":\\\"ALARM: \\\\\\\"ci-bryan-final-unhealthy\\\\\\\" in US East (N. Virginia)\\\",\\\"email\\\":\\\"You are receiving this email because your Amazon CloudWatch Alarm \\\\\\\"ci-bryan-final-unhealthy\\\\\\\" in the US East (N. Virginia) region has entered the ALARM state, because \\\\\\\"Threshold Crossed: 2 datapoints [1.0 (16/12/26 20:52:00), 1.0 (16/12/26 20:51:00)] were greater than the threshold (0.0).\\\\\\\" at \\\\\\\"Wednesday 16 December, 2026 20:55:30 UTC\\\\\\\".\\\\n\\\\nView this alarm in the AWS Management Console:\\\\nhttps://us-east-1.console.aws.amazon.com/cloudwatch/deeplink.js?region=us-east-1#alarmsV2:alarm/ci-bryan-final-unhealthy\\\\n\\\\nAlarm Details:\\\\n- Name:                       ci-bryan-final-unhealthy\\\\n- Description:                \\\\n- State Change:               OK -> ALARM\\\\n- Reason for State Change:    Threshold Crossed: 2 datapoints [1.0 (16/12/26 20:52:00), 1.0 (16/12/26 20:51:00)] were greater than the threshold (0.0).\\\\n- Timestamp:                  Wednesday 16 December, 2026 20:55:30 UTC\\\\n- AWS Account:                470415945184\\\\n- Alarm Arn:                  arn:aws:cloudwatch:us-east-1:470415945184:alarm:ci-bryan-final-unhealthy\\\\n\\\\nThreshold:\\\\n- The alarm is in the ALARM state when the metric is GreaterThanThreshold 0.0 for at least 2 of the last 2 period(s) of 60 seconds. \\\\n\\\\nMonitored Metric:\\\\n- MetricNamespace:                     AWS/ApplicationELB\\\\n- MetricName:                          UnHealthyHostCount\\\\n- Dimensions:                          [TargetGroup = targetgroup/ci-bryan-final-app/ebf5ccbb36784171] [LoadBalancer = app/ci-bryan-final-alb/0b39196a998addb7]\\\\n- Period:                              60 seconds\\\\n- Statistic:                           Maximum\\\\n- Unit:                                not specified\\\\n- TreatMissingData:                    notBreaching\\\\n\\\\n\\\\nState Change Actions:\\\\n- OK: [arn:aws:sns:us-east-1:470415945184:ci-bryan-final-alerts]\\\\n- ALARM: [arn:aws:sns:us-east-1:470415945184:ci-bryan-final-alerts]\\\\n- INSUFFICIENT_DATA: \\\\n\\\"}\",\"error\":null,\"muteWindowEndTimestamp\":null}"
+    },
+    {
+      "AlarmName": "ci-bryan-final-unhealthy",
+      "AlarmType": "MetricAlarm",
+      "Timestamp": "2026-12-16 20:55:30.457000+00:00",
+      "HistoryItemType": "StateUpdate",
+      "HistorySummary": "Alarm updated from OK to ALARM",
+      "HistoryData": "{\"version\":\"1.0\",\"oldState\":{\"stateValue\":\"OK\",\"stateReason\":\"Threshold Crossed: 1 datapoint [0.0 (16/12/26 20:43:00)] was not greater than the threshold (0.0).\",\"stateReasonData\":{\"version\":\"1.0\",\"queryDate\":\"2026-12-16T20:46:30.454+0000\",\"startDate\":\"2026-12-16T20:42:00.000+0000\",\"statistic\":\"Maximum\",\"period\":60,\"recentDatapoints\":[3.0,0.0],\"threshold\":0.0,\"evaluatedDatapoints\":[{\"timestamp\":\"2026-12-16T20:43:00.000+0000\",\"sampleCount\":2.0,\"value\":0.0}]}},\"newState\":{\"stateValue\":\"ALARM\",\"stateReason\":\"Threshold Crossed: 2 datapoints [1.0 (16/12/26 20:52:00), 1.0 (16/12/26 20:51:00)] were greater than the threshold (0.0).\",\"stateReasonData\":{\"version\":\"1.0\",\"queryDate\":\"2026-12-16T20:55:30.455+0000\",\"startDate\":\"2026-12-16T20:51:00.000+0000\",\"statistic\":\"Maximum\",\"period\":60,\"recentDatapoints\":[1.0,1.0],\"threshold\":0.0,\"evaluatedDatapoints\":[{\"timestamp\":\"2026-12-16T20:52:00.000+0000\",\"sampleCount\":2.0,\"value\":1.0},{\"timestamp\":\"2026-12-16T20:51:00.000+0000\",\"sampleCount\":2.0,\"value\":1.0}]}}}"
+    },
+    {
+      "AlarmName": "ci-bryan-final-unhealthy",
+      "AlarmType": "MetricAlarm",
+      "Timestamp": "2026-12-16 20:46:30.506000+00:00",
+      "HistoryItemType": "Action",
+      "HistorySummary": "Successfully executed action arn:aws:sns:us-east-1:470415945184:ci-bryan-final-alerts",
+      "HistoryData": "{\"actionState\":\"Succeeded\",\"stateUpdateTimestamp\":1797453990456,\"notificationResource\":\"arn:aws:sns:us-east-1:470415945184:ci-bryan-final-alerts\",\"publishedMessage\":\"{\\\"default\\\":\\\"{\\\\\\\"AlarmName\\\\\\\":\\\\\\\"ci-bryan-final-unhealthy\\\\\\\",\\\\\\\"AlarmDescription\\\\\\\":null,\\\\\\\"AWSAccountId\\\\\\\":\\\\\\\"470415945184\\\\\\\",\\\\\\\"AlarmConfigurationUpdatedTimestamp\\\\\\\":\\\\\\\"2026-12-16T16:29:22.353+0000\\\\\\\",\\\\\\\"NewStateValue\\\\\\\":\\\\\\\"OK\\\\\\\",\\\\\\\"NewStateReason\\\\\\\":\\\\\\\"Threshold Crossed: 1 datapoint [0.0 (16/12/26 20:43:00)] was not greater than the threshold (0.0).\\\\\\\",\\\\\\\"StateChangeTime\\\\\\\":\\\\\\\"2026-12-16T20:46:30.456+0000\\\\\\\",\\\\\\\"Region\\\\\\\":\\\\\\\"US East (N. Virginia)\\\\\\\",\\\\\\\"AlarmArn\\\\\\\":\\\\\\\"arn:aws:cloudwatch:us-east-1:470415945184:alarm:ci-bryan-final-unhealthy\\\\\\\",\\\\\\\"OldStateValue\\\\\\\":\\\\\\\"ALARM\\\\\\\",\\\\\\\"ActionExecutedAfterMuteWindow\\\\\\\":false,\\\\\\\"OKActions\\\\\\\":[\\\\\\\"arn:aws:sns:us-east-1:470415945184:ci-bryan-final-alerts\\\\\\\"],\\\\\\\"AlarmActions\\\\\\\":[\\\\\\\"arn:aws:sns:us-east-1:470415945184:ci-bryan-final-alerts\\\\\\\"],\\\\\\\"InsufficientDataActions\\\\\\\":[],\\\\\\\"Trigger\\\\\\\":{\\\\\\\"MetricName\\\\\\\":\\\\\\\"UnHealthyHostCount\\\\\\\",\\\\\\\"Namespace\\\\\\\":\\\\\\\"AWS/ApplicationELB\\\\\\\",\\\\\\\"StatisticType\\\\\\\":\\\\\\\"Statistic\\\\\\\",\\\\\\\"Statistic\\\\\\\":\\\\\\\"MAXIMUM\\\\\\\",\\\\\\\"Unit\\\\\\\":null,\\\\\\\"Dimensions\\\\\\\":[{\\\\\\\"value\\\\\\\":\\\\\\\"targetgroup/ci-bryan-final-app/ebf5ccbb36784171\\\\\\\",\\\\\\\"name\\\\\\\":\\\\\\\"TargetGroup\\\\\\\"},{\\\\\\\"value\\\\\\\":\\\\\\\"app/ci-bryan-final-alb/0b39196a998addb7\\\\\\\",\\\\\\\"name\\\\\\\":\\\\\\\"LoadBalancer\\\\\\\"}],\\\\\\\"Period\\\\\\\":60,\\\\\\\"EvaluationPeriods\\\\\\\":2,\\\\\\\"ComparisonOperator\\\\\\\":\\\\\\\"GreaterThanThreshold\\\\\\\",\\\\\\\"Threshold\\\\\\\":0.0,\\\\\\\"TreatMissingData\\\\\\\":\\\\\\\"notBreaching\\\\\\\",\\\\\\\"EvaluateLowSampleCountPercentile\\\\\\\":\\\\\\\"\\\\\\\"}}\\\",\\\"sms\\\":\\\"OK: \\\\\\\"ci-bryan-final-unhealthy\\\\\\\" in US East (N. Virginia)\\\",\\\"email\\\":\\\"You are receiving this email because your Amazon CloudWatch Alarm \\\\\\\"ci-bryan-final-unhealthy\\\\\\\" in the US East (N. Virginia) region has entered the OK state, because \\\\\\\"Threshold Crossed: 1 datapoint [0.0 (16/12/26 20:43:00)] was not greater than the threshold (0.0).\\\\\\\" at \\\\\\\"Wednesday 16 December, 2026 20:46:30 UTC\\\\\\\".\\\\n\\\\nView this alarm in the AWS Management Console:\\\\nhttps://us-east-1.console.aws.amazon.com/cloudwatch/deeplink.js?region=us-east-1#alarmsV2:alarm/ci-bryan-final-unhealthy\\\\n\\\\nAlarm Details:\\\\n- Name:                       ci-bryan-final-unhealthy\\\\n- Description:                \\\\n- State Change:               ALARM -> OK\\\\n- Reason for State Change:    Threshold Crossed: 1 datapoint [0.0 (16/12/26 20:43:00)] was not greater than the threshold (0.0).\\\\n- Timestamp:                  Wednesday 16 December, 2026 20:46:30 UTC\\\\n- AWS Account:                470415945184\\\\n- Alarm Arn:                  arn:aws:cloudwatch:us-east-1:470415945184:alarm:ci-bryan-final-unhealthy\\\\n\\\\nThreshold:\\\\n- The alarm is in the ALARM state when the metric is GreaterThanThreshold 0.0 for at least 2 of the last 2 period(s) of 60 seconds. \\\\n\\\\nMonitored Metric:\\\\n- MetricNamespace:                     AWS/ApplicationELB\\\\n- MetricName:                          UnHealthyHostCount\\\\n- Dimensions:                          [TargetGroup = targetgroup/ci-bryan-final-app/ebf5ccbb36784171] [LoadBalancer = app/ci-bryan-final-alb/0b39196a998addb7]\\\\n- Period:                              60 seconds\\\\n- Statistic:                           Maximum\\\\n- Unit:                                not specified\\\\n- TreatMissingData:                    notBreaching\\\\n\\\\n\\\\nState Change Actions:\\\\n- OK: [arn:aws:sns:us-east-1:470415945184:ci-bryan-final-alerts]\\\\n- ALARM: [arn:aws:sns:us-east-1:470415945184:ci-bryan-final-alerts]\\\\n- INSUFFICIENT_DATA: \\\\n\\\"}\",\"error\":null,\"muteWindowEndTimestamp\":null}"
+    },
+    {
+      "AlarmName": "ci-bryan-final-unhealthy",
+      "AlarmType": "MetricAlarm",
+      "Timestamp": "2026-12-16 20:46:30.456000+00:00",
+      "HistoryItemType": "StateUpdate",
+      "HistorySummary": "Alarm updated from ALARM to OK",
+      "HistoryData": "{\"version\":\"1.0\",\"oldState\":{\"stateValue\":\"ALARM\",\"stateReason\":\"Threshold Crossed: 2 datapoints [3.0 (16/12/26 20:42:00), 3.0 (16/12/26 20:41:00)] were greater than the threshold (0.0).\",\"stateReasonData\":{\"version\":\"1.0\",\"queryDate\":\"2026-12-16T20:45:30.454+0000\",\"startDate\":\"2026-12-16T20:41:00.000+0000\",\"statistic\":\"Maximum\",\"period\":60,\"recentDatapoints\":[3.0,3.0],\"threshold\":0.0,\"evaluatedDatapoints\":[{\"timestamp\":\"2026-12-16T20:42:00.000+0000\",\"sampleCount\":2.0,\"value\":3.0},{\"timestamp\":\"2026-12-16T20:41:00.000+0000\",\"sampleCount\":2.0,\"value\":3.0}]}},\"newState\":{\"stateValue\":\"OK\",\"stateReason\":\"Threshold Crossed: 1 datapoint [0.0 (16/12/26 20:43:00)] was not greater than the threshold (0.0).\",\"stateReasonData\":{\"version\":\"1.0\",\"queryDate\":\"2026-12-16T20:46:30.454+0000\",\"startDate\":\"2026-12-16T20:42:00.000+0000\",\"statistic\":\"Maximum\",\"period\":60,\"recentDatapoints\":[3.0,0.0],\"threshold\":0.0,\"evaluatedDatapoints\":[{\"timestamp\":\"2026-12-16T20:43:00.000+0000\",\"sampleCount\":2.0,\"value\":0.0}]}}}"
+    },
+    {
+      "AlarmName": "ci-bryan-final-unhealthy",
+      "AlarmType": "MetricAlarm",
+      "Timestamp": "2026-12-16 20:45:30.508000+00:00",
+      "HistoryItemType": "Action",
+      "HistorySummary": "Successfully executed action arn:aws:sns:us-east-1:470415945184:ci-bryan-final-alerts",
+      "HistoryData": "{\"actionState\":\"Succeeded\",\"stateUpdateTimestamp\":1797453930456,\"notificationResource\":\"arn:aws:sns:us-east-1:470415945184:ci-bryan-final-alerts\",\"publishedMessage\":\"{\\\"default\\\":\\\"{\\\\\\\"AlarmName\\\\\\\":\\\\\\\"ci-bryan-final-unhealthy\\\\\\\",\\\\\\\"AlarmDescription\\\\\\\":null,\\\\\\\"AWSAccountId\\\\\\\":\\\\\\\"470415945184\\\\\\\",\\\\\\\"AlarmConfigurationUpdatedTimestamp\\\\\\\":\\\\\\\"2026-12-16T16:29:22.353+0000\\\\\\\",\\\\\\\"NewStateValue\\\\\\\":\\\\\\\"ALARM\\\\\\\",\\\\\\\"NewStateReason\\\\\\\":\\\\\\\"Threshold Crossed: 2 datapoints [3.0 (16/12/26 20:42:00), 3.0 (16/12/26 20:41:00)] were greater than the threshold (0.0).\\\\\\\",\\\\\\\"StateChangeTime\\\\\\\":\\\\\\\"2026-12-16T20:45:30.456+0000\\\\\\\",\\\\\\\"Region\\\\\\\":\\\\\\\"US East (N. Virginia)\\\\\\\",\\\\\\\"AlarmArn\\\\\\\":\\\\\\\"arn:aws:cloudwatch:us-east-1:470415945184:alarm:ci-bryan-final-unhealthy\\\\\\\",\\\\\\\"OldStateValue\\\\\\\":\\\\\\\"OK\\\\\\\",\\\\\\\"ActionExecutedAfterMuteWindow\\\\\\\":false,\\\\\\\"OKActions\\\\\\\":[\\\\\\\"arn:aws:sns:us-east-1:470415945184:ci-bryan-final-alerts\\\\\\\"],\\\\\\\"AlarmActions\\\\\\\":[\\\\\\\"arn:aws:sns:us-east-1:470415945184:ci-bryan-final-alerts\\\\\\\"],\\\\\\\"InsufficientDataActions\\\\\\\":[],\\\\\\\"Trigger\\\\\\\":{\\\\\\\"MetricName\\\\\\\":\\\\\\\"UnHealthyHostCount\\\\\\\",\\\\\\\"Namespace\\\\\\\":\\\\\\\"AWS/ApplicationELB\\\\\\\",\\\\\\\"StatisticType\\\\\\\":\\\\\\\"Statistic\\\\\\\",\\\\\\\"Statistic\\\\\\\":\\\\\\\"MAXIMUM\\\\\\\",\\\\\\\"Unit\\\\\\\":null,\\\\\\\"Dimensions\\\\\\\":[{\\\\\\\"value\\\\\\\":\\\\\\\"targetgroup/ci-bryan-final-app/ebf5ccbb36784171\\\\\\\",\\\\\\\"name\\\\\\\":\\\\\\\"TargetGroup\\\\\\\"},{\\\\\\\"value\\\\\\\":\\\\\\\"app/ci-bryan-final-alb/0b39196a998addb7\\\\\\\",\\\\\\\"name\\\\\\\":\\\\\\\"LoadBalancer\\\\\\\"}],\\\\\\\"Period\\\\\\\":60,\\\\\\\"EvaluationPeriods\\\\\\\":2,\\\\\\\"ComparisonOperator\\\\\\\":\\\\\\\"GreaterThanThreshold\\\\\\\",\\\\\\\"Threshold\\\\\\\":0.0,\\\\\\\"TreatMissingData\\\\\\\":\\\\\\\"notBreaching\\\\\\\",\\\\\\\"EvaluateLowSampleCountPercentile\\\\\\\":\\\\\\\"\\\\\\\"}}\\\",\\\"sms\\\":\\\"ALARM: \\\\\\\"ci-bryan-final-unhealthy\\\\\\\" in US East (N. Virginia)\\\",\\\"email\\\":\\\"You are receiving this email because your Amazon CloudWatch Alarm \\\\\\\"ci-bryan-final-unhealthy\\\\\\\" in the US East (N. Virginia) region has entered the ALARM state, because \\\\\\\"Threshold Crossed: 2 datapoints [3.0 (16/12/26 20:42:00), 3.0 (16/12/26 20:41:00)] were greater than the threshold (0.0).\\\\\\\" at \\\\\\\"Wednesday 16 December, 2026 20:45:30 UTC\\\\\\\".\\\\n\\\\nView this alarm in the AWS Management Console:\\\\nhttps://us-east-1.console.aws.amazon.com/cloudwatch/deeplink.js?region=us-east-1#alarmsV2:alarm/ci-bryan-final-unhealthy\\\\n\\\\nAlarm Details:\\\\n- Name:                       ci-bryan-final-unhealthy\\\\n- Description:                \\\\n- State Change:               OK -> ALARM\\\\n- Reason for State Change:    Threshold Crossed: 2 datapoints [3.0 (16/12/26 20:42:00), 3.0 (16/12/26 20:41:00)] were greater than the threshold (0.0).\\\\n- Timestamp:                  Wednesday 16 December, 2026 20:45:30 UTC\\\\n- AWS Account:                470415945184\\\\n- Alarm Arn:                  arn:aws:cloudwatch:us-east-1:470415945184:alarm:ci-bryan-final-unhealthy\\\\n\\\\nThreshold:\\\\n- The alarm is in the ALARM state when the metric is GreaterThanThreshold 0.0 for at least 2 of the last 2 period(s) of 60 seconds. \\\\n\\\\nMonitored Metric:\\\\n- MetricNamespace:                     AWS/ApplicationELB\\\\n- MetricName:                          UnHealthyHostCount\\\\n- Dimensions:                          [TargetGroup = targetgroup/ci-bryan-final-app/ebf5ccbb36784171] [LoadBalancer = app/ci-bryan-final-alb/0b39196a998addb7]\\\\n- Period:                              60 seconds\\\\n- Statistic:                           Maximum\\\\n- Unit:                                not specified\\\\n- TreatMissingData:                    notBreaching\\\\n\\\\n\\\\nState Change Actions:\\\\n- OK: [arn:aws:sns:us-east-1:470415945184:ci-bryan-final-alerts]\\\\n- ALARM: [arn:aws:sns:us-east-1:470415945184:ci-bryan-final-alerts]\\\\n- INSUFFICIENT_DATA: \\\\n\\\"}\",\"error\":null,\"muteWindowEndTimestamp\":null}"
+    },
+    {
+      "AlarmName": "ci-bryan-final-unhealthy",
+      "AlarmType": "MetricAlarm",
+      "Timestamp": "2026-12-16 20:45:30.456000+00:00",
+      "HistoryItemType": "StateUpdate",
+      "HistorySummary": "Alarm updated from OK to ALARM",
+      "HistoryData": "{\"version\":\"1.0\",\"oldState\":{\"stateValue\":\"OK\",\"stateReason\":\"Threshold Crossed: 1 datapoint [0.0 (16/12/26 20:18:00)] was not greater than the threshold (0.0).\",\"stateReasonData\":{\"version\":\"1.0\",\"queryDate\":\"2026-12-16T20:21:30.454+0000\",\"startDate\":\"2026-12-16T20:17:00.000+0000\",\"statistic\":\"Maximum\",\"period\":60,\"recentDatapoints\":[2.0,0.0],\"threshold\":0.0,\"evaluatedDatapoints\":[{\"timestamp\":\"2026-12-16T20:18:00.000+0000\",\"sampleCount\":2.0,\"value\":0.0}]}},\"newState\":{\"stateValue\":\"ALARM\",\"stateReason\":\"Threshold Crossed: 2 datapoints [3.0 (16/12/26 20:42:00), 3.0 (16/12/26 20:41:00)] were greater than the threshold (0.0).\",\"stateReasonData\":{\"version\":\"1.0\",\"queryDate\":\"2026-12-16T20:45:30.454+0000\",\"startDate\":\"2026-12-16T20:41:00.000+0000\",\"statistic\":\"Maximum\",\"period\":60,\"recentDatapoints\":[3.0,3.0],\"threshold\":0.0,\"evaluatedDatapoints\":[{\"timestamp\":\"2026-12-16T20:42:00.000+0000\",\"sampleCount\":2.0,\"value\":3.0},{\"timestamp\":\"2026-12-16T20:41:00.000+0000\",\"sampleCount\":2.0,\"value\":3.0}]}}}"
+    },
+    {
+      "AlarmName": "ci-bryan-final-unhealthy",
+      "AlarmType": "MetricAlarm",
+      "Timestamp": "2026-12-16 20:21:30.497000+00:00",
+      "HistoryItemType": "Action",
+      "HistorySummary": "Successfully executed action arn:aws:sns:us-east-1:470415945184:ci-bryan-final-alerts",
+      "HistoryData": "{\"actionState\":\"Succeeded\",\"stateUpdateTimestamp\":1797452490455,\"notificationResource\":\"arn:aws:sns:us-east-1:470415945184:ci-bryan-final-alerts\",\"publishedMessage\":\"{\\\"default\\\":\\\"{\\\\\\\"AlarmName\\\\\\\":\\\\\\\"ci-bryan-final-unhealthy\\\\\\\",\\\\\\\"AlarmDescription\\\\\\\":null,\\\\\\\"AWSAccountId\\\\\\\":\\\\\\\"470415945184\\\\\\\",\\\\\\\"AlarmConfigurationUpdatedTimestamp\\\\\\\":\\\\\\\"2026-12-16T16:29:22.353+0000\\\\\\\",\\\\\\\"NewStateValue\\\\\\\":\\\\\\\"OK\\\\\\\",\\\\\\\"NewStateReason\\\\\\\":\\\\\\\"Threshold Crossed: 1 datapoint [0.0 (16/12/26 20:18:00)] was not greater than the threshold (0.0).\\\\\\\",\\\\\\\"StateChangeTime\\\\\\\":\\\\\\\"2026-12-16T20:21:30.455+0000\\\\\\\",\\\\\\\"Region\\\\\\\":\\\\\\\"US East (N. Virginia)\\\\\\\",\\\\\\\"AlarmArn\\\\\\\":\\\\\\\"arn:aws:cloudwatch:us-east-1:470415945184:alarm:ci-bryan-final-unhealthy\\\\\\\",\\\\\\\"OldStateValue\\\\\\\":\\\\\\\"ALARM\\\\\\\",\\\\\\\"ActionExecutedAfterMuteWindow\\\\\\\":false,\\\\\\\"OKActions\\\\\\\":[\\\\\\\"arn:aws:sns:us-east-1:470415945184:ci-bryan-final-alerts\\\\\\\"],\\\\\\\"AlarmActions\\\\\\\":[\\\\\\\"arn:aws:sns:us-east-1:470415945184:ci-bryan-final-alerts\\\\\\\"],\\\\\\\"InsufficientDataActions\\\\\\\":[],\\\\\\\"Trigger\\\\\\\":{\\\\\\\"MetricName\\\\\\\":\\\\\\\"UnHealthyHostCount\\\\\\\",\\\\\\\"Namespace\\\\\\\":\\\\\\\"AWS/ApplicationELB\\\\\\\",\\\\\\\"StatisticType\\\\\\\":\\\\\\\"Statistic\\\\\\\",\\\\\\\"Statistic\\\\\\\":\\\\\\\"MAXIMUM\\\\\\\",\\\\\\\"Unit\\\\\\\":null,\\\\\\\"Dimensions\\\\\\\":[{\\\\\\\"value\\\\\\\":\\\\\\\"targetgroup/ci-bryan-final-app/ebf5ccbb36784171\\\\\\\",\\\\\\\"name\\\\\\\":\\\\\\\"TargetGroup\\\\\\\"},{\\\\\\\"value\\\\\\\":\\\\\\\"app/ci-bryan-final-alb/0b39196a998addb7\\\\\\\",\\\\\\\"name\\\\\\\":\\\\\\\"LoadBalancer\\\\\\\"}],\\\\\\\"Period\\\\\\\":60,\\\\\\\"EvaluationPeriods\\\\\\\":2,\\\\\\\"ComparisonOperator\\\\\\\":\\\\\\\"GreaterThanThreshold\\\\\\\",\\\\\\\"Threshold\\\\\\\":0.0,\\\\\\\"TreatMissingData\\\\\\\":\\\\\\\"notBreaching\\\\\\\",\\\\\\\"EvaluateLowSampleCountPercentile\\\\\\\":\\\\\\\"\\\\\\\"}}\\\",\\\"sms\\\":\\\"OK: \\\\\\\"ci-bryan-final-unhealthy\\\\\\\" in US East (N. Virginia)\\\",\\\"email\\\":\\\"You are receiving this email because your Amazon CloudWatch Alarm \\\\\\\"ci-bryan-final-unhealthy\\\\\\\" in the US East (N. Virginia) region has entered the OK state, because \\\\\\\"Threshold Crossed: 1 datapoint [0.0 (16/12/26 20:18:00)] was not greater than the threshold (0.0).\\\\\\\" at \\\\\\\"Wednesday 16 December, 2026 20:21:30 UTC\\\\\\\".\\\\n\\\\nView this alarm in the AWS Management Console:\\\\nhttps://us-east-1.console.aws.amazon.com/cloudwatch/deeplink.js?region=us-east-1#alarmsV2:alarm/ci-bryan-final-unhealthy\\\\n\\\\nAlarm Details:\\\\n- Name:                       ci-bryan-final-unhealthy\\\\n- Description:                \\\\n- State Change:               ALARM -> OK\\\\n- Reason for State Change:    Threshold Crossed: 1 datapoint [0.0 (16/12/26 20:18:00)] was not greater than the threshold (0.0).\\\\n- Timestamp:                  Wednesday 16 December, 2026 20:21:30 UTC\\\\n- AWS Account:                470415945184\\\\n- Alarm Arn:                  arn:aws:cloudwatch:us-east-1:470415945184:alarm:ci-bryan-final-unhealthy\\\\n\\\\nThreshold:\\\\n- The alarm is in the ALARM state when the metric is GreaterThanThreshold 0.0 for at least 2 of the last 2 period(s) of 60 seconds. \\\\n\\\\nMonitored Metric:\\\\n- MetricNamespace:                     AWS/ApplicationELB\\\\n- MetricName:                          UnHealthyHostCount\\\\n- Dimensions:                          [TargetGroup = targetgroup/ci-bryan-final-app/ebf5ccbb36784171] [LoadBalancer = app/ci-bryan-final-alb/0b39196a998addb7]\\\\n- Period:                              60 seconds\\\\n- Statistic:                           Maximum\\\\n- Unit:                                not specified\\\\n- TreatMissingData:                    notBreaching\\\\n\\\\n\\\\nState Change Actions:\\\\n- OK: [arn:aws:sns:us-east-1:470415945184:ci-bryan-final-alerts]\\\\n- ALARM: [arn:aws:sns:us-east-1:470415945184:ci-bryan-final-alerts]\\\\n- INSUFFICIENT_DATA: \\\\n\\\"}\",\"error\":null,\"muteWindowEndTimestamp\":null}"
+    },
+    {
+      "AlarmName": "ci-bryan-final-unhealthy",
+      "AlarmType": "MetricAlarm",
+      "Timestamp": "2026-12-16 20:21:30.455000+00:00",
+      "HistoryItemType": "StateUpdate",
+      "HistorySummary": "Alarm updated from ALARM to OK",
+      "HistoryData": "{\"version\":\"1.0\",\"oldState\":{\"stateValue\":\"ALARM\",\"stateReason\":\"Threshold Crossed: 2 datapoints [2.0 (16/12/26 20:17:00), 1.0 (16/12/26 20:16:00)] were greater than the threshold (0.0).\",\"stateReasonData\":{\"version\":\"1.0\",\"queryDate\":\"2026-12-16T20:20:30.454+0000\",\"startDate\":\"2026-12-16T20:16:00.000+0000\",\"statistic\":\"Maximum\",\"period\":60,\"recentDatapoints\":[1.0,2.0],\"threshold\":0.0,\"evaluatedDatapoints\":[{\"timestamp\":\"2026-12-16T20:17:00.000+0000\",\"sampleCount\":2.0,\"value\":2.0},{\"timestamp\":\"2026-12-16T20:16:00.000+0000\",\"sampleCount\":2.0,\"value\":1.0}]}},\"newState\":{\"stateValue\":\"OK\",\"stateReason\":\"Threshold Crossed: 1 datapoint [0.0 (16/12/26 20:18:00)] was not greater than the threshold (0.0).\",\"stateReasonData\":{\"version\":\"1.0\",\"queryDate\":\"2026-12-16T20:21:30.454+0000\",\"startDate\":\"2026-12-16T20:17:00.000+0000\",\"statistic\":\"Maximum\",\"period\":60,\"recentDatapoints\":[2.0,0.0],\"threshold\":0.0,\"evaluatedDatapoints\":[{\"timestamp\":\"2026-12-16T20:18:00.000+0000\",\"sampleCount\":2.0,\"value\":0.0}]}}}"
+    },
+    {
+      "AlarmName": "ci-bryan-final-unhealthy",
+      "AlarmType": "MetricAlarm",
+      "Timestamp": "2026-12-16 20:20:30.510000+00:00",
+      "HistoryItemType": "Action",
+      "HistorySummary": "Successfully executed action arn:aws:sns:us-east-1:470415945184:ci-bryan-final-alerts",
+      "HistoryData": "{\"actionState\":\"Succeeded\",\"stateUpdateTimestamp\":1797452430455,\"notificationResource\":\"arn:aws:sns:us-east-1:470415945184:ci-bryan-final-alerts\",\"publishedMessage\":\"{\\\"default\\\":\\\"{\\\\\\\"AlarmName\\\\\\\":\\\\\\\"ci-bryan-final-unhealthy\\\\\\\",\\\\\\\"AlarmDescription\\\\\\\":null,\\\\\\\"AWSAccountId\\\\\\\":\\\\\\\"470415945184\\\\\\\",\\\\\\\"AlarmConfigurationUpdatedTimestamp\\\\\\\":\\\\\\\"2026-12-16T16:29:22.353+0000\\\\\\\",\\\\\\\"NewStateValue\\\\\\\":\\\\\\\"ALARM\\\\\\\",\\\\\\\"NewStateReason\\\\\\\":\\\\\\\"Threshold Crossed: 2 datapoints [2.0 (16/12/26 20:17:00), 1.0 (16/12/26 20:16:00)] were greater than the threshold (0.0).\\\\\\\",\\\\\\\"StateChangeTime\\\\\\\":\\\\\\\"2026-12-16T20:20:30.455+0000\\\\\\\",\\\\\\\"Region\\\\\\\":\\\\\\\"US East (N. Virginia)\\\\\\\",\\\\\\\"AlarmArn\\\\\\\":\\\\\\\"arn:aws:cloudwatch:us-east-1:470415945184:alarm:ci-bryan-final-unhealthy\\\\\\\",\\\\\\\"OldStateValue\\\\\\\":\\\\\\\"OK\\\\\\\",\\\\\\\"ActionExecutedAfterMuteWindow\\\\\\\":false,\\\\\\\"OKActions\\\\\\\":[\\\\\\\"arn:aws:sns:us-east-1:470415945184:ci-bryan-final-alerts\\\\\\\"],\\\\\\\"AlarmActions\\\\\\\":[\\\\\\\"arn:aws:sns:us-east-1:470415945184:ci-bryan-final-alerts\\\\\\\"],\\\\\\\"InsufficientDataActions\\\\\\\":[],\\\\\\\"Trigger\\\\\\\":{\\\\\\\"MetricName\\\\\\\":\\\\\\\"UnHealthyHostCount\\\\\\\",\\\\\\\"Namespace\\\\\\\":\\\\\\\"AWS/ApplicationELB\\\\\\\",\\\\\\\"StatisticType\\\\\\\":\\\\\\\"Statistic\\\\\\\",\\\\\\\"Statistic\\\\\\\":\\\\\\\"MAXIMUM\\\\\\\",\\\\\\\"Unit\\\\\\\":null,\\\\\\\"Dimensions\\\\\\\":[{\\\\\\\"value\\\\\\\":\\\\\\\"targetgroup/ci-bryan-final-app/ebf5ccbb36784171\\\\\\\",\\\\\\\"name\\\\\\\":\\\\\\\"TargetGroup\\\\\\\"},{\\\\\\\"value\\\\\\\":\\\\\\\"app/ci-bryan-final-alb/0b39196a998addb7\\\\\\\",\\\\\\\"name\\\\\\\":\\\\\\\"LoadBalancer\\\\\\\"}],\\\\\\\"Period\\\\\\\":60,\\\\\\\"EvaluationPeriods\\\\\\\":2,\\\\\\\"ComparisonOperator\\\\\\\":\\\\\\\"GreaterThanThreshold\\\\\\\",\\\\\\\"Threshold\\\\\\\":0.0,\\\\\\\"TreatMissingData\\\\\\\":\\\\\\\"notBreaching\\\\\\\",\\\\\\\"EvaluateLowSampleCountPercentile\\\\\\\":\\\\\\\"\\\\\\\"}}\\\",\\\"sms\\\":\\\"ALARM: \\\\\\\"ci-bryan-final-unhealthy\\\\\\\" in US East (N. Virginia)\\\",\\\"email\\\":\\\"You are receiving this email because your Amazon CloudWatch Alarm \\\\\\\"ci-bryan-final-unhealthy\\\\\\\" in the US East (N. Virginia) region has entered the ALARM state, because \\\\\\\"Threshold Crossed: 2 datapoints [2.0 (16/12/26 20:17:00), 1.0 (16/12/26 20:16:00)] were greater than the threshold (0.0).\\\\\\\" at \\\\\\\"Wednesday 16 December, 2026 20:20:30 UTC\\\\\\\".\\\\n\\\\nView this alarm in the AWS Management Console:\\\\nhttps://us-east-1.console.aws.amazon.com/cloudwatch/deeplink.js?region=us-east-1#alarmsV2:alarm/ci-bryan-final-unhealthy\\\\n\\\\nAlarm Details:\\\\n- Name:                       ci-bryan-final-unhealthy\\\\n- Description:                \\\\n- State Change:               OK -> ALARM\\\\n- Reason for State Change:    Threshold Crossed: 2 datapoints [2.0 (16/12/26 20:17:00), 1.0 (16/12/26 20:16:00)] were greater than the threshold (0.0).\\\\n- Timestamp:                  Wednesday 16 December, 2026 20:20:30 UTC\\\\n- AWS Account:                470415945184\\\\n- Alarm Arn:                  arn:aws:cloudwatch:us-east-1:470415945184:alarm:ci-bryan-final-unhealthy\\\\n\\\\nThreshold:\\\\n- The alarm is in the ALARM state when the metric is GreaterThanThreshold 0.0 for at least 2 of the last 2 period(s) of 60 seconds. \\\\n\\\\nMonitored Metric:\\\\n- MetricNamespace:                     AWS/ApplicationELB\\\\n- MetricName:                          UnHealthyHostCount\\\\n- Dimensions:                          [TargetGroup = targetgroup/ci-bryan-final-app/ebf5ccbb36784171] [LoadBalancer = app/ci-bryan-final-alb/0b39196a998addb7]\\\\n- Period:                              60 seconds\\\\n- Statistic:                           Maximum\\\\n- Unit:                                not specified\\\\n- TreatMissingData:                    notBreaching\\\\n\\\\n\\\\nState Change Actions:\\\\n- OK: [arn:aws:sns:us-east-1:470415945184:ci-bryan-final-alerts]\\\\n- ALARM: [arn:aws:sns:us-east-1:470415945184:ci-bryan-final-alerts]\\\\n- INSUFFICIENT_DATA: \\\\n\\\"}\",\"error\":null,\"muteWindowEndTimestamp\":null}"
+    },
+    {
+      "AlarmName": "ci-bryan-final-unhealthy",
+      "AlarmType": "MetricAlarm",
+      "Timestamp": "2026-12-16 20:20:30.455000+00:00",
+      "HistoryItemType": "StateUpdate",
+      "HistorySummary": "Alarm updated from OK to ALARM",
+      "HistoryData": "{\"version\":\"1.0\",\"oldState\":{\"stateValue\":\"OK\",\"stateReason\":\"Threshold Crossed: 1 datapoint [0.0 (16/12/26 20:07:00)] was not greater than the threshold (0.0).\",\"stateReasonData\":{\"version\":\"1.0\",\"queryDate\":\"2026-12-16T20:10:30.454+0000\",\"startDate\":\"2026-12-16T20:06:00.000+0000\",\"statistic\":\"Maximum\",\"period\":60,\"recentDatapoints\":[3.0,0.0],\"threshold\":0.0,\"evaluatedDatapoints\":[{\"timestamp\":\"2026-12-16T20:07:00.000+0000\",\"sampleCount\":2.0,\"value\":0.0}]}},\"newState\":{\"stateValue\":\"ALARM\",\"stateReason\":\"Threshold Crossed: 2 datapoints [2.0 (16/12/26 20:17:00), 1.0 (16/12/26 20:16:00)] were greater than the threshold (0.0).\",\"stateReasonData\":{\"version\":\"1.0\",\"queryDate\":\"2026-12-16T20:20:30.454+0000\",\"startDate\":\"2026-12-16T20:16:00.000+0000\",\"statistic\":\"Maximum\",\"period\":60,\"recentDatapoints\":[1.0,2.0],\"threshold\":0.0,\"evaluatedDatapoints\":[{\"timestamp\":\"2026-12-16T20:17:00.000+0000\",\"sampleCount\":2.0,\"value\":2.0},{\"timestamp\":\"2026-12-16T20:16:00.000+0000\",\"sampleCount\":2.0,\"value\":1.0}]}}}"
+    },
+    {
+      "AlarmName": "ci-bryan-final-unhealthy",
+      "AlarmType": "MetricAlarm",
+      "Timestamp": "2026-12-16 20:10:30.504000+00:00",
+      "HistoryItemType": "Action",
+      "HistorySummary": "Successfully executed action arn:aws:sns:us-east-1:470415945184:ci-bryan-final-alerts",
+      "HistoryData": "{\"actionState\":\"Succeeded\",\"stateUpdateTimestamp\":1797451830456,\"notificationResource\":\"arn:aws:sns:us-east-1:470415945184:ci-bryan-final-alerts\",\"publishedMessage\":\"{\\\"default\\\":\\\"{\\\\\\\"AlarmName\\\\\\\":\\\\\\\"ci-bryan-final-unhealthy\\\\\\\",\\\\\\\"AlarmDescription\\\\\\\":null,\\\\\\\"AWSAccountId\\\\\\\":\\\\\\\"470415945184\\\\\\\",\\\\\\\"AlarmConfigurationUpdatedTimestamp\\\\\\\":\\\\\\\"2026-12-16T16:29:22.353+0000\\\\\\\",\\\\\\\"NewStateValue\\\\\\\":\\\\\\\"OK\\\\\\\",\\\\\\\"NewStateReason\\\\\\\":\\\\\\\"Threshold Crossed: 1 datapoint [0.0 (16/12/26 20:07:00)] was not greater than the threshold (0.0).\\\\\\\",\\\\\\\"StateChangeTime\\\\\\\":\\\\\\\"2026-12-16T20:10:30.456+0000\\\\\\\",\\\\\\\"Region\\\\\\\":\\\\\\\"US East (N. Virginia)\\\\\\\",\\\\\\\"AlarmArn\\\\\\\":\\\\\\\"arn:aws:cloudwatch:us-east-1:470415945184:alarm:ci-bryan-final-unhealthy\\\\\\\",\\\\\\\"OldStateValue\\\\\\\":\\\\\\\"ALARM\\\\\\\",\\\\\\\"ActionExecutedAfterMuteWindow\\\\\\\":false,\\\\\\\"OKActions\\\\\\\":[\\\\\\\"arn:aws:sns:us-east-1:470415945184:ci-bryan-final-alerts\\\\\\\"],\\\\\\\"AlarmActions\\\\\\\":[\\\\\\\"arn:aws:sns:us-east-1:470415945184:ci-bryan-final-alerts\\\\\\\"],\\\\\\\"InsufficientDataActions\\\\\\\":[],\\\\\\\"Trigger\\\\\\\":{\\\\\\\"MetricName\\\\\\\":\\\\\\\"UnHealthyHostCount\\\\\\\",\\\\\\\"Namespace\\\\\\\":\\\\\\\"AWS/ApplicationELB\\\\\\\",\\\\\\\"StatisticType\\\\\\\":\\\\\\\"Statistic\\\\\\\",\\\\\\\"Statistic\\\\\\\":\\\\\\\"MAXIMUM\\\\\\\",\\\\\\\"Unit\\\\\\\":null,\\\\\\\"Dimensions\\\\\\\":[{\\\\\\\"value\\\\\\\":\\\\\\\"targetgroup/ci-bryan-final-app/ebf5ccbb36784171\\\\\\\",\\\\\\\"name\\\\\\\":\\\\\\\"TargetGroup\\\\\\\"},{\\\\\\\"value\\\\\\\":\\\\\\\"app/ci-bryan-final-alb/0b39196a998addb7\\\\\\\",\\\\\\\"name\\\\\\\":\\\\\\\"LoadBalancer\\\\\\\"}],\\\\\\\"Period\\\\\\\":60,\\\\\\\"EvaluationPeriods\\\\\\\":2,\\\\\\\"ComparisonOperator\\\\\\\":\\\\\\\"GreaterThanThreshold\\\\\\\",\\\\\\\"Threshold\\\\\\\":0.0,\\\\\\\"TreatMissingData\\\\\\\":\\\\\\\"notBreaching\\\\\\\",\\\\\\\"EvaluateLowSampleCountPercentile\\\\\\\":\\\\\\\"\\\\\\\"}}\\\",\\\"sms\\\":\\\"OK: \\\\\\\"ci-bryan-final-unhealthy\\\\\\\" in US East (N. Virginia)\\\",\\\"email\\\":\\\"You are receiving this email because your Amazon CloudWatch Alarm \\\\\\\"ci-bryan-final-unhealthy\\\\\\\" in the US East (N. Virginia) region has entered the OK state, because \\\\\\\"Threshold Crossed: 1 datapoint [0.0 (16/12/26 20:07:00)] was not greater than the threshold (0.0).\\\\\\\" at \\\\\\\"Wednesday 16 December, 2026 20:10:30 UTC\\\\\\\".\\\\n\\\\nView this alarm in the AWS Management Console:\\\\nhttps://us-east-1.console.aws.amazon.com/cloudwatch/deeplink.js?region=us-east-1#alarmsV2:alarm/ci-bryan-final-unhealthy\\\\n\\\\nAlarm Details:\\\\n- Name:                       ci-bryan-final-unhealthy\\\\n- Description:                \\\\n- State Change:               ALARM -> OK\\\\n- Reason for State Change:    Threshold Crossed: 1 datapoint [0.0 (16/12/26 20:07:00)] was not greater than the threshold (0.0).\\\\n- Timestamp:                  Wednesday 16 December, 2026 20:10:30 UTC\\\\n- AWS Account:                470415945184\\\\n- Alarm Arn:                  arn:aws:cloudwatch:us-east-1:470415945184:alarm:ci-bryan-final-unhealthy\\\\n\\\\nThreshold:\\\\n- The alarm is in the ALARM state when the metric is GreaterThanThreshold 0.0 for at least 2 of the last 2 period(s) of 60 seconds. \\\\n\\\\nMonitored Metric:\\\\n- MetricNamespace:                     AWS/ApplicationELB\\\\n- MetricName:                          UnHealthyHostCount\\\\n- Dimensions:                          [TargetGroup = targetgroup/ci-bryan-final-app/ebf5ccbb36784171] [LoadBalancer = app/ci-bryan-final-alb/0b39196a998addb7]\\\\n- Period:                              60 seconds\\\\n- Statistic:                           Maximum\\\\n- Unit:                                not specified\\\\n- TreatMissingData:                    notBreaching\\\\n\\\\n\\\\nState Change Actions:\\\\n- OK: [arn:aws:sns:us-east-1:470415945184:ci-bryan-final-alerts]\\\\n- ALARM: [arn:aws:sns:us-east-1:470415945184:ci-bryan-final-alerts]\\\\n- INSUFFICIENT_DATA: \\\\n\\\"}\",\"error\":null,\"muteWindowEndTimestamp\":null}"
+    },
+    {
+      "AlarmName": "ci-bryan-final-unhealthy",
+      "AlarmType": "MetricAlarm",
+      "Timestamp": "2026-12-16 20:10:30.456000+00:00",
+      "HistoryItemType": "StateUpdate",
+      "HistorySummary": "Alarm updated from ALARM to OK",
+      "HistoryData": "{\"version\":\"1.0\",\"oldState\":{\"stateValue\":\"ALARM\",\"stateReason\":\"Threshold Crossed: 2 datapoints [3.0 (16/12/26 20:03:00), 3.0 (16/12/26 20:02:00)] were greater than the threshold (0.0).\",\"stateReasonData\":{\"version\":\"1.0\",\"queryDate\":\"2026-12-16T20:06:30.453+0000\",\"startDate\":\"2026-12-16T20:02:00.000+0000\",\"statistic\":\"Maximum\",\"period\":60,\"recentDatapoints\":[3.0,3.0],\"threshold\":0.0,\"evaluatedDatapoints\":[{\"timestamp\":\"2026-12-16T20:03:00.000+0000\",\"sampleCount\":2.0,\"value\":3.0},{\"timestamp\":\"2026-12-16T20:02:00.000+0000\",\"sampleCount\":2.0,\"value\":3.0}]}},\"newState\":{\"stateValue\":\"OK\",\"stateReason\":\"Threshold Crossed: 1 datapoint [0.0 (16/12/26 20:07:00)] was not greater than the threshold (0.0).\",\"stateReasonData\":{\"version\":\"1.0\",\"queryDate\":\"2026-12-16T20:10:30.454+0000\",\"startDate\":\"2026-12-16T20:06:00.000+0000\",\"statistic\":\"Maximum\",\"period\":60,\"recentDatapoints\":[3.0,0.0],\"threshold\":0.0,\"evaluatedDatapoints\":[{\"timestamp\":\"2026-12-16T20:07:00.000+0000\",\"sampleCount\":2.0,\"value\":0.0}]}}}"
+    },
+    {
+      "AlarmName": "ci-bryan-final-unhealthy",
+      "AlarmType": "MetricAlarm",
+      "Timestamp": "2026-12-16 20:06:30.524000+00:00",
+      "HistoryItemType": "Action",
+      "HistorySummary": "Successfully executed action arn:aws:sns:us-east-1:470415945184:ci-bryan-final-alerts",
+      "HistoryData": "{\"actionState\":\"Succeeded\",\"stateUpdateTimestamp\":1797451590454,\"notificationResource\":\"arn:aws:sns:us-east-1:470415945184:ci-bryan-final-alerts\",\"publishedMessage\":\"{\\\"default\\\":\\\"{\\\\\\\"AlarmName\\\\\\\":\\\\\\\"ci-bryan-final-unhealthy\\\\\\\",\\\\\\\"AlarmDescription\\\\\\\":null,\\\\\\\"AWSAccountId\\\\\\\":\\\\\\\"470415945184\\\\\\\",\\\\\\\"AlarmConfigurationUpdatedTimestamp\\\\\\\":\\\\\\\"2026-12-16T16:29:22.353+0000\\\\\\\",\\\\\\\"NewStateValue\\\\\\\":\\\\\\\"ALARM\\\\\\\",\\\\\\\"NewStateReason\\\\\\\":\\\\\\\"Threshold Crossed: 2 datapoints [3.0 (16/12/26 20:03:00), 3.0 (16/12/26 20:02:00)] were greater than the threshold (0.0).\\\\\\\",\\\\\\\"StateChangeTime\\\\\\\":\\\\\\\"2026-12-16T20:06:30.454+0000\\\\\\\",\\\\\\\"Region\\\\\\\":\\\\\\\"US East (N. Virginia)\\\\\\\",\\\\\\\"AlarmArn\\\\\\\":\\\\\\\"arn:aws:cloudwatch:us-east-1:470415945184:alarm:ci-bryan-final-unhealthy\\\\\\\",\\\\\\\"OldStateValue\\\\\\\":\\\\\\\"OK\\\\\\\",\\\\\\\"ActionExecutedAfterMuteWindow\\\\\\\":false,\\\\\\\"OKActions\\\\\\\":[\\\\\\\"arn:aws:sns:us-east-1:470415945184:ci-bryan-final-alerts\\\\\\\"],\\\\\\\"AlarmActions\\\\\\\":[\\\\\\\"arn:aws:sns:us-east-1:470415945184:ci-bryan-final-alerts\\\\\\\"],\\\\\\\"InsufficientDataActions\\\\\\\":[],\\\\\\\"Trigger\\\\\\\":{\\\\\\\"MetricName\\\\\\\":\\\\\\\"UnHealthyHostCount\\\\\\\",\\\\\\\"Namespace\\\\\\\":\\\\\\\"AWS/ApplicationELB\\\\\\\",\\\\\\\"StatisticType\\\\\\\":\\\\\\\"Statistic\\\\\\\",\\\\\\\"Statistic\\\\\\\":\\\\\\\"MAXIMUM\\\\\\\",\\\\\\\"Unit\\\\\\\":null,\\\\\\\"Dimensions\\\\\\\":[{\\\\\\\"value\\\\\\\":\\\\\\\"targetgroup/ci-bryan-final-app/ebf5ccbb36784171\\\\\\\",\\\\\\\"name\\\\\\\":\\\\\\\"TargetGroup\\\\\\\"},{\\\\\\\"value\\\\\\\":\\\\\\\"app/ci-bryan-final-alb/0b39196a998addb7\\\\\\\",\\\\\\\"name\\\\\\\":\\\\\\\"LoadBalancer\\\\\\\"}],\\\\\\\"Period\\\\\\\":60,\\\\\\\"EvaluationPeriods\\\\\\\":2,\\\\\\\"ComparisonOperator\\\\\\\":\\\\\\\"GreaterThanThreshold\\\\\\\",\\\\\\\"Threshold\\\\\\\":0.0,\\\\\\\"TreatMissingData\\\\\\\":\\\\\\\"notBreaching\\\\\\\",\\\\\\\"EvaluateLowSampleCountPercentile\\\\\\\":\\\\\\\"\\\\\\\"}}\\\",\\\"sms\\\":\\\"ALARM: \\\\\\\"ci-bryan-final-unhealthy\\\\\\\" in US East (N. Virginia)\\\",\\\"email\\\":\\\"You are receiving this email because your Amazon CloudWatch Alarm \\\\\\\"ci-bryan-final-unhealthy\\\\\\\" in the US East (N. Virginia) region has entered the ALARM state, because \\\\\\\"Threshold Crossed: 2 datapoints [3.0 (16/12/26 20:03:00), 3.0 (16/12/26 20:02:00)] were greater than the threshold (0.0).\\\\\\\" at \\\\\\\"Wednesday 16 December, 2026 20:06:30 UTC\\\\\\\".\\\\n\\\\nView this alarm in the AWS Management Console:\\\\nhttps://us-east-1.console.aws.amazon.com/cloudwatch/deeplink.js?region=us-east-1#alarmsV2:alarm/ci-bryan-final-unhealthy\\\\n\\\\nAlarm Details:\\\\n- Name:                       ci-bryan-final-unhealthy\\\\n- Description:                \\\\n- State Change:               OK -> ALARM\\\\n- Reason for State Change:    Threshold Crossed: 2 datapoints [3.0 (16/12/26 20:03:00), 3.0 (16/12/26 20:02:00)] were greater than the threshold (0.0).\\\\n- Timestamp:                  Wednesday 16 December, 2026 20:06:30 UTC\\\\n- AWS Account:                470415945184\\\\n- Alarm Arn:                  arn:aws:cloudwatch:us-east-1:470415945184:alarm:ci-bryan-final-unhealthy\\\\n\\\\nThreshold:\\\\n- The alarm is in the ALARM state when the metric is GreaterThanThreshold 0.0 for at least 2 of the last 2 period(s) of 60 seconds. \\\\n\\\\nMonitored Metric:\\\\n- MetricNamespace:                     AWS/ApplicationELB\\\\n- MetricName:                          UnHealthyHostCount\\\\n- Dimensions:                          [TargetGroup = targetgroup/ci-bryan-final-app/ebf5ccbb36784171] [LoadBalancer = app/ci-bryan-final-alb/0b39196a998addb7]\\\\n- Period:                              60 seconds\\\\n- Statistic:                           Maximum\\\\n- Unit:                                not specified\\\\n- TreatMissingData:                    notBreaching\\\\n\\\\n\\\\nState Change Actions:\\\\n- OK: [arn:aws:sns:us-east-1:470415945184:ci-bryan-final-alerts]\\\\n- ALARM: [arn:aws:sns:us-east-1:470415945184:ci-bryan-final-alerts]\\\\n- INSUFFICIENT_DATA: \\\\n\\\"}\",\"error\":null,\"muteWindowEndTimestamp\":null}"
+    },
+    {
+      "AlarmName": "ci-bryan-final-unhealthy",
+      "AlarmType": "MetricAlarm",
+      "Timestamp": "2026-12-16 20:06:30.454000+00:00",
+      "HistoryItemType": "StateUpdate",
+      "HistorySummary": "Alarm updated from OK to ALARM",
+      "HistoryData": "{\"version\":\"1.0\",\"oldState\":{\"stateValue\":\"OK\",\"stateReason\":\"Threshold Crossed: 1 datapoint was received for 2 periods and 1 missing datapoint was treated as [NonBreaching].\",\"stateReasonData\":{\"version\":\"1.0\",\"queryDate\":\"2026-12-16T18:30:30.454+0000\",\"startDate\":\"2026-12-16T18:21:00.000+0000\",\"statistic\":\"Maximum\",\"period\":60,\"recentDatapoints\":[1.0],\"threshold\":0.0,\"evaluatedDatapoints\":[{\"timestamp\":\"2026-12-16T18:27:00.000+0000\"}]}},\"newState\":{\"stateValue\":\"ALARM\",\"stateReason\":\"Threshold Crossed: 2 datapoints [3.0 (16/12/26 20:03:00), 3.0 (16/12/26 20:02:00)] were greater than the threshold (0.0).\",\"stateReasonData\":{\"version\":\"1.0\",\"queryDate\":\"2026-12-16T20:06:30.453+0000\",\"startDate\":\"2026-12-16T20:02:00.000+0000\",\"statistic\":\"Maximum\",\"period\":60,\"recentDatapoints\":[3.0,3.0],\"threshold\":0.0,\"evaluatedDatapoints\":[{\"timestamp\":\"2026-12-16T20:03:00.000+0000\",\"sampleCount\":2.0,\"value\":3.0},{\"timestamp\":\"2026-12-16T20:02:00.000+0000\",\"sampleCount\":2.0,\"value\":3.0}]}}}"
+    },
+    {
+      "AlarmName": "ci-bryan-final-unhealthy",
+      "AlarmType": "MetricAlarm",
+      "Timestamp": "2026-12-16 18:30:30.506000+00:00",
+      "HistoryItemType": "Action",
+      "HistorySummary": "Successfully executed action arn:aws:sns:us-east-1:470415945184:ci-bryan-final-alerts",
+      "HistoryData": "{\"actionState\":\"Succeeded\",\"stateUpdateTimestamp\":1797445830455,\"notificationResource\":\"arn:aws:sns:us-east-1:470415945184:ci-bryan-final-alerts\",\"publishedMessage\":\"{\\\"default\\\":\\\"{\\\\\\\"AlarmName\\\\\\\":\\\\\\\"ci-bryan-final-unhealthy\\\\\\\",\\\\\\\"AlarmDescription\\\\\\\":null,\\\\\\\"AWSAccountId\\\\\\\":\\\\\\\"470415945184\\\\\\\",\\\\\\\"AlarmConfigurationUpdatedTimestamp\\\\\\\":\\\\\\\"2026-12-16T16:29:22.353+0000\\\\\\\",\\\\\\\"NewStateValue\\\\\\\":\\\\\\\"OK\\\\\\\",\\\\\\\"NewStateReason\\\\\\\":\\\\\\\"Threshold Crossed: 1 datapoint was received for 2 periods and 1 missing datapoint was treated as [NonBreaching].\\\\\\\",\\\\\\\"StateChangeTime\\\\\\\":\\\\\\\"2026-12-16T18:30:30.455+0000\\\\\\\",\\\\\\\"Region\\\\\\\":\\\\\\\"US East (N. Virginia)\\\\\\\",\\\\\\\"AlarmArn\\\\\\\":\\\\\\\"arn:aws:cloudwatch:us-east-1:470415945184:alarm:ci-bryan-final-unhealthy\\\\\\\",\\\\\\\"OldStateValue\\\\\\\":\\\\\\\"ALARM\\\\\\\",\\\\\\\"ActionExecutedAfterMuteWindow\\\\\\\":false,\\\\\\\"OKActions\\\\\\\":[\\\\\\\"arn:aws:sns:us-east-1:470415945184:ci-bryan-final-alerts\\\\\\\"],\\\\\\\"AlarmActions\\\\\\\":[\\\\\\\"arn:aws:sns:us-east-1:470415945184:ci-bryan-final-alerts\\\\\\\"],\\\\\\\"InsufficientDataActions\\\\\\\":[],\\\\\\\"Trigger\\\\\\\":{\\\\\\\"MetricName\\\\\\\":\\\\\\\"UnHealthyHostCount\\\\\\\",\\\\\\\"Namespace\\\\\\\":\\\\\\\"AWS/ApplicationELB\\\\\\\",\\\\\\\"StatisticType\\\\\\\":\\\\\\\"Statistic\\\\\\\",\\\\\\\"Statistic\\\\\\\":\\\\\\\"MAXIMUM\\\\\\\",\\\\\\\"Unit\\\\\\\":null,\\\\\\\"Dimensions\\\\\\\":[{\\\\\\\"value\\\\\\\":\\\\\\\"targetgroup/ci-bryan-final-app/ebf5ccbb36784171\\\\\\\",\\\\\\\"name\\\\\\\":\\\\\\\"TargetGroup\\\\\\\"},{\\\\\\\"value\\\\\\\":\\\\\\\"app/ci-bryan-final-alb/0b39196a998addb7\\\\\\\",\\\\\\\"name\\\\\\\":\\\\\\\"LoadBalancer\\\\\\\"}],\\\\\\\"Period\\\\\\\":60,\\\\\\\"EvaluationPeriods\\\\\\\":2,\\\\\\\"ComparisonOperator\\\\\\\":\\\\\\\"GreaterThanThreshold\\\\\\\",\\\\\\\"Threshold\\\\\\\":0.0,\\\\\\\"TreatMissingData\\\\\\\":\\\\\\\"notBreaching\\\\\\\",\\\\\\\"EvaluateLowSampleCountPercentile\\\\\\\":\\\\\\\"\\\\\\\"}}\\\",\\\"sms\\\":\\\"OK: \\\\\\\"ci-bryan-final-unhealthy\\\\\\\" in US East (N. Virginia)\\\",\\\"email\\\":\\\"You are receiving this email because your Amazon CloudWatch Alarm \\\\\\\"ci-bryan-final-unhealthy\\\\\\\" in the US East (N. Virginia) region has entered the OK state, because \\\\\\\"Threshold Crossed: 1 datapoint was received for 2 periods and 1 missing datapoint was treated as [NonBreaching].\\\\\\\" at \\\\\\\"Wednesday 16 December, 2026 18:30:30 UTC\\\\\\\".\\\\n\\\\nView this alarm in the AWS Management Console:\\\\nhttps://us-east-1.console.aws.amazon.com/cloudwatch/deeplink.js?region=us-east-1#alarmsV2:alarm/ci-bryan-final-unhealthy\\\\n\\\\nAlarm Details:\\\\n- Name:                       ci-bryan-final-unhealthy\\\\n- Description:                \\\\n- State Change:               ALARM -> OK\\\\n- Reason for State Change:    Threshold Crossed: 1 datapoint was received for 2 periods and 1 missing datapoint was treated as [NonBreaching].\\\\n- Timestamp:                  Wednesday 16 December, 2026 18:30:30 UTC\\\\n- AWS Account:                470415945184\\\\n- Alarm Arn:                  arn:aws:cloudwatch:us-east-1:470415945184:alarm:ci-bryan-final-unhealthy\\\\n\\\\nThreshold:\\\\n- The alarm is in the ALARM state when the metric is GreaterThanThreshold 0.0 for at least 2 of the last 2 period(s) of 60 seconds. \\\\n\\\\nMonitored Metric:\\\\n- MetricNamespace:                     AWS/ApplicationELB\\\\n- MetricName:                          UnHealthyHostCount\\\\n- Dimensions:                          [TargetGroup = targetgroup/ci-bryan-final-app/ebf5ccbb36784171] [LoadBalancer = app/ci-bryan-final-alb/0b39196a998addb7]\\\\n- Period:                              60 seconds\\\\n- Statistic:                           Maximum\\\\n- Unit:                                not specified\\\\n- TreatMissingData:                    notBreaching\\\\n\\\\n\\\\nState Change Actions:\\\\n- OK: [arn:aws:sns:us-east-1:470415945184:ci-bryan-final-alerts]\\\\n- ALARM: [arn:aws:sns:us-east-1:470415945184:ci-bryan-final-alerts]\\\\n- INSUFFICIENT_DATA: \\\\n\\\"}\",\"error\":null,\"muteWindowEndTimestamp\":null}"
+    },
+    {
+      "AlarmName": "ci-bryan-final-unhealthy",
+      "AlarmType": "MetricAlarm",
+      "Timestamp": "2026-12-16 18:30:30.455000+00:00",
+      "HistoryItemType": "StateUpdate",
+      "HistorySummary": "Alarm updated from ALARM to OK",
+      "HistoryData": "{\"version\":\"1.0\",\"oldState\":{\"stateValue\":\"ALARM\",\"stateReason\":\"Threshold Crossed: 2 datapoints [3.0 (16/12/26 16:36:00), 3.0 (16/12/26 16:35:00)] were greater than the threshold (0.0).\",\"stateReasonData\":{\"version\":\"1.0\",\"queryDate\":\"2026-12-16T16:39:30.454+0000\",\"startDate\":\"2026-12-16T16:35:00.000+0000\",\"statistic\":\"Maximum\",\"period\":60,\"recentDatapoints\":[3.0,3.0],\"threshold\":0.0,\"evaluatedDatapoints\":[{\"timestamp\":\"2026-12-16T16:36:00.000+0000\",\"sampleCount\":2.0,\"value\":3.0},{\"timestamp\":\"2026-12-16T16:35:00.000+0000\",\"sampleCount\":2.0,\"value\":3.0}]}},\"newState\":{\"stateValue\":\"OK\",\"stateReason\":\"Threshold Crossed: 1 datapoint was received for 2 periods and 1 missing datapoint was treated as [NonBreaching].\",\"stateReasonData\":{\"version\":\"1.0\",\"queryDate\":\"2026-12-16T18:30:30.454+0000\",\"startDate\":\"2026-12-16T18:21:00.000+0000\",\"statistic\":\"Maximum\",\"period\":60,\"recentDatapoints\":[1.0],\"threshold\":0.0,\"evaluatedDatapoints\":[{\"timestamp\":\"2026-12-16T18:27:00.000+0000\"}]}}}"
+    },
+    {
+      "AlarmName": "ci-bryan-final-unhealthy",
+      "AlarmType": "MetricAlarm",
+      "Timestamp": "2026-12-16 16:39:30.502000+00:00",
+      "HistoryItemType": "Action",
+      "HistorySummary": "Successfully executed action arn:aws:sns:us-east-1:470415945184:ci-bryan-final-alerts",
+      "HistoryData": "{\"actionState\":\"Succeeded\",\"stateUpdateTimestamp\":1797439170455,\"notificationResource\":\"arn:aws:sns:us-east-1:470415945184:ci-bryan-final-alerts\",\"publishedMessage\":\"{\\\"default\\\":\\\"{\\\\\\\"AlarmName\\\\\\\":\\\\\\\"ci-bryan-final-unhealthy\\\\\\\",\\\\\\\"AlarmDescription\\\\\\\":null,\\\\\\\"AWSAccountId\\\\\\\":\\\\\\\"470415945184\\\\\\\",\\\\\\\"AlarmConfigurationUpdatedTimestamp\\\\\\\":\\\\\\\"2026-12-16T16:29:22.353+0000\\\\\\\",\\\\\\\"NewStateValue\\\\\\\":\\\\\\\"ALARM\\\\\\\",\\\\\\\"NewStateReason\\\\\\\":\\\\\\\"Threshold Crossed: 2 datapoints [3.0 (16/12/26 16:36:00), 3.0 (16/12/26 16:35:00)] were greater than the threshold (0.0).\\\\\\\",\\\\\\\"StateChangeTime\\\\\\\":\\\\\\\"2026-12-16T16:39:30.455+0000\\\\\\\",\\\\\\\"Region\\\\\\\":\\\\\\\"US East (N. Virginia)\\\\\\\",\\\\\\\"AlarmArn\\\\\\\":\\\\\\\"arn:aws:cloudwatch:us-east-1:470415945184:alarm:ci-bryan-final-unhealthy\\\\\\\",\\\\\\\"OldStateValue\\\\\\\":\\\\\\\"OK\\\\\\\",\\\\\\\"ActionExecutedAfterMuteWindow\\\\\\\":false,\\\\\\\"OKActions\\\\\\\":[\\\\\\\"arn:aws:sns:us-east-1:470415945184:ci-bryan-final-alerts\\\\\\\"],\\\\\\\"AlarmActions\\\\\\\":[\\\\\\\"arn:aws:sns:us-east-1:470415945184:ci-bryan-final-alerts\\\\\\\"],\\\\\\\"InsufficientDataActions\\\\\\\":[],\\\\\\\"Trigger\\\\\\\":{\\\\\\\"MetricName\\\\\\\":\\\\\\\"UnHealthyHostCount\\\\\\\",\\\\\\\"Namespace\\\\\\\":\\\\\\\"AWS/ApplicationELB\\\\\\\",\\\\\\\"StatisticType\\\\\\\":\\\\\\\"Statistic\\\\\\\",\\\\\\\"Statistic\\\\\\\":\\\\\\\"MAXIMUM\\\\\\\",\\\\\\\"Unit\\\\\\\":null,\\\\\\\"Dimensions\\\\\\\":[{\\\\\\\"value\\\\\\\":\\\\\\\"targetgroup/ci-bryan-final-app/ebf5ccbb36784171\\\\\\\",\\\\\\\"name\\\\\\\":\\\\\\\"TargetGroup\\\\\\\"},{\\\\\\\"value\\\\\\\":\\\\\\\"app/ci-bryan-final-alb/0b39196a998addb7\\\\\\\",\\\\\\\"name\\\\\\\":\\\\\\\"LoadBalancer\\\\\\\"}],\\\\\\\"Period\\\\\\\":60,\\\\\\\"EvaluationPeriods\\\\\\\":2,\\\\\\\"ComparisonOperator\\\\\\\":\\\\\\\"GreaterThanThreshold\\\\\\\",\\\\\\\"Threshold\\\\\\\":0.0,\\\\\\\"TreatMissingData\\\\\\\":\\\\\\\"notBreaching\\\\\\\",\\\\\\\"EvaluateLowSampleCountPercentile\\\\\\\":\\\\\\\"\\\\\\\"}}\\\",\\\"sms\\\":\\\"ALARM: \\\\\\\"ci-bryan-final-unhealthy\\\\\\\" in US East (N. Virginia)\\\",\\\"email\\\":\\\"You are receiving this email because your Amazon CloudWatch Alarm \\\\\\\"ci-bryan-final-unhealthy\\\\\\\" in the US East (N. Virginia) region has entered the ALARM state, because \\\\\\\"Threshold Crossed: 2 datapoints [3.0 (16/12/26 16:36:00), 3.0 (16/12/26 16:35:00)] were greater than the threshold (0.0).\\\\\\\" at \\\\\\\"Wednesday 16 December, 2026 16:39:30 UTC\\\\\\\".\\\\n\\\\nView this alarm in the AWS Management Console:\\\\nhttps://us-east-1.console.aws.amazon.com/cloudwatch/deeplink.js?region=us-east-1#alarmsV2:alarm/ci-bryan-final-unhealthy\\\\n\\\\nAlarm Details:\\\\n- Name:                       ci-bryan-final-unhealthy\\\\n- Description:                \\\\n- State Change:               OK -> ALARM\\\\n- Reason for State Change:    Threshold Crossed: 2 datapoints [3.0 (16/12/26 16:36:00), 3.0 (16/12/26 16:35:00)] were greater than the threshold (0.0).\\\\n- Timestamp:                  Wednesday 16 December, 2026 16:39:30 UTC\\\\n- AWS Account:                470415945184\\\\n- Alarm Arn:                  arn:aws:cloudwatch:us-east-1:470415945184:alarm:ci-bryan-final-unhealthy\\\\n\\\\nThreshold:\\\\n- The alarm is in the ALARM state when the metric is GreaterThanThreshold 0.0 for at least 2 of the last 2 period(s) of 60 seconds. \\\\n\\\\nMonitored Metric:\\\\n- MetricNamespace:                     AWS/ApplicationELB\\\\n- MetricName:                          UnHealthyHostCount\\\\n- Dimensions:                          [TargetGroup = targetgroup/ci-bryan-final-app/ebf5ccbb36784171] [LoadBalancer = app/ci-bryan-final-alb/0b39196a998addb7]\\\\n- Period:                              60 seconds\\\\n- Statistic:                           Maximum\\\\n- Unit:                                not specified\\\\n- TreatMissingData:                    notBreaching\\\\n\\\\n\\\\nState Change Actions:\\\\n- OK: [arn:aws:sns:us-east-1:470415945184:ci-bryan-final-alerts]\\\\n- ALARM: [arn:aws:sns:us-east-1:470415945184:ci-bryan-final-alerts]\\\\n- INSUFFICIENT_DATA: \\\\n\\\"}\",\"error\":null,\"muteWindowEndTimestamp\":null}"
+    },
+    {
+      "AlarmName": "ci-bryan-final-unhealthy",
+      "AlarmType": "MetricAlarm",
+      "Timestamp": "2026-12-16 16:39:30.455000+00:00",
+      "HistoryItemType": "StateUpdate",
+      "HistorySummary": "Alarm updated from OK to ALARM",
+      "HistoryData": "{\"version\":\"1.0\",\"oldState\":{\"stateValue\":\"OK\",\"stateReason\":\"Threshold Crossed: no datapoints were received for 2 periods and 2 missing datapoints were treated as [NonBreaching].\",\"stateReasonData\":{\"version\":\"1.0\",\"queryDate\":\"2026-12-16T16:29:30.453+0000\",\"statistic\":\"Maximum\",\"period\":60,\"recentDatapoints\":[],\"threshold\":0.0,\"evaluatedDatapoints\":[{\"timestamp\":\"2026-12-16T16:26:00.000+0000\"}]}},\"newState\":{\"stateValue\":\"ALARM\",\"stateReason\":\"Threshold Crossed: 2 datapoints [3.0 (16/12/26 16:36:00), 3.0 (16/12/26 16:35:00)] were greater than the threshold (0.0).\",\"stateReasonData\":{\"version\":\"1.0\",\"queryDate\":\"2026-12-16T16:39:30.454+0000\",\"startDate\":\"2026-12-16T16:35:00.000+0000\",\"statistic\":\"Maximum\",\"period\":60,\"recentDatapoints\":[3.0,3.0],\"threshold\":0.0,\"evaluatedDatapoints\":[{\"timestamp\":\"2026-12-16T16:36:00.000+0000\",\"sampleCount\":2.0,\"value\":3.0},{\"timestamp\":\"2026-12-16T16:35:00.000+0000\",\"sampleCount\":2.0,\"value\":3.0}]}}}"
+    },
+    {
+      "AlarmName": "ci-bryan-final-unhealthy",
+      "AlarmType": "MetricAlarm",
+      "Timestamp": "2026-12-16 16:29:30.503000+00:00",
+      "HistoryItemType": "Action",
+      "HistorySummary": "Successfully executed action arn:aws:sns:us-east-1:470415945184:ci-bryan-final-alerts",
+      "HistoryData": "{\"actionState\":\"Succeeded\",\"stateUpdateTimestamp\":1797438570454,\"notificationResource\":\"arn:aws:sns:us-east-1:470415945184:ci-bryan-final-alerts\",\"publishedMessage\":\"{\\\"default\\\":\\\"{\\\\\\\"AlarmName\\\\\\\":\\\\\\\"ci-bryan-final-unhealthy\\\\\\\",\\\\\\\"AlarmDescription\\\\\\\":null,\\\\\\\"AWSAccountId\\\\\\\":\\\\\\\"470415945184\\\\\\\",\\\\\\\"AlarmConfigurationUpdatedTimestamp\\\\\\\":\\\\\\\"2026-12-16T16:29:22.353+0000\\\\\\\",\\\\\\\"NewStateValue\\\\\\\":\\\\\\\"OK\\\\\\\",\\\\\\\"NewStateReason\\\\\\\":\\\\\\\"Threshold Crossed: no datapoints were received for 2 periods and 2 missing datapoints were treated as [NonBreaching].\\\\\\\",\\\\\\\"StateChangeTime\\\\\\\":\\\\\\\"2026-12-16T16:29:30.454+0000\\\\\\\",\\\\\\\"Region\\\\\\\":\\\\\\\"US East (N. Virginia)\\\\\\\",\\\\\\\"AlarmArn\\\\\\\":\\\\\\\"arn:aws:cloudwatch:us-east-1:470415945184:alarm:ci-bryan-final-unhealthy\\\\\\\",\\\\\\\"OldStateValue\\\\\\\":\\\\\\\"INSUFFICIENT_DATA\\\\\\\",\\\\\\\"ActionExecutedAfterMuteWindow\\\\\\\":false,\\\\\\\"OKActions\\\\\\\":[\\\\\\\"arn:aws:sns:us-east-1:470415945184:ci-bryan-final-alerts\\\\\\\"],\\\\\\\"AlarmActions\\\\\\\":[\\\\\\\"arn:aws:sns:us-east-1:470415945184:ci-bryan-final-alerts\\\\\\\"],\\\\\\\"InsufficientDataActions\\\\\\\":[],\\\\\\\"Trigger\\\\\\\":{\\\\\\\"MetricName\\\\\\\":\\\\\\\"UnHealthyHostCount\\\\\\\",\\\\\\\"Namespace\\\\\\\":\\\\\\\"AWS/ApplicationELB\\\\\\\",\\\\\\\"StatisticType\\\\\\\":\\\\\\\"Statistic\\\\\\\",\\\\\\\"Statistic\\\\\\\":\\\\\\\"MAXIMUM\\\\\\\",\\\\\\\"Unit\\\\\\\":null,\\\\\\\"Dimensions\\\\\\\":[{\\\\\\\"value\\\\\\\":\\\\\\\"targetgroup/ci-bryan-final-app/ebf5ccbb36784171\\\\\\\",\\\\\\\"name\\\\\\\":\\\\\\\"TargetGroup\\\\\\\"},{\\\\\\\"value\\\\\\\":\\\\\\\"app/ci-bryan-final-alb/0b39196a998addb7\\\\\\\",\\\\\\\"name\\\\\\\":\\\\\\\"LoadBalancer\\\\\\\"}],\\\\\\\"Period\\\\\\\":60,\\\\\\\"EvaluationPeriods\\\\\\\":2,\\\\\\\"ComparisonOperator\\\\\\\":\\\\\\\"GreaterThanThreshold\\\\\\\",\\\\\\\"Threshold\\\\\\\":0.0,\\\\\\\"TreatMissingData\\\\\\\":\\\\\\\"notBreaching\\\\\\\",\\\\\\\"EvaluateLowSampleCountPercentile\\\\\\\":\\\\\\\"\\\\\\\"}}\\\",\\\"sms\\\":\\\"OK: \\\\\\\"ci-bryan-final-unhealthy\\\\\\\" in US East (N. Virginia)\\\",\\\"email\\\":\\\"You are receiving this email because your Amazon CloudWatch Alarm \\\\\\\"ci-bryan-final-unhealthy\\\\\\\" in the US East (N. Virginia) region has entered the OK state, because \\\\\\\"Threshold Crossed: no datapoints were received for 2 periods and 2 missing datapoints were treated as [NonBreaching].\\\\\\\" at \\\\\\\"Wednesday 16 December, 2026 16:29:30 UTC\\\\\\\".\\\\n\\\\nView this alarm in the AWS Management Console:\\\\nhttps://us-east-1.console.aws.amazon.com/cloudwatch/deeplink.js?region=us-east-1#alarmsV2:alarm/ci-bryan-final-unhealthy\\\\n\\\\nAlarm Details:\\\\n- Name:                       ci-bryan-final-unhealthy\\\\n- Description:                \\\\n- State Change:               INSUFFICIENT_DATA -> OK\\\\n- Reason for State Change:    Threshold Crossed: no datapoints were received for 2 periods and 2 missing datapoints were treated as [NonBreaching].\\\\n- Timestamp:                  Wednesday 16 December, 2026 16:29:30 UTC\\\\n- AWS Account:                470415945184\\\\n- Alarm Arn:                  arn:aws:cloudwatch:us-east-1:470415945184:alarm:ci-bryan-final-unhealthy\\\\n\\\\nThreshold:\\\\n- The alarm is in the ALARM state when the metric is GreaterThanThreshold 0.0 for at least 2 of the last 2 period(s) of 60 seconds. \\\\n\\\\nMonitored Metric:\\\\n- MetricNamespace:                     AWS/ApplicationELB\\\\n- MetricName:                          UnHealthyHostCount\\\\n- Dimensions:                          [TargetGroup = targetgroup/ci-bryan-final-app/ebf5ccbb36784171] [LoadBalancer = app/ci-bryan-final-alb/0b39196a998addb7]\\\\n- Period:                              60 seconds\\\\n- Statistic:                           Maximum\\\\n- Unit:                                not specified\\\\n- TreatMissingData:                    notBreaching\\\\n\\\\n\\\\nState Change Actions:\\\\n- OK: [arn:aws:sns:us-east-1:470415945184:ci-bryan-final-alerts]\\\\n- ALARM: [arn:aws:sns:us-east-1:470415945184:ci-bryan-final-alerts]\\\\n- INSUFFICIENT_DATA: \\\\n\\\"}\",\"error\":null,\"muteWindowEndTimestamp\":null}"
+    },
+    {
+      "AlarmName": "ci-bryan-final-unhealthy",
+      "AlarmType": "MetricAlarm",
+      "Timestamp": "2026-12-16 16:29:30.454000+00:00",
+      "HistoryItemType": "StateUpdate",
+      "HistorySummary": "Alarm updated from INSUFFICIENT_DATA to OK",
+      "HistoryData": "{\"version\":\"1.0\",\"oldState\":{\"stateValue\":\"INSUFFICIENT_DATA\",\"stateReason\":\"Unchecked: Initial alarm creation\"},\"newState\":{\"stateValue\":\"OK\",\"stateReason\":\"Threshold Crossed: no datapoints were received for 2 periods and 2 missing datapoints were treated as [NonBreaching].\",\"stateReasonData\":{\"version\":\"1.0\",\"queryDate\":\"2026-12-16T16:29:30.453+0000\",\"statistic\":\"Maximum\",\"period\":60,\"recentDatapoints\":[],\"threshold\":0.0,\"evaluatedDatapoints\":[{\"timestamp\":\"2026-12-16T16:26:00.000+0000\"}]}}}"
+    },
+    {
+      "AlarmName": "ci-bryan-final-unhealthy",
+      "AlarmType": "MetricAlarm",
+      "Timestamp": "2026-12-16 16:29:22.463000+00:00",
+      "HistoryItemType": "ConfigurationUpdate",
+      "HistorySummary": "Alarm \"ci-bryan-final-unhealthy\" created",
+      "HistoryData": "{\"version\":\"1.0\",\"type\":\"Create\",\"createdAlarm\":{\"alarmName\":\"ci-bryan-final-unhealthy\",\"alarmArn\":\"arn:aws:cloudwatch:us-east-1:470415945184:alarm:ci-bryan-final-unhealthy\",\"alarmConfigurationUpdatedTimestamp\":\"2026-12-16T16:29:22.353+0000\",\"namespace\":\"AWS/ApplicationELB\",\"metricName\":\"UnHealthyHostCount\",\"extendedStatistic\":\"MAXIMUM\",\"period\":60,\"dimensions\":[{\"value\":\"app/ci-bryan-final-alb/0b39196a998addb7\",\"name\":\"LoadBalancer\"},{\"value\":\"targetgroup/ci-bryan-final-app/ebf5ccbb36784171\",\"name\":\"TargetGroup\"}],\"threshold\":0.0,\"comparisonOperator\":\"GreaterThanThreshold\",\"evaluationPeriods\":2,\"treatMissingData\":\"notBreaching\",\"stateValue\":\"INSUFFICIENT_DATA\",\"stateUpdatedTimestamp\":\"2026-12-16T16:29:22.353+0000\",\"actionsEnabled\":true,\"alarmActions\":[\"arn:aws:sns:us-east-1:470415945184:ci-bryan-final-alerts\"],\"insufficientDataActions\":[],\"okactions\":[\"arn:aws:sns:us-east-1:470415945184:ci-bryan-final-alerts\"]}}"
+    }
+  ],
+  "database_metrics": [
+    {
+      "Namespace": "ci-bryan-final/Database",
+      "MetricName": "ReplicationLag",
+      "Dimensions": [
+        {
+          "Name": "Role",
+          "Value": "primary"
+        }
+      ]
+    },
+    {
+      "Namespace": "ci-bryan-final/Database",
+      "MetricName": "DiskUsedPercent",
+      "Dimensions": [
+        {
+          "Name": "Role",
+          "Value": "primary"
+        }
+      ]
+    },
+    {
+      "Namespace": "ci-bryan-final/Database",
+      "MetricName": "Connections",
+      "Dimensions": [
+        {
+          "Name": "Role",
+          "Value": "primary"
+        }
+      ]
+    },
+    {
+      "Namespace": "ci-bryan-final/Database",
+      "MetricName": "DiskUsedPercent",
+      "Dimensions": [
+        {
+          "Name": "Role",
+          "Value": "replica"
+        }
+      ]
+    },
+    {
+      "Namespace": "ci-bryan-final/Database",
+      "MetricName": "Connections",
+      "Dimensions": [
+        {
+          "Name": "Role",
+          "Value": "replica"
+        }
+      ]
+    },
+    {
+      "Namespace": "ci-bryan-final/Database",
+      "MetricName": "ReplicationLag",
+      "Dimensions": [
+        {
+          "Name": "Role",
+          "Value": "replica"
+        }
+      ]
+    }
+  ],
+  "host_memory_metrics": [
+    {
+      "Namespace": "ci-bryan-final/Host",
+      "MetricName": "mem_used_percent",
+      "Dimensions": [
+        {
+          "Name": "InstanceId",
+          "Value": "i-0bb3739b5247a7d35"
+        }
+      ]
+    },
+    {
+      "Namespace": "ci-bryan-final/Host",
+      "MetricName": "mem_used_percent",
+      "Dimensions": [
+        {
+          "Name": "InstanceId",
+          "Value": "i-0aad7c0cab64602d5"
+        }
+      ]
+    },
+    {
+      "Namespace": "ci-bryan-final/Host",
+      "MetricName": "mem_used_percent",
+      "Dimensions": [
+        {
+          "Name": "InstanceId",
+          "Value": "i-094768ee3367c5910"
+        }
+      ]
+    },
+    {
+      "Namespace": "ci-bryan-final/Host",
+      "MetricName": "mem_used_percent",
+      "Dimensions": [
+        {
+          "Name": "InstanceId",
+          "Value": "i-0aad3a7abb4273bb5"
+        }
+      ]
+    },
+    {
+      "Namespace": "ci-bryan-final/Host",
+      "MetricName": "mem_used_percent",
+      "Dimensions": [
+        {
+          "Name": "InstanceId",
+          "Value": "i-061fd968d59d594a0"
+        }
+      ]
+    }
+  ],
+  "request_logs": {
+    "queryLanguage": "CWLI",
+    "results": [
+      [
+        {
+          "field": "@timestamp",
+          "value": "2026-12-16 21:03:01.817"
+        },
+        {
+          "field": "@message",
+          "value": "2026-12-16T21:03:01.493561008Z stdout F {\"ts\": \"2026-12-16T21:03:01.490+00:00\", \"level\": \"INFO\", \"logger\": \"campus\", \"msg\": \"request\", \"request_id\": \"20d8bb946ba14f9d\", \"method\": \"GET\", \"path\": \"/healthz\", \"status\": 200, \"duration_ms\": 12.9}"
+        },
+        {
+          "field": "@ptr",
+          "value": "hotstore:NDcwNDE1OTQ1MTg0Oi9jaS1icnlhbi1maW5hbC9hcHAfMTc5NzQ1NDk4Nh8xNzk3NDU0OTg2ODIwHzM5MDgwMjk1NDQyNjI3OTYzMDQfMB8xNzk3NDU0OTgxODE3"
+        }
+      ],
+      [
+        {
+          "field": "@timestamp",
+          "value": "2026-12-16 21:03:01.386"
+        },
+        {
+          "field": "@message",
+          "value": "2026-12-16T21:02:56.929067604Z stdout F {\"ts\": \"2026-12-16T21:02:56.928+00:00\", \"level\": \"INFO\", \"logger\": \"campus\", \"msg\": \"request\", \"request_id\": \"768589f17b474eae\", \"method\": \"GET\", \"path\": \"/readyz\", \"status\": 200, \"duration_ms\": 8.5}"
+        },
+        {
+          "field": "@ptr",
+          "value": "hotstore:NDcwNDE1OTQ1MTg0Oi9jaS1icnlhbi1maW5hbC9hcHAfMTc5NzQ1NDk4MR8xNzk3NDU0OTgxNzk5HzkwMjcyMzIyMTAxMTA3NTgyOTQfMh8xNzk3NDU0OTgxMzg2"
+        }
+      ],
+      [
+        {
+          "field": "@timestamp",
+          "value": "2026-12-16 21:02:59.548"
+        },
+        {
+          "field": "@message",
+          "value": "2026-12-16T21:02:55.872879298Z stdout F {\"ts\": \"2026-12-16T21:02:55.872+00:00\", \"level\": \"INFO\", \"logger\": \"campus\", \"msg\": \"request\", \"request_id\": \"47bc100abca44c6e\", \"method\": \"GET\", \"path\": \"/readyz\", \"status\": 200, \"duration_ms\": 66.7}"
+        },
+        {
+          "field": "@ptr",
+          "value": "hotstore:NDcwNDE1OTQ1MTg0Oi9jaS1icnlhbi1maW5hbC9hcHAfMTc5NzQ1NDk4NB8xNzk3NDU0OTg0NTc5HzQ0MTQ5NTM3OTgwMTc4MjA0MTYfMB8xNzk3NDU0OTc5NTQ4"
+        }
+      ]
+    ],
+    "statistics": {
+      "recordsMatched": 34080.0,
+      "recordsScanned": 43920.0,
+      "estimatedRecordsSkipped": 459.0,
+      "bytesScanned": 11338856.0,
+      "estimatedBytesSkipped": 69580.0,
+      "logGroupsScanned": 1.0
+    },
+    "status": "Complete",
+    "ResponseMetadata": {
+      "RequestId": "8c9f99ad-dc06-449a-834a-5dfdf39552cb",
+      "HTTPStatusCode": 200,
+      "HTTPHeaders": {
+        "x-amzn-requestid": "8c9f99ad-dc06-449a-834a-5dfdf39552cb",
+        "content-type": "application/x-amz-json-1.1",
+        "content-length": "1825",
+        "date": "Wed, 16 Dec 2026 21:03:21 GMT"
+      },
+      "RetryAttempts": 0
+    }
+  },
+  "log_groups": [
+    {
+      "logGroupName": "/ci-bryan-final/app",
+      "retentionInDays": 7,
+      "storedBytes": 0
+    },
+    {
+      "logGroupName": "/ci-bryan-final/db",
+      "retentionInDays": 7,
+      "storedBytes": 0
+    }
+  ],
+  "snapshots": [
+    {
+      "SnapshotId": "snap-043239e5e19d41b7f",
+      "VolumeSize": 16,
+      "State": "completed",
+      "StartTime": "2026-12-16 18:00:05.721000+00:00",
+      "Encrypted": true
+    },
+    {
+      "SnapshotId": "snap-08714fc4361993bef",
+      "VolumeSize": 16,
+      "State": "completed",
+      "StartTime": "2026-12-16 21:00:11.569000+00:00",
+      "Encrypted": true
+    },
+    {
+      "SnapshotId": "snap-04ce2b657c4b26bdf",
+      "VolumeSize": 16,
+      "State": "completed",
+      "StartTime": "2026-12-16 20:07:31.181000+00:00",
+      "Encrypted": true
+    },
+    {
+      "SnapshotId": "snap-06147e4fa00446301",
+      "VolumeSize": 16,
+      "State": "completed",
+      "StartTime": "2026-12-16 20:01:49.715000+00:00",
+      "Encrypted": true
+    },
+    {
+      "SnapshotId": "snap-035df1b8287d93d5e",
+      "VolumeSize": 16,
+      "State": "completed",
+      "StartTime": "2026-12-16 17:00:05.488000+00:00",
+      "Encrypted": true
+    }
+  ]
+}

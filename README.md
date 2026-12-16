@@ -3,11 +3,10 @@
 Proyek final CSS4005 menggunakan aplikasi `campus-app` resmi, AWS Academy Learner Lab,
 Terraform, k3s, PostgreSQL primary/replica, S3, ECR, dan SSM Parameter Store.
 
-**Status: infrastruktur AWS dan replikasi database terverifikasi; aplikasi belum Ready.**
-CIDR bawaan pod k3s bertabrakan dengan VPC. Perbaikan dan tes regresinya sudah dibuat,
-tetapi belum diterapkan karena sesi lab membatalkan kredensial sementara.
-CI GitHub untuk tes, scan secret, build image, dan scan image/IaC sudah lulus.
-Drill failover, biaya aktual, dan bukti aplikasi berjalan masih perlu diselesaikan.
+**Status: aplikasi, database primary/replica, monitoring, dan deployment GitHub sudah berjalan.**
+28 tes lulus. Uji beban: 17.478 request, 1 gagal, p95 969 ms; HPA 2 ke 6 lalu kembali 2.
+Restore logical: 0,474 detik. Failover database: 49,578 detik, tanpa kehilangan baris
+yang teramati pada uji terkendali. Bukti mentah dan batas klaim tersedia di `evidence/` dan `REPORT.md`.
 Konfigurasi dalam `config/project.json` dipilih untuk proyek ini atas permintaan pengguna,
 bukan personal variant resmi dosen. Pemilik: MICHAEL BRYAN MANDEY (S26078853), CSS4005-ENG1.
 
@@ -41,7 +40,7 @@ flowchart TB
   end
 ```
 
-- Lima VM privat: tiga `t3.small` untuk k3s dan dua `t3.micro` untuk database.
+- Lima VM privat: satu `t3.medium` server, dua `t3.small` agent, dua `t3.micro` database.
 - CIDR pod yang telah diperbaiki: `10.244.0.0/16`; service: `10.96.0.0/12`.
 - Tidak ada public IP atau port SSH pada VM. Akses administrasi menggunakan SSM.
 - Database tetap di luar Kubernetes; disk data terenkripsi terpisah dari OS.
@@ -97,7 +96,9 @@ Learner Lab tidak menyediakan AWS Budgets; screenshot penghitung kredit menjadi 
 | `scripts/install_monitoring.py` | Prometheus/Grafana privat dan dashboard aplikasi |
 | `.github/workflows/ci.yml` | Tes, scan secret/image/IaC, validasi Terraform, deployment bersyarat |
 | `docs/` | Runbook, keputusan arsitektur, checklist bukti |
-| `REPORT.md` | Draf laporan dengan status bukti yang belum dikumpulkan |
+| `REPORT.md` | Laporan dengan hasil pengukuran dan batas klaim |
+| `output/pdf/REPORT.pdf` | Laporan PDF untuk ditinjau dan dikumpulkan |
+| `evidence/` | JSON/CSV operasi nyata dan grafik pengukuran |
 
 ## Asal kode dan referensi
 
@@ -111,5 +112,5 @@ Konfigurasi mengikuti dokumentasi [k3s](https://docs.k3s.io/installation/configu
 AI digunakan untuk membantu implementasi dan pemeriksaan; pemilik proyek tetap perlu memahami
 setiap file sebelum presentasi dan ujian lisan.
 
-Hasil CI yang teramati: [run lulus](https://github.com/MICHAELCUY-lang/css4005-cloud-final/actions/runs/49850513394).
-Langkah pemulihan sesi dan pekerjaan tersisa: [status pengerjaan](docs/STATUS.md).
+Hasil CI yang teramati: [run deployment lulus](https://github.com/MICHAELCUY-lang/css4005-cloud-final/actions/runs/49898236707).
+Detail kondisi dan batas pengujian: [status proyek](docs/STATUS.md).

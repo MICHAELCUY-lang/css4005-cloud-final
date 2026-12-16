@@ -46,7 +46,7 @@ sudo systemctl status postgresql  # VM database
 ```
 
 Jika bootstrap gagal, periksa cloud-init dan journal secara lokal. Jangan membagikan log mentah
-sebelum memeriksa adanya kredensial. Belum ada bukti bootstrap berhasil di AWS pada draf ini.
+sebelum memeriksa adanya kredensial. Bukti bootstrap dan operasi aktual ada di direktori evidence/.
 
 ## 3. Build dan deploy aplikasi
 
@@ -86,7 +86,8 @@ Gunakan domain dan sertifikat terverifikasi jika ingin menghilangkan peringatan 
    `CLOUD_APP_OWNER`. Setelah runner siap, set `CLOUD_DEPLOY_ENABLED=true`.
 5. Merge/push ke `main` akan build, scan, push ECR, deploy dan memeriksa readiness.
 
-Deployment belum diaktifkan atau dijalankan pada GitHub. Registrasi runner memerlukan akun GitHub pemilik.
+Runner proyek sudah didaftarkan dengan persetujuan pengguna dan deployment main sudah aktif.
+Run 49898236707 berhasil sampai deployment. Periksa status runner setelah setiap sesi lab dimulai.
 
 ## 5. Bukti operasi
 

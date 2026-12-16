@@ -1,0 +1,270 @@
+{
+  "started_at": "2026-12-16T20:51:07.686946+00:00",
+  "fault": "Additional project target on closed TCP port 18080",
+  "samples": [
+    {
+      "at": "2026-12-16T20:51:09.775421+00:00",
+      "alarm": "OK",
+      "test_target_health": {
+        "State": "initial",
+        "Reason": "Elb.RegistrationInProgress",
+        "Description": "Target registration is in progress"
+      }
+    },
+    {
+      "at": "2026-12-16T20:51:26.668995+00:00",
+      "alarm": "OK",
+      "test_target_health": {
+        "State": "initial",
+        "Reason": "Elb.RegistrationInProgress",
+        "Description": "Target registration is in progress"
+      }
+    },
+    {
+      "at": "2026-12-16T20:51:43.578994+00:00",
+      "alarm": "OK",
+      "test_target_health": {
+        "State": "unhealthy",
+        "Reason": "Target.Timeout",
+        "Description": "Request timed out"
+      }
+    },
+    {
+      "at": "2026-12-16T20:52:00.420148+00:00",
+      "alarm": "OK",
+      "test_target_health": {
+        "State": "unhealthy",
+        "Reason": "Target.Timeout",
+        "Description": "Request timed out"
+      }
+    },
+    {
+      "at": "2026-12-16T20:52:17.275309+00:00",
+      "alarm": "OK",
+      "test_target_health": {
+        "State": "unhealthy",
+        "Reason": "Target.Timeout",
+        "Description": "Request timed out"
+      }
+    },
+    {
+      "at": "2026-12-16T20:52:34.295741+00:00",
+      "alarm": "OK",
+      "test_target_health": {
+        "State": "unhealthy",
+        "Reason": "Target.Timeout",
+        "Description": "Request timed out"
+      }
+    },
+    {
+      "at": "2026-12-16T20:52:51.180945+00:00",
+      "alarm": "OK",
+      "test_target_health": {
+        "State": "unhealthy",
+        "Reason": "Target.Timeout",
+        "Description": "Request timed out"
+      }
+    },
+    {
+      "at": "2026-12-16T20:53:08.006192+00:00",
+      "alarm": "OK",
+      "test_target_health": {
+        "State": "unhealthy",
+        "Reason": "Target.Timeout",
+        "Description": "Request timed out"
+      }
+    },
+    {
+      "at": "2026-12-16T20:53:24.793480+00:00",
+      "alarm": "OK",
+      "test_target_health": {
+        "State": "unhealthy",
+        "Reason": "Target.Timeout",
+        "Description": "Request timed out"
+      }
+    },
+    {
+      "at": "2026-12-16T20:53:41.696990+00:00",
+      "alarm": "OK",
+      "test_target_health": {
+        "State": "unhealthy",
+        "Reason": "Target.Timeout",
+        "Description": "Request timed out"
+      }
+    },
+    {
+      "at": "2026-12-16T20:53:58.621009+00:00",
+      "alarm": "OK",
+      "test_target_health": {
+        "State": "unhealthy",
+        "Reason": "Target.Timeout",
+        "Description": "Request timed out"
+      }
+    },
+    {
+      "at": "2026-12-16T20:54:15.695133+00:00",
+      "alarm": "OK",
+      "test_target_health": {
+        "State": "unhealthy",
+        "Reason": "Target.Timeout",
+        "Description": "Request timed out"
+      }
+    },
+    {
+      "at": "2026-12-16T20:54:32.524649+00:00",
+      "alarm": "OK",
+      "test_target_health": {
+        "State": "unhealthy",
+        "Reason": "Target.Timeout",
+        "Description": "Request timed out"
+      }
+    },
+    {
+      "at": "2026-12-16T20:54:48.789818+00:00",
+      "alarm": "OK",
+      "test_target_health": {
+        "State": "unhealthy",
+        "Reason": "Target.Timeout",
+        "Description": "Request timed out"
+      }
+    },
+    {
+      "at": "2026-12-16T20:55:05.098750+00:00",
+      "alarm": "OK",
+      "test_target_health": {
+        "State": "unhealthy",
+        "Reason": "Target.Timeout",
+        "Description": "Request timed out"
+      }
+    },
+    {
+      "at": "2026-12-16T20:55:22.736961+00:00",
+      "alarm": "OK",
+      "test_target_health": {
+        "State": "unhealthy",
+        "Reason": "Target.Timeout",
+        "Description": "Request timed out"
+      }
+    },
+    {
+      "at": "2026-12-16T20:55:39.674901+00:00",
+      "alarm": "ALARM",
+      "test_target_health": {
+        "State": "unhealthy",
+        "Reason": "Target.Timeout",
+        "Description": "Request timed out"
+      }
+    },
+    {
+      "at": "2026-12-16T20:55:40.361664+00:00",
+      "alarm": "ALARM",
+      "test_target_health": {
+        "State": "draining",
+        "Reason": "Target.DeregistrationInProgress",
+        "Description": "Target deregistration is in progress"
+      }
+    },
+    {
+      "at": "2026-12-16T20:55:57.149889+00:00",
+      "alarm": "ALARM",
+      "test_target_health": {
+        "State": "unused",
+        "Reason": "Target.NotRegistered",
+        "Description": "Target is not registered to the target group"
+      }
+    },
+    {
+      "at": "2026-12-16T20:56:14.008493+00:00",
+      "alarm": "ALARM",
+      "test_target_health": {
+        "State": "unused",
+        "Reason": "Target.NotRegistered",
+        "Description": "Target is not registered to the target group"
+      }
+    },
+    {
+      "at": "2026-12-16T20:56:30.854252+00:00",
+      "alarm": "ALARM",
+      "test_target_health": {
+        "State": "unused",
+        "Reason": "Target.NotRegistered",
+        "Description": "Target is not registered to the target group"
+      }
+    },
+    {
+      "at": "2026-12-16T20:56:47.693251+00:00",
+      "alarm": "ALARM",
+      "test_target_health": {
+        "State": "unused",
+        "Reason": "Target.NotRegistered",
+        "Description": "Target is not registered to the target group"
+      }
+    },
+    {
+      "at": "2026-12-16T20:57:04.596994+00:00",
+      "alarm": "ALARM",
+      "test_target_health": {
+        "State": "unused",
+        "Reason": "Target.NotRegistered",
+        "Description": "Target is not registered to the target group"
+      }
+    },
+    {
+      "at": "2026-12-16T20:57:22.151257+00:00",
+      "alarm": "ALARM",
+      "test_target_health": {
+        "State": "unused",
+        "Reason": "Target.NotRegistered",
+        "Description": "Target is not registered to the target group"
+      }
+    },
+    {
+      "at": "2026-12-16T20:57:38.397813+00:00",
+      "alarm": "ALARM",
+      "test_target_health": {
+        "State": "unused",
+        "Reason": "Target.NotRegistered",
+        "Description": "Target is not registered to the target group"
+      }
+    },
+    {
+      "at": "2026-12-16T20:57:55.530554+00:00",
+      "alarm": "ALARM",
+      "test_target_health": {
+        "State": "unused",
+        "Reason": "Target.NotRegistered",
+        "Description": "Target is not registered to the target group"
+      }
+    },
+    {
+      "at": "2026-12-16T20:58:12.393571+00:00",
+      "alarm": "ALARM",
+      "test_target_health": {
+        "State": "unused",
+        "Reason": "Target.NotRegistered",
+        "Description": "Target is not registered to the target group"
+      }
+    },
+    {
+      "at": "2026-12-16T20:58:30.365563+00:00",
+      "alarm": "ALARM",
+      "test_target_health": {
+        "State": "unused",
+        "Reason": "Target.NotRegistered",
+        "Description": "Target is not registered to the target group"
+      }
+    },
+    {
+      "at": "2026-12-16T20:58:46.590046+00:00",
+      "alarm": "OK",
+      "test_target_health": {
+        "State": "unused",
+        "Reason": "Target.NotRegistered",
+        "Description": "Target is not registered to the target group"
+      }
+    }
+  ],
+  "firing_observed": true,
+  "test_target_removed_at": "2026-12-16T20:55:39.922345+00:00",
+  "resolved_observed": true
+}

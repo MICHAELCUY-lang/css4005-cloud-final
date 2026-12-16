@@ -1,55 +1,19 @@
-# Status pengerjaan
+# Status proyek CSS4005
 
 Pemilik: MICHAEL BRYAN MANDEY, S26078853, CSS4005-ENG1.
-Status ini menyatakan hasil yang benar-benar diperiksa, bukan checklist kelulusan final.
 
-## Sudah terverifikasi
+Aplikasi, database primary/replica, penyimpanan, monitoring dan CI/CD telah berjalan di AWS Academy us-east-1. Lihat REPORT.md untuk batas pengujian dan bukti aktual. Nilai konfigurasi merupakan pilihan proyek karena pengguna meminta melewati personal variant yang belum tersedia.
 
-- Repository publik dibuat dari template dosen: https://github.com/MICHAELCUY-lang/css4005-cloud-final.
-- Terraform membuat VPC, enam subnet, NAT, ALB HTTPS, lima VM privat, ECR, bucket,
-  secret SSM, log groups, alarm dan dashboard CloudWatch.
-- Tiga node k3s sempat Ready pada dua zone; semua VM tanpa public IP dan memakai SSM.
-- PostgreSQL primary dan replica menunjukkan streaming asynchronous dan recovery mode pada replica.
-- Pengaturan password server: panjang minimum 14 dan minimal satu simbol.
-- Timer logical backup, snapshot dan metrik database tersedia.
-- Bucket menunjukkan versioning, enkripsi, lifecycle dan seluruh public-access blocks aktif.
-- Uji Docker dengan PostgreSQL nyata lulus: readiness, CRUD, attachment, non-root,
-  root filesystem read-only dan penolakan DDL oleh app_rw.
-- Tes lokal: 28 lulus; satu tes topologi Terraform dengan provider tiruan lulus.
-- GitHub CI tes, gitleaks, build dan pemindaian image/IaC lulus pada run 49850513394.
-- Image aplikasi yang telah dipindai tersedia di ECR dengan tag
-  `4afc8bd074fd4b91bac8a28c3f0f20d2fd4389de`.
+Hasil terukur:
+- 28 tes aplikasi/konfigurasi lulus, validasi dan satu mock test Terraform lulus.
+- CI run 49898236707 lulus sampai deployment ke ECR/k3s.
+- Load test 17.478 request, 1 gagal, p95 969 ms; HPA 2 ke 6 lalu kembali 2.
+- Restore logical 0,474 detik; failover database 49,578 detik dengan 0 baris hilang yang teramati pada replica yang sudah sinkron.
+- Uji role SQL dan password lemah ditolak. URL S3 kedaluwarsa menghasilkan 403.
+- Kedua database tidak dapat diakses dari VM uji subnet publik. Resource probe sudah dibersihkan.
+- Primary dan replica semula kembali streaming setelah failback.
+- Terraform plan terakhir: no changes.
 
-## Penyebab pekerjaan cloud tertahan
+Catatan yang tidak boleh ditutupi: full clean destroy/apply belum diukur, SNS belum memiliki subscription manusia, sertifikat self-signed, satu server kontrol dan satu NAT, serta estimasi 24/7 melampaui USD 15/bulan. Kredit AWS Academy dipakai, bukan klaim gratis tanpa batas. Video belum direkam; resource utama belum di-teardown karena disiapkan untuk demonstrasi.
 
-Sesi Learner Lab mencabut kredensial melalui policy `voc-cancel-cred`.
-Ini memblokir EC2 dan SSM sampai pengguna memulai sesi lab dan memperbarui kredensial lokal.
-Halaman AWS Academy meminta login kembali. Jangan kirim credential atau password melalui chat.
-
-Perbaikan CIDR belum diterapkan: VPC memakai 10.42.0.0/16, yang sama dengan default pod k3s.
-`infra/bootstrap.py` kini menetapkan pod 10.244.0.0/16 dan service 10.96.0.0/12, dengan tes
-yang menolak overlap. Aplikasi dan monitoring belum Ready, sehingga belum ada klaim live demo berhasil.
-
-## Setelah sesi lab aktif kembali
-
-1. Perbarui profil AWS lokal dengan credential sementara dari AWS Details.
-2. Jalankan `python -m scripts.preflight`; pastikan akun dan LabInstanceProfile benar.
-3. Verifikasi VM sudah running/SSM Online, lalu `python -m scripts.rebuild_cluster`.
-   Skrip hanya membangun ulang k3s, tidak menghapus database atau bucket.
-4. Jalankan `python -m scripts.deploy_existing --sha 4afc8bd074fd4b91bac8a28c3f0f20d2fd4389de`.
-5. Jalankan installer monitoring dan `python -m scripts.setup_ci_runner`.
-   Pengguna telah menyetujui runner khusus proyek. Registrasi belum berhasil dilakukan.
-6. Kumpulkan bukti aplikasi, signed URL expiry, role denials, password rejection,
-   backup/restore, load test/HPA, rolling update/rollback, pod/node/zone drill dan DB failover.
-7. Tampilkan satu alert firing/resolving, log request_id, grafik monitoring dan biaya/kredit lab.
-8. Perbarui REPORT.md, ekspor ulang PDF, siapkan presentasi dan rekam demo.
-9. Sinkronkan launch template dengan bootstrap terbaru dan ukur rebuild yang bersih.
-10. Setelah penilaian, hapus runner serta resource proyek dan simpan bukti teardown.
-
-## Ketentuan yang tetap berlaku
-
-Konfigurasi ini merupakan pilihan pengguna karena personal variant dilewati.
-Rubrik dapat membatasi nilai karena variant resmi belum diikuti.
-Biaya 24/7 belum dihitung; resource lab menghabiskan kredit selama hidup.
-NAT dan ALB tidak otomatis dihapus oleh skrip saat credential dicabut.
-Laporan PDF yang tersedia adalah laporan kemajuan, belum siap dianggap laporan pengumpulan final.
+Lihat evidence/ untuk data mentah. Drill tambahan dan release setelah perbaikan graceful shutdown dicatat pada indeks bukti. Jangan menganggap kegagalan dalam rekaman maintenance sebagai seluruhnya akibat rolling update.

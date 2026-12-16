@@ -1,0 +1,241 @@
+{
+  "started_at": "2026-12-16T20:47:05.055010+00:00",
+  "stopped_roles": [
+    "agent_b",
+    "replica"
+  ],
+  "scope": "Simulated outage of workload VMs in zone B, not a physical AWS AZ outage",
+  "samples": [
+    {
+      "at": "2026-12-16T20:47:13.995397+00:00",
+      "elapsed_seconds": 8.1,
+      "alarm": "OK",
+      "pods": [
+        {
+          "name": "campus-app-7fd878fbf4-b6kxt",
+          "node": "ip-10-42-10-11",
+          "deleting": false,
+          "ready": true
+        },
+        {
+          "name": "campus-app-7fd878fbf4-v4cdw",
+          "node": "ip-10-42-10-11",
+          "deleting": false,
+          "ready": true
+        }
+      ]
+    },
+    {
+      "at": "2026-12-16T20:47:47.858436+00:00",
+      "elapsed_seconds": 42.0,
+      "alarm": "OK",
+      "pods": [
+        {
+          "name": "campus-app-7fd878fbf4-b6kxt",
+          "node": "ip-10-42-10-11",
+          "deleting": false,
+          "ready": true
+        },
+        {
+          "name": "campus-app-7fd878fbf4-v4cdw",
+          "node": "ip-10-42-10-11",
+          "deleting": false,
+          "ready": true
+        }
+      ]
+    },
+    {
+      "at": "2026-12-16T20:48:20.360767+00:00",
+      "elapsed_seconds": 74.5,
+      "alarm": "OK",
+      "pods": [
+        {
+          "name": "campus-app-7fd878fbf4-b6kxt",
+          "node": "ip-10-42-10-11",
+          "deleting": false,
+          "ready": true
+        },
+        {
+          "name": "campus-app-7fd878fbf4-v4cdw",
+          "node": "ip-10-42-10-11",
+          "deleting": false,
+          "ready": true
+        }
+      ]
+    },
+    {
+      "at": "2026-12-16T20:48:52.585155+00:00",
+      "elapsed_seconds": 106.7,
+      "alarm": "OK",
+      "pods": [
+        {
+          "name": "campus-app-7fd878fbf4-b6kxt",
+          "node": "ip-10-42-10-11",
+          "deleting": false,
+          "ready": true
+        },
+        {
+          "name": "campus-app-7fd878fbf4-v4cdw",
+          "node": "ip-10-42-10-11",
+          "deleting": false,
+          "ready": true
+        }
+      ]
+    },
+    {
+      "at": "2026-12-16T20:49:24.899817+00:00",
+      "elapsed_seconds": 139.0,
+      "alarm": "OK",
+      "pods": [
+        {
+          "name": "campus-app-7fd878fbf4-b6kxt",
+          "node": "ip-10-42-10-11",
+          "deleting": false,
+          "ready": true
+        },
+        {
+          "name": "campus-app-7fd878fbf4-v4cdw",
+          "node": "ip-10-42-10-11",
+          "deleting": false,
+          "ready": true
+        }
+      ]
+    },
+    {
+      "at": "2026-12-16T20:49:57.166917+00:00",
+      "elapsed_seconds": 171.2,
+      "alarm": "OK",
+      "pods": [
+        {
+          "name": "campus-app-7fd878fbf4-b6kxt",
+          "node": "ip-10-42-10-11",
+          "deleting": false,
+          "ready": true
+        },
+        {
+          "name": "campus-app-7fd878fbf4-v4cdw",
+          "node": "ip-10-42-10-11",
+          "deleting": false,
+          "ready": true
+        }
+      ]
+    },
+    {
+      "at": "2026-12-16T20:50:30.096289+00:00",
+      "elapsed_seconds": 204.2,
+      "alarm": "OK",
+      "pods": [
+        {
+          "name": "campus-app-7fd878fbf4-b6kxt",
+          "node": "ip-10-42-10-11",
+          "deleting": false,
+          "ready": true
+        },
+        {
+          "name": "campus-app-7fd878fbf4-v4cdw",
+          "node": "ip-10-42-10-11",
+          "deleting": false,
+          "ready": true
+        }
+      ]
+    },
+    {
+      "at": "2026-12-16T20:51:03.004850+00:00",
+      "elapsed_seconds": 237.1,
+      "alarm": "OK",
+      "pods": [
+        {
+          "name": "campus-app-7fd878fbf4-b6kxt",
+          "node": "ip-10-42-10-11",
+          "deleting": false,
+          "ready": true
+        },
+        {
+          "name": "campus-app-7fd878fbf4-v4cdw",
+          "node": "ip-10-42-10-11",
+          "deleting": false,
+          "ready": true
+        }
+      ]
+    },
+    {
+      "at": "2026-12-16T20:51:35.333794+00:00",
+      "elapsed_seconds": 269.4,
+      "alarm": "OK",
+      "pods": [
+        {
+          "name": "campus-app-7fd878fbf4-b6kxt",
+          "node": "ip-10-42-10-11",
+          "deleting": false,
+          "ready": true
+        },
+        {
+          "name": "campus-app-7fd878fbf4-v4cdw",
+          "node": "ip-10-42-10-11",
+          "deleting": false,
+          "ready": true
+        }
+      ]
+    },
+    {
+      "at": "2026-12-16T20:52:08.914893+00:00",
+      "elapsed_seconds": 303.0,
+      "alarm": "OK",
+      "pods": [
+        {
+          "name": "campus-app-7fd878fbf4-b6kxt",
+          "node": "ip-10-42-10-11",
+          "deleting": false,
+          "ready": true
+        },
+        {
+          "name": "campus-app-7fd878fbf4-v4cdw",
+          "node": "ip-10-42-10-11",
+          "deleting": false,
+          "ready": true
+        }
+      ]
+    },
+    {
+      "at": "2026-12-16T20:52:41.800721+00:00",
+      "elapsed_seconds": 335.9,
+      "alarm": "OK",
+      "pods": [
+        {
+          "name": "campus-app-7fd878fbf4-b6kxt",
+          "node": "ip-10-42-10-11",
+          "deleting": false,
+          "ready": true
+        },
+        {
+          "name": "campus-app-7fd878fbf4-v4cdw",
+          "node": "ip-10-42-10-11",
+          "deleting": false,
+          "ready": true
+        }
+      ]
+    },
+    {
+      "at": "2026-12-16T20:53:14.562163+00:00",
+      "elapsed_seconds": 368.7,
+      "alarm": "OK",
+      "pods": [
+        {
+          "name": "campus-app-7fd878fbf4-b6kxt",
+          "node": "ip-10-42-10-11",
+          "deleting": false,
+          "ready": true
+        },
+        {
+          "name": "campus-app-7fd878fbf4-v4cdw",
+          "node": "ip-10-42-10-11",
+          "deleting": false,
+          "ready": true
+        }
+      ]
+    }
+  ],
+  "restart_requested_at": "2026-12-16T20:53:43.291931+00:00",
+  "completed_at": "2026-12-16T20:54:08.523933+00:00",
+  "vms_running": true
+}

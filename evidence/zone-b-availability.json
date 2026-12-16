@@ -1,0 +1,6 @@
+{
+  "requests": 2532,
+  "failures": 25,
+  "p95_ms": 703.0,
+  "samples": "evidence\\zone-b-availability.csv"
+}
