@@ -25,6 +25,6 @@ variant.json
 *.tfvars.json
 *.tfplan
 crash.log
-secrets/
+/secrets/
 .tools/
 tmp/

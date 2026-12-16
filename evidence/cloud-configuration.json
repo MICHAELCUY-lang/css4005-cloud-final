@@ -1,0 +1,101 @@
+{
+  "checked_at": "2026-12-16T16:44:54.011061+00:00",
+  "project": "ci-bryan-final",
+  "region": "us-east-1",
+  "buckets": {
+    "ci-bryan-final-470415945184-files": {
+      "versioning": "Enabled",
+      "public_access": {
+        "BlockPublicAcls": true,
+        "IgnorePublicAcls": true,
+        "BlockPublicPolicy": true,
+        "RestrictPublicBuckets": true
+      },
+      "encryption": {
+        "Rules": [
+          {
+            "ApplyServerSideEncryptionByDefault": {
+              "SSEAlgorithm": "AES256"
+            },
+            "BucketKeyEnabled": false
+          }
+        ]
+      },
+      "lifecycle": [
+        {
+          "ID": "version-retention",
+          "Filter": {
+            "Prefix": ""
+          },
+          "Status": "Enabled",
+          "NoncurrentVersionExpiration": {
+            "NoncurrentDays": 7
+          },
+          "AbortIncompleteMultipartUpload": {
+            "DaysAfterInitiation": 1
+          }
+        },
+        {
+          "ID": "cold-attachments",
+          "Filter": {
+            "ObjectSizeGreaterThan": 131072
+          },
+          "Status": "Enabled",
+          "Transitions": [
+            {
+              "Days": 30,
+              "StorageClass": "STANDARD_IA"
+            }
+          ]
+        }
+      ]
+    },
+    "ci-bryan-final-470415945184-backups": {
+      "versioning": "Enabled",
+      "public_access": {
+        "BlockPublicAcls": true,
+        "IgnorePublicAcls": true,
+        "BlockPublicPolicy": true,
+        "RestrictPublicBuckets": true
+      },
+      "encryption": {
+        "Rules": [
+          {
+            "ApplyServerSideEncryptionByDefault": {
+              "SSEAlgorithm": "AES256"
+            },
+            "BucketKeyEnabled": false
+          }
+        ]
+      },
+      "lifecycle": [
+        {
+          "ID": "version-retention",
+          "Filter": {
+            "Prefix": ""
+          },
+          "Status": "Enabled",
+          "NoncurrentVersionExpiration": {
+            "NoncurrentDays": 7
+          },
+          "AbortIncompleteMultipartUpload": {
+            "DaysAfterInitiation": 1
+          }
+        },
+        {
+          "Expiration": {
+            "Days": 7
+          },
+          "ID": "backup-retention",
+          "Filter": {
+            "Prefix": ""
+          },
+          "Status": "Enabled"
+        }
+      ]
+    }
+  },
+  "cluster": "NAME             STATUS   ROLES           AGE     VERSION        ZONE\nip-10-42-10-10   Ready    control-plane   6m44s   v1.37.3+k3s1   us-east-1a\nip-10-42-10-11   Ready    <none>          6m34s   v1.37.3+k3s1   us-east-1a\nip-10-42-11-10   Ready    <none>          6m36s   v1.37.3+k3s1   us-east-1b\n",
+  "primary": "BOOTSTRAP_READY\n application_name |   state   | sync_state \n------------------+-----------+------------\n 14/main          | streaming | async\n(1 row)\n\n credcheck.password_min_length \n-------------------------------\n 14\n(1 row)\n\n credcheck.password_min_special \n--------------------------------\n 1\n(1 row)\n\nNEXT                        LEFT          LAST                        PASSED  UNIT                         ACTIVATES\nWed 2026-12-16 16:46:00 UTC 46s left      Wed 2026-12-16 16:45:03 UTC 10s ago cloud-final-db-metrics.timer cloud-final-db-metrics.service\nWed 2026-12-16 16:50:00 UTC 4min 46s left n/a                         n/a     cloud-final-backup.timer     cloud-final-backup.service\nWed 2026-12-16 17:00:00 UTC 14min left    n/a                         n/a     cloud-final-snapshot.timer   cloud-final-snapshot.service\n\n3 timers listed.\nPass --all to see loaded but inactive timers, too.\n",
+  "replica": "BOOTSTRAP_READY\n pg_is_in_recovery \n-------------------\n t\n(1 row)\n\n"
+}

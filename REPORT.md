@@ -1,8 +1,8 @@
 # CSS4005 Final Project Report
 
-**DRAFT IMPLEMENTATION - NOT A COMPLETED CLOUD REPORT.**
-No cloud deployment, spend, failover result or GitHub pipeline success has been claimed.
-Replace pending entries only with observed results and labelled evidence.
+**IMPLEMENTATION REPORT - VERIFICATION IN PROGRESS.**
+AWS resources and the three-node cluster are deployed. Database and application checks,
+failure drills, monitoring and CI/CD evidence are being collected; pending entries remain labelled.
 Configuration was selected at the user's request; it is not an instructor-issued personal variant.
 
 ## 0. Cover

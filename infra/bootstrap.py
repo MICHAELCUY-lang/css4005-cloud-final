@@ -106,7 +106,7 @@ json.dump({'apiVersion': 'credentialprovider.kubelet.k8s.io/v1', 'kind': 'Creden
 '''
     write(ROOT / "bin/ecr-provider", provider, 0o700)
     download("https://get.k3s.io", ROOT / "install-k3s.sh")
-    run("sh", str(ROOT / "install-k3s.sh"), env={**os.environ, "INSTALL_K3S_CHANNEL": "stable",
+    run("sh", str(ROOT / "install-k3s.sh"), env={**os.environ, "INSTALL_K3S_VERSION": "v1.37.3+k3s1",
         "INSTALL_K3S_EXEC": config["role"]})
 
 
@@ -121,7 +121,7 @@ def psql(statement, database="postgres"):
 
 def database(config):
     run("apt-get", "install", "-y", "postgresql", "postgresql-contrib", "postgresql-server-dev-14",
-        "build-essential", "git")
+        "build-essential", "libkrb5-dev", "libssl-dev", "git")
     run("systemctl", "stop", "postgresql")
     if not Path("/data/postgresql").exists():
         devices = json.loads(run("lsblk", "-J", "-o", "NAME,TYPE,MOUNTPOINTS,FSTYPE"))["blockdevices"]
@@ -145,6 +145,9 @@ def database(config):
     if not (ROOT / "credcheck/credcheck.so").exists():
         if not (ROOT / "credcheck/.git").exists():
             run("git", "clone", "--depth", "1", "https://github.com/HexaCluster/credcheck.git", str(ROOT / "credcheck"))
+        run("git", "-C", str(ROOT / "credcheck"), "fetch", "--depth", "1", "origin",
+            "5f295679efea1c2b392667f2ee44adaf3b1acb40")
+        run("git", "-C", str(ROOT / "credcheck"), "checkout", "--detach", "FETCH_HEAD")
         run("make", "-C", str(ROOT / "credcheck"))
         run("make", "-C", str(ROOT / "credcheck"), "install")
     project = config["project"]

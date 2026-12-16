@@ -27,9 +27,10 @@ def main():
     code = f"""import base64, io, json, os, subprocess, tarfile, urllib.request, boto3
 from pathlib import Path
 import yaml
-with urllib.request.urlopen('https://get.helm.sh/helm-v3.19.0-linux-amd64.tar.gz', timeout=120) as response:
-    with tarfile.open(fileobj=io.BytesIO(response.read()), mode='r:gz') as archive:
-        Path('/usr/local/bin/helm').write_bytes(archive.extractfile('linux-amd64/helm').read())
+subprocess.run(['curl','--fail','--location','--retry','3','--output','/opt/cloud-final/helm.tar.gz',
+    'https://get.helm.sh/helm-v3.19.0-linux-amd64.tar.gz'],check=True,capture_output=True)
+with tarfile.open('/opt/cloud-final/helm.tar.gz', mode='r:gz') as archive:
+    Path('/usr/local/bin/helm').write_bytes(archive.extractfile('linux-amd64/helm').read())
 os.chmod('/usr/local/bin/helm', 0o755)
 password = boto3.client('ssm', region_name={args.region!r}).get_parameter(
     Name='/{prefix}/grafana', WithDecryption=True)['Parameter']['Value']

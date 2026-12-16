@@ -11,6 +11,13 @@ Konsekuensi: tidak membuat IAM user/role; hak LabRole lebih luas daripada kebutu
 Laporan harus memuat kebijakan ideal yang lebih sempit dan bukti penghitung kredit lab.
 Kredit tetap berkurang saat resource berjalan; tidak ada klaim bahwa infrastruktur ini gratis tanpa batas.
 
+Hasil deployment: role sesi bernama `voclabs` menyediakan `LabInstanceProfile`.
+Service control policy menolak `s3:GetBucketObjectLockConfiguration` yang dipanggil
+provider Terraform saat refresh bucket. Bucket dipertahankan, kemudian lifecycle-nya
+dikelola `terraform_data` dan helper dengan API create/head/tag/delete-empty yang diizinkan.
+Enkripsi, pencegahan akses publik, versioning, policy TLS dan lifecycle tetap dikelola
+resource Terraform native. Tidak ada upaya mengubah atau melemahkan policy lab.
+
 ## ADR-002: Dua zone dengan satu NAT
 
 Konteks: private subnet perlu mengunduh paket dan menghubungi AWS API.
