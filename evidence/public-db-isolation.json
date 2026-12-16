@@ -1,0 +1,12 @@
+{
+  "checked_at": "2026-12-16T20:49:44.838398+00:00",
+  "source_tier": "public 10.42.0.0/24",
+  "no_probe_ingress": true,
+  "tcp_5432_results": {
+    "10.42.20.10": 11,
+    "10.42.21.10": 11
+  },
+  "temporary_instance": "i-04f0ac84d629cc662",
+  "db_access_blocked": true,
+  "temporary_resources_removed": true
+}

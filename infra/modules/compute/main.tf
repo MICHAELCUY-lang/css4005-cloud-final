@@ -86,7 +86,7 @@ resource "aws_instance" "role" {
   instance_type = contains(["primary", "replica"], each.key) ? var.db_instance_type : (each.key == "server" ? var.server_instance_type : var.node_instance_type)
   lifecycle {
     # Template revisions are for replacement VMs; editing startup code must not destroy existing database disks.
-    ignore_changes = [launch_template[0].version]
+    ignore_changes = [launch_template[0].version, user_data]
   }
   launch_template {
     id      = aws_launch_template.role[each.key].id

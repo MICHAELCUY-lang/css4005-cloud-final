@@ -1,0 +1,6 @@
+{
+  "requests": 3948,
+  "failures": 393,
+  "p95_ms": 969.0,
+  "samples": "evidence\\ci-rollout-watch.csv"
+}

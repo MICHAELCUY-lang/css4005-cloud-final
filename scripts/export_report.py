@@ -21,6 +21,9 @@ from reportlab.platypus import (
     Table,
     TableStyle,
 )
+from reportlab.platypus import (
+    Image as PdfImage,
+)
 
 OUT = Path("output/pdf")
 PREVIEW = Path("tmp/pdfs")
@@ -31,6 +34,7 @@ def markup(text):
     text = html.escape(text)
     text = re.sub(r"`([^`]+)`", r'<font name="Courier">\1</font>', text)
     text = re.sub(r"\*\*([^*]+)\*\*", r"<b>\1</b>", text)
+    text = re.sub(r"\[([^\]]+)\]\((https://[^)]+)\)", r'<link href="\2" color="#126E82">\1</link>', text)
     return text
 
 
@@ -132,12 +136,29 @@ def main():
             story.append(Paragraph(markup(line[4:]), styles["Heading2"]))
             if line == "### 2.1 Diagram":
                 story.append(KeepTogether([architecture(), Spacer(1, 7)]))
+        elif line.startswith("!["):
+            match = re.fullmatch(r"!\[([^\]]+)\]\(([^)]+)\)", line)
+            if not match:
+                raise ValueError("Malformed report figure")
+            figure = Path(match[2]).resolve()
+            figure.relative_to(Path.cwd().resolve())
+            with Image.open(figure) as source:
+                width, height = source.size
+            story.append(
+                KeepTogether(
+                    [
+                        PdfImage(str(figure), width=475, height=475 * height / width),
+                        Paragraph(markup(match[1]), styles["ReportCell"]),
+                        Spacer(1, 10),
+                    ]
+                )
+            )
         else:
             paragraph = [line]
             while (
                 index + 1 < len(lines)
                 and lines[index + 1].strip()
-                and not lines[index + 1].startswith(("#", "|", "- "))
+                and not lines[index + 1].startswith(("#", "|", "- ", "!["))
             ):
                 index += 1
                 paragraph.append(lines[index].strip())

@@ -122,6 +122,9 @@ def render(variant: dict, *, image: str, owner: str, bucket: str, db_host: str, 
                             "name": "app",
                             "image": image,
                             "imagePullPolicy": "Always",
+                            "lifecycle": {
+                                "preStop": {"exec": {"command": ["python", "-c", "import time; time.sleep(10)"]}}
+                            },
                             "ports": [{"name": "http", "containerPort": 8000}],
                             "envFrom": [{"configMapRef": {"name": "campus-config"}}],
                             "resources": {
@@ -178,6 +181,10 @@ def render(variant: dict, *, image: str, owner: str, bucket: str, db_host: str, 
                     "valuesContent": json.dumps(
                         {
                             "deployment": {"replicas": 2},
+                            "updateStrategy": {
+                                "type": "RollingUpdate",
+                                "rollingUpdate": {"maxSurge": 0, "maxUnavailable": 1},
+                            },
                             "affinity": {
                                 "podAntiAffinity": {
                                     "requiredDuringSchedulingIgnoredDuringExecution": [

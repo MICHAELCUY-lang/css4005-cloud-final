@@ -1,0 +1,105 @@
+{
+  "started_at": "2026-12-16T20:41:18.165696+00:00",
+  "events": [
+    {
+      "at": "2026-12-16T20:41:24.794817+00:00",
+      "role": "primary",
+      "output": "{\"recovery\": \"f\", \"rows\": 3, \"markers\": \"restore-proof-1695c4a4572d4d5b8bc2258468cb7cc5\", \"streaming_replicas\": 1}"
+    },
+    {
+      "at": "2026-12-16T20:41:30.905580+00:00",
+      "role": "replica",
+      "output": "{\"recovery\": \"t\", \"rows\": 3, \"markers\": \"restore-proof-1695c4a4572d4d5b8bc2258468cb7cc5\", \"streaming_replicas\": 0}"
+    },
+    {
+      "at": "2026-12-16T20:41:36.442911+00:00",
+      "role": "primary",
+      "output": "Fenced PostgreSQL on primary"
+    },
+    {
+      "at": "2026-12-16T20:41:42.166689+00:00",
+      "role": "replica",
+      "output": "Promoted replica"
+    },
+    {
+      "at": "2026-12-16T20:42:13.356288+00:00",
+      "role": "server",
+      "output": "configmap/campus-config configured\ndeployment.apps/campus-app restarted\nWaiting for deployment \"campus-app\" rollout to finish: 1 out of 2 new replicas have been updated...\nWaiting for deployment \"campus-app\" rollout to finish: 1 out of 2 new replicas have been updated...\nWaiting for deployment \"campus-app\" rollout to finish: 1 out of 2 new replicas have been updated...\nWaiting for deployment \"campus-app\" rollout to finish: 1 out of 2 new replicas have been updated...\nWaiting for deployment \"campus-app\" rollout to finish: 1 out of 2 new replicas have been updated...\nWaiting for deployment \"campus-app\" rollout to finish: 1 out of 2 new replicas have been updated...\nWaiting for deployment \"campus-app\" rollout to finish: 1 old replicas are pending termination...\nWaiting for deployment \"campus-app\" rollout to finish: 1 old replicas are pending termination...\nWaiting for deployment \"campus-app\" rollout to finish: 1 old replicas are pending termination...\nWaiting for deployment \"campus-app\" rollout to finish: 1 old replicas are pending termination...\ndeployment \"campus-app\" successfully rolled out"
+    },
+    {
+      "at": "2026-12-16T20:42:20.488657+00:00",
+      "role": "replica",
+      "output": "{\"recovery\": \"f\", \"rows\": 3, \"markers\": \"restore-proof-1695c4a4572d4d5b8bc2258468cb7cc5\", \"streaming_replicas\": 0}"
+    },
+    {
+      "at": "2026-12-16T20:42:29.587868+00:00",
+      "role": "primary",
+      "output": "Rejoined as standby; previous data preserved at /data/postgresql-before-drill-20261216204223"
+    },
+    {
+      "at": "2026-12-16T20:42:35.248989+00:00",
+      "role": "replica",
+      "output": "{\"recovery\": \"f\", \"rows\": 3, \"markers\": \"restore-proof-1695c4a4572d4d5b8bc2258468cb7cc5\", \"streaming_replicas\": 1}"
+    },
+    {
+      "at": "2026-12-16T20:42:41.079337+00:00",
+      "role": "replica",
+      "output": "Fenced PostgreSQL on replica"
+    },
+    {
+      "at": "2026-12-16T20:42:47.669927+00:00",
+      "role": "primary",
+      "output": "Promoted primary"
+    },
+    {
+      "at": "2026-12-16T20:43:17.480963+00:00",
+      "role": "server",
+      "output": "configmap/campus-config configured\ndeployment.apps/campus-app restarted\nWaiting for deployment \"campus-app\" rollout to finish: 1 out of 2 new replicas have been updated...\nWaiting for deployment \"campus-app\" rollout to finish: 1 out of 2 new replicas have been updated...\nWaiting for deployment \"campus-app\" rollout to finish: 1 out of 2 new replicas have been updated...\nWaiting for deployment \"campus-app\" rollout to finish: 1 out of 2 new replicas have been updated...\nWaiting for deployment \"campus-app\" rollout to finish: 1 out of 2 new replicas have been updated...\nWaiting for deployment \"campus-app\" rollout to finish: 1 old replicas are pending termination...\nWaiting for deployment \"campus-app\" rollout to finish: 1 old replicas are pending termination...\nWaiting for deployment \"campus-app\" rollout to finish: 1 old replicas are pending termination...\nWaiting for deployment \"campus-app\" rollout to finish: 1 old replicas are pending termination...\ndeployment \"campus-app\" successfully rolled out"
+    },
+    {
+      "at": "2026-12-16T20:43:27.934965+00:00",
+      "role": "replica",
+      "output": "Rejoined as standby; previous data preserved at /data/postgresql-before-drill-20261216204321"
+    },
+    {
+      "at": "2026-12-16T20:43:34.436807+00:00",
+      "role": "primary",
+      "output": "{\"recovery\": \"f\", \"rows\": 3, \"markers\": \"restore-proof-1695c4a4572d4d5b8bc2258468cb7cc5\", \"streaming_replicas\": 1}"
+    },
+    {
+      "at": "2026-12-16T20:43:42.056537+00:00",
+      "role": "replica",
+      "output": "{\"recovery\": \"t\", \"rows\": 3, \"markers\": \"restore-proof-1695c4a4572d4d5b8bc2258468cb7cc5\", \"streaming_replicas\": 0}"
+    }
+  ],
+  "failover_rto_seconds": 49.578,
+  "before": {
+    "recovery": "f",
+    "rows": 3,
+    "markers": "restore-proof-1695c4a4572d4d5b8bc2258468cb7cc5",
+    "streaming_replicas": 1
+  },
+  "promoted": {
+    "recovery": "f",
+    "rows": 3,
+    "markers": "restore-proof-1695c4a4572d4d5b8bc2258468cb7cc5",
+    "streaming_replicas": 0
+  },
+  "observed_lost_rows": 0,
+  "restore_marker_preserved": true,
+  "rpo_scope": "Caught-up controlled drill. Zero observed rows lost does not guarantee zero-loss asynchronous failover.",
+  "final_primary": {
+    "recovery": "f",
+    "rows": 3,
+    "markers": "restore-proof-1695c4a4572d4d5b8bc2258468cb7cc5",
+    "streaming_replicas": 1
+  },
+  "final_replica": {
+    "recovery": "t",
+    "rows": 3,
+    "markers": "restore-proof-1695c4a4572d4d5b8bc2258468cb7cc5",
+    "streaming_replicas": 0
+  },
+  "completed_at": "2026-12-16T20:43:42.058042+00:00",
+  "original_endpoint_restored": true
+}

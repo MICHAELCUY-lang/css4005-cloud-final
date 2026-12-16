@@ -1,0 +1,10 @@
+{
+  "interval_start_utc": "2026-12-16T20:39:40Z",
+  "interval_end_utc": "2026-12-16T20:40:40Z",
+  "method": "Bounds cover pod ages 21s/37s and successful rollout output at 20:40:34 UTC in CI logs",
+  "requests": 278,
+  "failures": 8,
+  "source_csv": "evidence/ci-rollout-watch.csv",
+  "ci_run": 49898236707,
+  "excluded_from_claim": "Maintenance restarts and subsequent DB drills in the full 15-minute recording"
+}

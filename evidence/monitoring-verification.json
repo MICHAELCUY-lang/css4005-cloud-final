@@ -1,0 +1,160 @@
+{
+  "checked_at": "2026-12-16T20:34:38.142706+00:00",
+  "grafana_health": {
+    "database": "ok",
+    "version": "13.4.0",
+    "commit": "e360c799eda31299e1a21c9c4054af28750ded35"
+  },
+  "queries": {
+    "app_scrape": {
+      "status": "success",
+      "data": {
+        "resultType": "vector",
+        "result": [
+          {
+            "metric": {
+              "__name__": "up",
+              "instance": "10.244.2.4:8000",
+              "job": "campus-app"
+            },
+            "value": [
+              1797453278.151,
+              "1"
+            ]
+          },
+          {
+            "metric": {
+              "__name__": "up",
+              "instance": "10.244.1.4:8000",
+              "job": "campus-app"
+            },
+            "value": [
+              1797453278.151,
+              "1"
+            ]
+          },
+          {
+            "metric": {
+              "__name__": "up",
+              "instance": "10.244.1.7:9100",
+              "job": "campus-app"
+            },
+            "value": [
+              1797453278.151,
+              "1"
+            ]
+          },
+          {
+            "metric": {
+              "__name__": "up",
+              "instance": "10.244.1.8:9100",
+              "job": "campus-app"
+            },
+            "value": [
+              1797453278.151,
+              "1"
+            ]
+          }
+        ]
+      }
+    },
+    "app_rate": {
+      "status": "success",
+      "data": {
+        "resultType": "vector",
+        "result": [
+          {
+            "metric": {},
+            "value": [
+              1797453278.155,
+              "6.45925925925926"
+            ]
+          }
+        ]
+      }
+    },
+    "app_p95": {
+      "status": "success",
+      "data": {
+        "resultType": "vector",
+        "result": [
+          {
+            "metric": {},
+            "value": [
+              1797453278.157,
+              "0.024625960717335613"
+            ]
+          }
+        ]
+      }
+    },
+    "pods_ready": {
+      "status": "success",
+      "data": {
+        "resultType": "vector",
+        "result": [
+          {
+            "metric": {},
+            "value": [
+              1797453278.161,
+              "2"
+            ]
+          }
+        ]
+      }
+    },
+    "node_memory": {
+      "status": "success",
+      "data": {
+        "resultType": "vector",
+        "result": [
+          {
+            "metric": {
+              "container": "node-exporter",
+              "endpoint": "http-metrics",
+              "instance": "10.42.10.11:9100",
+              "job": "node-exporter",
+              "namespace": "monitoring",
+              "pod": "monitoring-prometheus-node-exporter-hjlpk",
+              "service": "monitoring-prometheus-node-exporter"
+            },
+            "value": [
+              1797453278.164,
+              "44.59118223770705"
+            ]
+          },
+          {
+            "metric": {
+              "container": "node-exporter",
+              "endpoint": "http-metrics",
+              "instance": "10.42.11.10:9100",
+              "job": "node-exporter",
+              "namespace": "monitoring",
+              "pod": "monitoring-prometheus-node-exporter-bl24k",
+              "service": "monitoring-prometheus-node-exporter"
+            },
+            "value": [
+              1797453278.164,
+              "56.99914738049525"
+            ]
+          },
+          {
+            "metric": {
+              "container": "node-exporter",
+              "endpoint": "http-metrics",
+              "instance": "10.42.10.10:9100",
+              "job": "node-exporter",
+              "namespace": "monitoring",
+              "pod": "monitoring-prometheus-node-exporter-g2jkq",
+              "service": "monitoring-prometheus-node-exporter"
+            },
+            "value": [
+              1797453278.164,
+              "51.47485237222562"
+            ]
+          }
+        ]
+      }
+    }
+  }
+}

@@ -1,0 +1,63 @@
+{
+  "prepared_at": "2026-12-16T20:47:56.092682+00:00",
+  "region": "us-east-1",
+  "monthly_hours": 730,
+  "currency": "USD",
+  "discount_assumption": "No Free Tier or Academy credit discount applied to resource prices",
+  "lines": [
+    {
+      "item": "EC2 t3.medium control plane",
+      "monthly_usd": 30.368
+    },
+    {
+      "item": "EC2 two t3.small agents",
+      "monthly_usd": 30.368
+    },
+    {
+      "item": "EC2 two t3.micro database VMs",
+      "monthly_usd": 15.184
+    },
+    {
+      "item": "NAT gateway hours",
+      "monthly_usd": 32.85
+    },
+    {
+      "item": "Application Load Balancer hours",
+      "monthly_usd": 16.425
+    },
+    {
+      "item": "Three public IPv4 addresses, assumed minimum",
+      "monthly_usd": 10.95
+    },
+    {
+      "item": "92 GiB gp3 disks",
+      "monthly_usd": 7.36
+    }
+  ],
+  "base_monthly_usd": 143.505,
+  "illustrative_one_lcu_monthly_usd": 5.84,
+  "excluded": [
+    "NAT/data transfer bytes",
+    "S3 and ECR",
+    "CloudWatch",
+    "snapshots",
+    "T3 CPU surplus credits",
+    "tax"
+  ],
+  "project_budget_usd": 15,
+  "budget_result": "A continuously running deployment exceeds USD 15/month. Use short lab sessions and teardown.",
+  "lab_credit_observation": {
+    "used_usd": 30.1,
+    "total_usd": 50,
+    "remaining_usd": 19.9,
+    "source": "AWS Academy Learner Lab page, observed 16 December 2026 during this session",
+    "scope": "Cumulative account credit usage; cannot attribute the whole amount to this project"
+  },
+  "sources": [
+    "https://docs.aws.amazon.com/prescriptive-guidance/latest/optimize-costs-microsoft-workloads/right-size-selection.html",
+    "https://aws.amazon.com/vpc/pricing/",
+    "https://aws.amazon.com/elasticloadbalancing/pricing/",
+    "https://docs.aws.amazon.com/prescriptive-guidance/latest/optimize-costs-microsoft-workloads/ebs-migrate-gp2-gp3.html"
+  ],
+  "method": "Reconstructed published-rate estimate, not an exported AWS Pricing Calculator quote"
+}
