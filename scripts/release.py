@@ -82,7 +82,7 @@ def main():
                 "cloud-final-trivy-cache:/root/.cache/trivy",
                 "-v",
                 "/var/run/docker.sock:/var/run/docker.sock",
-                "aquasec/trivy:0.61.1",
+                "public.ecr.aws/aquasecurity/trivy:0.61.1",
                 "image",
                 "--exit-code",
                 "1",

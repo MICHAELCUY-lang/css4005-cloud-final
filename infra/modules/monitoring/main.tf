@@ -77,6 +77,17 @@ resource "aws_cloudwatch_dashboard" "platform" {
     { type = "metric", width = 12, height = 6, properties = {
       title   = "VM CPU", region = var.region, period = 300,
       metrics = [for k, v in var.instance_ids : ["AWS/EC2", "CPUUtilization", "InstanceId", v, { label = k }]]
+    } },
+    { type = "metric", width = 12, height = 6, properties = {
+      title = "Database replication lag and connections", region = var.region, period = 60,
+      metrics = [
+        ["${var.prefix}/Database", "ReplicationLag", "Role", "replica", { stat = "Maximum" }],
+        ["${var.prefix}/Database", "Connections", "Role", "primary", { stat = "Average", yAxis = "right" }]
+      ]
+    } },
+    { type = "metric", width = 12, height = 6, properties = {
+      title   = "Host memory utilization", region = var.region, period = 60,
+      metrics = [for k, v in var.instance_ids : ["${var.prefix}/Host", "mem_used_percent", "InstanceId", v, { label = k }]]
     } }
   ] })
 }

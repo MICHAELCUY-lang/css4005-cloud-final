@@ -51,11 +51,11 @@ jobs:
       - name: Scan image vulnerabilities
         run: >-
           docker run --rm -v /var/run/docker.sock:/var/run/docker.sock
-          aquasec/trivy:0.61.1 image --exit-code 1 --severity CRITICAL
+          public.ecr.aws/aquasecurity/trivy:0.61.1 image --exit-code 1 --severity CRITICAL
           --no-progress "campus-app:$GITHUB_SHA"
       - name: Scan infrastructure configuration
         run: >-
-          docker run --rm -v "$PWD:/repo" aquasec/trivy:0.61.1
+          docker run --rm -v "$PWD:/repo" public.ecr.aws/aquasecurity/trivy:0.61.1
           config --exit-code 1 --severity CRITICAL /repo/infra
 
   deploy:

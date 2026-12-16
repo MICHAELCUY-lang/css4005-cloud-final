@@ -178,6 +178,16 @@ def render(variant: dict, *, image: str, owner: str, bucket: str, db_host: str, 
                     "valuesContent": json.dumps(
                         {
                             "deployment": {"replicas": 2},
+                            "affinity": {
+                                "podAntiAffinity": {
+                                    "requiredDuringSchedulingIgnoredDuringExecution": [
+                                        {
+                                            "topologyKey": "topology.kubernetes.io/zone",
+                                            "labelSelector": {"matchLabels": {"app.kubernetes.io/name": "traefik"}},
+                                        }
+                                    ]
+                                }
+                            },
                             "topologySpreadConstraints": [
                                 {
                                     "maxSkew": 1,
