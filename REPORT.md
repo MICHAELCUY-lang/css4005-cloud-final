@@ -160,13 +160,15 @@ Deploy-on-main remains disabled until the runner and repository variables exist.
 | IAM | LabRole has more access than an app needs | Medium | Accepted lab restriction; ideal policy documented |
 | TLS trust | Self-signed lab certificate | Medium | Accepted lab choice; verified domain/cert needed for public deployment |
 | Control plane/NAT | Single failure points in zone A | Availability limitation | Documented; drill supports zone B failure only |
-| gitleaks / Trivy / network / storage | No completed cloud/CI run yet | Pending | Must record actual scan and review results |
+| gitleaks / Trivy | Completed CI checks passed | No blocking finding | CI run 49850513394; one synthetic test fixture is specifically excluded |
+| Network / storage review | Bucket settings read back; live network denial tests pending | Pending | Complete end-to-end checks after the session resumes |
 
 ## 11. Infrastructure as Code
 
 Modules: network, compute (including external database), storage, secrets and monitoring.
 Provider selections are locked in `.terraform.lock.hcl`. State and plan files are ignored by Git.
-Terraform validate and one mocked topology test passed locally. This does not prove successful AWS apply.
+Terraform validate and one mocked topology test passed locally. AWS resources were provisioned after
+the documented Learner Lab adjustments; a clean destroy/apply rebuild has not yet been measured.
 Timed destroy/apply rebuild: pending.
 
 ## 12. Monitoring and logging
