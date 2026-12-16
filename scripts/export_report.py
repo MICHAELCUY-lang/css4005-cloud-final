@@ -68,7 +68,7 @@ def main():
     PREVIEW.mkdir(parents=True, exist_ok=True)
     styles = getSampleStyleSheet()
     styles.add(
-        ParagraphStyle("ReportBody", fontName="Helvetica", fontSize=9.5, leading=14, textColor=INK, spaceAfter=7)
+        ParagraphStyle("ReportBody", fontName="Helvetica", fontSize=9.5, leading=13.5, textColor=INK, spaceAfter=6)
     )
     styles.add(ParagraphStyle("ReportCell", parent=styles["ReportBody"], fontSize=7.8, leading=10, spaceAfter=0))
     styles["Title"].textColor = INK
