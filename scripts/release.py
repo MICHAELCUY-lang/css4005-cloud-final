@@ -79,6 +79,8 @@ def main():
                 "run",
                 "--rm",
                 "-v",
+                "cloud-final-trivy-cache:/root/.cache/trivy",
+                "-v",
                 "/var/run/docker.sock:/var/run/docker.sock",
                 "aquasec/trivy:0.61.1",
                 "image",

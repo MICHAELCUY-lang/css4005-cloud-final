@@ -38,7 +38,7 @@ jobs:
       - name: Scan complete Git history
         run: >-
           docker run --rm -v "$PWD:/repo" zricethezav/gitleaks:v8.24.3
-          git /repo --redact --exit-code 1
+          git /repo --redact --exit-code 1 --gitleaks-ignore-path /repo/.gitleaksignore
 
   image:
     needs: [test, secrets]

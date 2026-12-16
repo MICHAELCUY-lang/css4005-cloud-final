@@ -3,7 +3,7 @@
 Proyek final CSS4005 menggunakan aplikasi `campus-app` resmi, AWS Academy Learner Lab,
 Terraform, k3s, PostgreSQL primary/replica, S3, ECR, dan SSM Parameter Store.
 
-**Status: kode dan pengujian lokal tersedia; belum diterapkan ke AWS.**
+**Status: infrastruktur telah dibuat di AWS Academy; startup layanan sedang diverifikasi.**
 Belum ada hasil uji failover, biaya aktual, pipeline GitHub, atau screenshot cloud.
 Konfigurasi dalam `config/project.json` dipilih untuk proyek ini atas permintaan pengguna,
 bukan personal variant resmi dosen. Pemilik: MICHAEL BRYAN MANDEY (S26078853), CSS4005-ENG1.
@@ -69,6 +69,7 @@ Compose adalah lingkungan lokal; arsitektur cloud tidak menggunakan database di 
 
 ## Deployment AWS Academy
 
+Repository: [MICHAELCUY-lang/css4005-cloud-final](https://github.com/MICHAELCUY-lang/css4005-cloud-final).
 Ikuti [runbook deployment](docs/RUNBOOK.md). Mulai Learner Lab terlebih dahulu,
 periksa sisa kredit, lalu gunakan kredensial sesi sementara pada terminal lokal.
 Jangan menaruh kredensial di chat, repository, `.env` yang dibagikan, atau image.

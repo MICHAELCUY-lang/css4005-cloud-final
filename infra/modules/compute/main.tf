@@ -30,7 +30,14 @@ resource "aws_launch_template" "role" {
     http_put_response_hop_limit = 2
     instance_metadata_tags      = "enabled"
   }
-  vpc_security_group_ids = [contains(["primary", "replica"], each.key) ? var.network.db_sg : var.network.app_sg]
+  network_interfaces {
+    device_index                = 0
+    associate_public_ip_address = false
+    subnet_id                   = var.network.subnets[each.value.subnet]
+    private_ip_address          = each.value.ip
+    security_groups             = [contains(["primary", "replica"], each.key) ? var.network.db_sg : var.network.app_sg]
+    delete_on_termination       = true
+  }
   block_device_mappings {
     device_name = "/dev/sda1"
     ebs {
@@ -74,9 +81,7 @@ resource "aws_launch_template" "role" {
   }
 }
 resource "aws_instance" "role" {
-  for_each   = local.fleet
-  subnet_id  = var.network.subnets[each.value.subnet]
-  private_ip = each.value.ip
+  for_each = local.fleet
   launch_template {
     id      = aws_launch_template.role[each.key].id
     version = aws_launch_template.role[each.key].latest_version

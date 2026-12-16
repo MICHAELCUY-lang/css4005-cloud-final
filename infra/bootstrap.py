@@ -30,8 +30,7 @@ def write(path, content, mode=0o600):
 
 
 def download(url, path):
-    with urllib.request.urlopen(url, timeout=120) as response:
-        Path(path).write_bytes(response.read())
+    run("curl", "--fail", "--location", "--retry", "3", "--max-time", "180", "--output", str(path), url)
 
 
 def parameter(config, key):
@@ -144,7 +143,8 @@ def database(config):
         run("chown", "-R", "postgres:postgres", "/data/postgresql")
         Path("/data/postgresql").chmod(0o700)
     if not (ROOT / "credcheck/credcheck.so").exists():
-        run("git", "clone", "--depth", "1", "https://github.com/HexaCluster/credcheck.git", str(ROOT / "credcheck"))
+        if not (ROOT / "credcheck/.git").exists():
+            run("git", "clone", "--depth", "1", "https://github.com/HexaCluster/credcheck.git", str(ROOT / "credcheck"))
         run("make", "-C", str(ROOT / "credcheck"))
         run("make", "-C", str(ROOT / "credcheck"), "install")
     project = config["project"]

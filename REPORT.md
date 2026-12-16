@@ -13,7 +13,7 @@ Configuration was selected at the user's request; it is not an instructor-issued
 | Course / stream | CSS4005-ENG1 |
 | Track | AWS Academy Learner Lab |
 | Region / zones | us-east-1; first two available zones chosen by Terraform |
-| Repository | Public GitHub repository not created yet |
+| Repository | https://github.com/MICHAELCUY-lang/css4005-cloud-final |
 | Demo video | Not recorded |
 | Submission date | Not submitted |
 
