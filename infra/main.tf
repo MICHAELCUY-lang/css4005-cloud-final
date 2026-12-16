@@ -27,6 +27,10 @@ variable "node_instance_type" {
   type    = string
   default = "t3.small"
 }
+variable "server_instance_type" {
+  type    = string
+  default = "t3.medium"
+}
 variable "db_instance_type" {
   type    = string
   default = "t3.micro"
@@ -74,19 +78,20 @@ module "secrets" {
   min_length = local.project.password_min_length
 }
 module "compute" {
-  source             = "./modules/compute"
-  prefix             = local.prefix
-  region             = var.region
-  network            = module.network.config
-  ami                = nonsensitive(data.aws_ssm_parameter.ubuntu.value)
-  instance_profile   = var.instance_profile
-  node_instance_type = var.node_instance_type
-  db_instance_type   = var.db_instance_type
-  files_bucket       = module.storage.files_bucket
-  backup_bucket      = module.storage.backup_bucket
-  project            = local.project
-  app_owner          = var.app_owner
-  depends_on         = [module.secrets]
+  source               = "./modules/compute"
+  prefix               = local.prefix
+  region               = var.region
+  network              = module.network.config
+  ami                  = nonsensitive(data.aws_ssm_parameter.ubuntu.value)
+  instance_profile     = var.instance_profile
+  node_instance_type   = var.node_instance_type
+  server_instance_type = var.server_instance_type
+  db_instance_type     = var.db_instance_type
+  files_bucket         = module.storage.files_bucket
+  backup_bucket        = module.storage.backup_bucket
+  project              = local.project
+  app_owner            = var.app_owner
+  depends_on           = [module.secrets]
 }
 module "monitoring" {
   source             = "./modules/monitoring"

@@ -1,0 +1,34 @@
+{
+  "checked_at": "2026-12-16T20:10:12.292048+00:00",
+  "environment": "AWS Academy through HTTPS ALB",
+  "tls_certificate_validated": true,
+  "project": "ci-bryan-final",
+  "/healthz": {
+    "status": "ok"
+  },
+  "/readyz": {
+    "ready": true,
+    "checks": {
+      "db": true,
+      "storage": true
+    }
+  },
+  "/info": {
+    "app": "campus-library",
+    "owner": "MICHAEL BRYAN MANDEY (S26078853)",
+    "version": "4afc8bd074fd4b91bac8a28c3f0f20d2fd4389de",
+    "git_sha": "4afc8bd074fd4b91bac8a28c3f0f20d2fd4389de",
+    "hostname": "campus-app-7b49b4d7db-pswnz",
+    "db_engine": "postgresql",
+    "storage_backend": "s3",
+    "analytics": false
+  },
+  "created_item_id": 3,
+  "attachment": {
+    "redirect_status": 307,
+    "immediate_status": 200,
+    "expires_seconds": 59,
+    "expired_status": 403,
+    "expiry_enforced": true
+  }
+}

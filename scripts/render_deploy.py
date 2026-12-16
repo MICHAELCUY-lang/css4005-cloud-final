@@ -170,6 +170,26 @@ def render(variant: dict, *, image: str, owner: str, bucket: str, db_host: str, 
         "apiVersion": "v1",
         "kind": "List",
         "items": [
+            {
+                "apiVersion": "helm.cattle.io/v1",
+                "kind": "HelmChartConfig",
+                "metadata": {"name": "traefik", "namespace": "kube-system"},
+                "spec": {
+                    "valuesContent": json.dumps(
+                        {
+                            "deployment": {"replicas": 2},
+                            "topologySpreadConstraints": [
+                                {
+                                    "maxSkew": 1,
+                                    "topologyKey": "topology.kubernetes.io/zone",
+                                    "whenUnsatisfiable": "ScheduleAnyway",
+                                    "labelSelector": {"matchLabels": {"app.kubernetes.io/name": "traefik"}},
+                                }
+                            ],
+                        }
+                    )
+                },
+            },
             namespace,
             obj("ServiceAccount", "campus-app", automountServiceAccountToken=False),
             obj("ConfigMap", "campus-config", data=env),

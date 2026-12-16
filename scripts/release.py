@@ -28,7 +28,7 @@ def remote_deployment(manifest: dict, prefix: str, region: str) -> str:
     return f"""import base64, json, subprocess, boto3
 ssm = boto3.client('ssm', region_name={region!r})
 manifest = json.loads(base64.b64decode({payload!r}))
-namespace = manifest['items'][0]
+namespace = next(item for item in manifest['items'] if item['kind']=='Namespace')
 subprocess.run(['k3s','kubectl','apply','-f','-'], input=json.dumps(namespace), text=True, check=True)
 secret = {{'apiVersion':'v1','kind':'Secret','metadata':{{'name':'campus-secrets','namespace':{prefix!r}}},
           'type':'Opaque','data':{{}}}}

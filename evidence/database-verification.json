@@ -1,0 +1,30 @@
+{
+  "checked_at": "2026-12-16T20:07:28.608293+00:00",
+  "environment": "AWS Academy",
+  "project": "ci-bryan-final",
+  "checks": {
+    "app_rw_ddl_denied": true,
+    "app_ro_insert_denied": true,
+    "weak_password_denied": true,
+    "logical_backup_uploaded": true,
+    "snapshot_created": true
+  },
+  "password_min_length": 14,
+  "password_min_special": 1,
+  "replication": [
+    {
+      "application_name": "14/main",
+      "state": "streaming",
+      "sync_state": "async"
+    }
+  ],
+  "restore": {
+    "database": "campus_restore_72c5080706",
+    "source_rows": 1,
+    "restored_rows": 1,
+    "marker_found": true,
+    "duration_seconds": 0.474,
+    "rto_target_seconds": 1800,
+    "rto_met": true
+  }
+}

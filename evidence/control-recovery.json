@@ -1,0 +1,6 @@
+{
+  "requests": 519,
+  "failures": 66,
+  "p95_ms": 5437.0,
+  "samples": "evidence\\control-recovery.csv"
+}

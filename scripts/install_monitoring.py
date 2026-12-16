@@ -35,7 +35,11 @@ os.chmod('/usr/local/bin/helm', 0o755)
 password = boto3.client('ssm', region_name={args.region!r}).get_parameter(
     Name='/{prefix}/grafana', WithDecryption=True)['Parameter']['Value']
 values = {{'grafana': {{'adminPassword': password, 'service': {{'type': 'ClusterIP'}},
-    'resources': {{'requests': {{'memory': '128Mi'}}, 'limits': {{'memory': '256Mi'}}}}}},
+    'nodeSelector': {{'node-role.kubernetes.io/control-plane':'true'}},
+    'livenessProbe': {{'httpGet':{{'path':'/api/health','port':3000}},'initialDelaySeconds':240,
+                      'timeoutSeconds':10,'periodSeconds':20,'failureThreshold':10}},
+    'readinessProbe': {{'httpGet':{{'path':'/api/health','port':3000}},'timeoutSeconds':5}},
+    'resources': {{'requests': {{'memory': '256Mi','cpu':'100m'}}, 'limits': {{'memory': '768Mi','cpu':'1000m'}}}}}},
  'prometheus': {{'prometheusSpec': {{'retention':'6h',
     'resources': {{'requests': {{'memory':'256Mi'}}, 'limits': {{'memory':'768Mi'}}}},
     'additionalScrapeConfigs': [{{'job_name':'campus-app', 'kubernetes_sd_configs':[{{'role':'pod'}}],

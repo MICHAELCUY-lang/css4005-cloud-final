@@ -4,6 +4,7 @@ variable "network" { type = any }
 variable "ami" { type = string }
 variable "instance_profile" { type = string }
 variable "node_instance_type" { type = string }
+variable "server_instance_type" { type = string }
 variable "db_instance_type" { type = string }
 variable "files_bucket" { type = string }
 variable "backup_bucket" { type = string }
@@ -23,7 +24,7 @@ resource "aws_launch_template" "role" {
   for_each      = local.fleet
   name_prefix   = "${var.prefix}-${each.key}-"
   image_id      = var.ami
-  instance_type = contains(["primary", "replica"], each.key) ? var.db_instance_type : var.node_instance_type
+  instance_type = contains(["primary", "replica"], each.key) ? var.db_instance_type : (each.key == "server" ? var.server_instance_type : var.node_instance_type)
   iam_instance_profile { name = var.instance_profile }
   metadata_options {
     http_tokens                 = "required"
@@ -81,7 +82,12 @@ resource "aws_launch_template" "role" {
   }
 }
 resource "aws_instance" "role" {
-  for_each = local.fleet
+  for_each      = local.fleet
+  instance_type = contains(["primary", "replica"], each.key) ? var.db_instance_type : (each.key == "server" ? var.server_instance_type : var.node_instance_type)
+  lifecycle {
+    # Template revisions are for replacement VMs; editing startup code must not destroy existing database disks.
+    ignore_changes = [launch_template[0].version]
+  }
   launch_template {
     id      = aws_launch_template.role[each.key].id
     version = aws_launch_template.role[each.key].latest_version
