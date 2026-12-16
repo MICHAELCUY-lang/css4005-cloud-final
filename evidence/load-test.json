@@ -1,0 +1,6 @@
+{
+  "requests": 17478,
+  "failures": 1,
+  "p95_ms": 969.0,
+  "samples": "evidence\\load-test.csv"
+}

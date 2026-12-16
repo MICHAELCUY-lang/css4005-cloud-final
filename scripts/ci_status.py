@@ -26,6 +26,9 @@ def main():
                 "jobs": [
                     {
                         "name": job["name"],
+                        "id": job["id"],
+                        "started_at": job["started_at"],
+                        "completed_at": job["completed_at"],
                         "status": job["status"],
                         "conclusion": job["conclusion"],
                         "failed_steps": [step["name"] for step in job["steps"] if step["conclusion"] == "failure"],
