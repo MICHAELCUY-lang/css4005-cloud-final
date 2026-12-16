@@ -3,8 +3,11 @@
 Proyek final CSS4005 menggunakan aplikasi `campus-app` resmi, AWS Academy Learner Lab,
 Terraform, k3s, PostgreSQL primary/replica, S3, ECR, dan SSM Parameter Store.
 
-**Status: infrastruktur telah dibuat di AWS Academy; startup layanan sedang diverifikasi.**
-Belum ada hasil uji failover, biaya aktual, pipeline GitHub, atau screenshot cloud.
+**Status: infrastruktur AWS dan replikasi database terverifikasi; aplikasi belum Ready.**
+CIDR bawaan pod k3s bertabrakan dengan VPC. Perbaikan dan tes regresinya sudah dibuat,
+tetapi belum diterapkan karena sesi lab membatalkan kredensial sementara.
+CI GitHub untuk tes, scan secret, build image, dan scan image/IaC sudah lulus.
+Drill failover, biaya aktual, dan bukti aplikasi berjalan masih perlu diselesaikan.
 Konfigurasi dalam `config/project.json` dipilih untuk proyek ini atas permintaan pengguna,
 bukan personal variant resmi dosen. Pemilik: MICHAEL BRYAN MANDEY (S26078853), CSS4005-ENG1.
 
@@ -39,6 +42,7 @@ flowchart TB
 ```
 
 - Lima VM privat: tiga `t3.small` untuk k3s dan dua `t3.micro` untuk database.
+- CIDR pod yang telah diperbaiki: `10.244.0.0/16`; service: `10.96.0.0/12`.
 - Tidak ada public IP atau port SSH pada VM. Akses administrasi menggunakan SSM.
 - Database tetap di luar Kubernetes; disk data terenkripsi terpisah dari OS.
 - Satu NAT dipakai kedua zone. Kontrol Kubernetes menggunakan satu server.
@@ -106,3 +110,6 @@ Konfigurasi mengikuti dokumentasi [k3s](https://docs.k3s.io/installation/configu
 [topology spread](https://kubernetes.io/docs/concepts/scheduling-eviction/topology-spread-constraints/).
 AI digunakan untuk membantu implementasi dan pemeriksaan; pemilik proyek tetap perlu memahami
 setiap file sebelum presentasi dan ujian lisan.
+
+Hasil CI yang teramati: [run lulus](https://github.com/MICHAELCUY-lang/css4005-cloud-final/actions/runs/49850513394).
+Langkah pemulihan sesi dan pekerjaan tersisa: [status pengerjaan](docs/STATUS.md).

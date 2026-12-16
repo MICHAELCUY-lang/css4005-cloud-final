@@ -1,8 +1,10 @@
 # CSS4005 Final Project Report
 
 **IMPLEMENTATION REPORT - VERIFICATION IN PROGRESS.**
-AWS resources and the three-node cluster are deployed. Database and application checks,
-failure drills, monitoring and CI/CD evidence are being collected; pending entries remain labelled.
+AWS resources and the three-node cluster were deployed. PostgreSQL asynchronous streaming,
+password settings and backup timers were verified. The application did not reach Ready:
+default pod CIDRs conflicted with the VPC. A tested fix is prepared but not applied because
+the Learner Lab session revoked its credentials. Failure drills and monitoring remain pending.
 Configuration was selected at the user's request; it is not an instructor-issued personal variant.
 
 ## 0. Cover
@@ -83,7 +85,10 @@ k3s and provisioning require root. Automatic security updates are enabled.
 
 Manifests contain two replicas, CPU/memory requests/limits, startup/liveness/readiness probes,
 zone spread preferences, ConfigMap, runtime Secret, HPA and disruption budget.
-Images use git SHA tags. Node placement, rolling update, rollback and failure drill evidence: pending.
+Images use git SHA tags. Node placement across us-east-1a and us-east-1b was verified in
+`evidence/cloud-configuration.json`. The corrected pod/service ranges are 10.244.0.0/16
+and 10.96.0.0/12; non-overlap is tested. The cluster must be rebuilt with these ranges
+before rolling update, rollback and failure drills.
 
 ## 5. Load balancing and auto scaling
 
@@ -98,7 +103,8 @@ Files and backups use separate S3 buckets with public access blocked, AES256 enc
 versioning, TLS-only policy and lifecycle rules. Signed attachment URLs expire after 60 seconds.
 Database data uses encrypted 16 GiB disks separate from encrypted OS disks.
 Snapshots are scheduled hourly with seven-day project-scoped retention.
-Live URL-expiry and snapshot evidence: pending.
+Versioning, encryption, public-access settings and lifecycle were read back from AWS in
+`evidence/cloud-configuration.json`. Live URL-expiry and snapshot evidence: pending.
 
 ## 7. Self-hosted database
 
@@ -107,8 +113,9 @@ Ubuntu PostgreSQL 14 is configured as primary and streaming replica on separate 
 The app does not create schema in cloud deployment. credcheck enforces password length and character rules.
 Logical backups use pg_dump every ten minutes and S3 upload; snapshots run hourly.
 
-Restore timing, data verification, denied-role actions, replication lag, weak-password rejection,
-failover downtime and measured RPO/RTO: all pending real-cloud tests.
+Streaming replication, replica recovery mode, minimum password length 14, one required symbol,
+and three systemd timers were verified on AWS. Restore timing, denied-role actions,
+weak-password rejection and measured failover RPO/RTO still need real-cloud tests.
 
 | Responsibility | This self-hosted design | Managed RDS alternative |
 |---|---|---|
@@ -128,15 +135,20 @@ An ideal app policy is in `docs/ideal-app-policy.json`; it is explanatory and is
 SSM SecureString stores generated passwords, app key, cluster join token and Grafana password.
 The deployment fetches secrets at runtime; app files use mode 0400 and k3s secret encryption is enabled.
 Terraform state remains sensitive despite redaction and gitignore. Rotation plan: ADR-005.
-Git-history and image secret scans: pending their first completed CI execution.
+Git-history and image secret scans passed in the completed GitHub CI run recorded below.
 
 ## 9. Containers and CI/CD
 
 Dockerfile retains the upstream multi-stage build and non-root runtime.
 CI defines lint, tests, Terraform validation/mock tests, gitleaks, Trivy image/IaC scans,
 and an optional self-hosted deploy job using the instance profile.
-Deploy-on-main is disabled until the runner and repository variables exist.
-Successful/blocked pipeline runs, ECR scanning, release and rollback evidence: pending.
+CI passed at https://github.com/MICHAELCUY-lang/css4005-cloud-final/actions/runs/49850513394.
+This covers tests, Terraform validation/mock tests, gitleaks, image build, Trivy image and IaC checks.
+An earlier run failed because gitignore excluded the secrets module; the root-only ignore rule fixed it.
+The image tagged 4afc8bd074fd4b91bac8a28c3f0f20d2fd4389de was scanned and pushed to ECR.
+Deployment timed out because of the pod-network conflict. The user approved a dedicated runner,
+but registration could not proceed after the lab session revoked credentials.
+Deploy-on-main remains disabled until the runner and repository variables exist. Rollback is pending.
 
 ## 10. Security checks - findings table
 

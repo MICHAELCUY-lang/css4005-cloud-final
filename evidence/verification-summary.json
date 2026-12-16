@@ -1,0 +1,18 @@
+{
+  "local_pytest": {
+    "tests": 28,
+    "failures": 0,
+    "errors": 0
+  },
+  "terraform_mock_tests": {
+    "passed": 1
+  },
+  "github_ci": {
+    "url": "https://github.com/MICHAELCUY-lang/css4005-cloud-final/actions/runs/49850513394",
+    "commit": "7c2d70384f83a5e64abeedb010f248acb523eb39",
+    "conclusion": "success",
+    "deploy": "skipped"
+  },
+  "cloud_application_ready": false,
+  "blocker": "Learner Lab revoked credentials before CIDR correction could be applied"
+}

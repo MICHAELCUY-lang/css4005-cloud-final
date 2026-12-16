@@ -1,6 +1,7 @@
 """EC2 provisioning; credentials are fetched with LabInstanceProfile at runtime."""
 
 import base64
+import ipaddress
 import json
 import os
 import shutil
@@ -84,6 +85,7 @@ def cluster(config):
     if config["role"] == "agent":
         settings["server"] = f"https://{config['server_ip']}:6443"
     else:
+        settings.update(cluster_network(config["project"]["vpc_cidr"]))
         settings["secrets-encryption"] = True
         settings["write-kubeconfig-mode"] = "0600"
     write("/etc/rancher/k3s/config.yaml", yaml.safe_dump(settings))
@@ -108,6 +110,14 @@ json.dump({'apiVersion': 'credentialprovider.kubelet.k8s.io/v1', 'kind': 'Creden
     download("https://get.k3s.io", ROOT / "install-k3s.sh")
     run("sh", str(ROOT / "install-k3s.sh"), env={**os.environ, "INSTALL_K3S_VERSION": "v1.37.3+k3s1",
         "INSTALL_K3S_EXEC": config["role"]})
+
+
+def cluster_network(vpc_cidr):
+    ranges = {"cluster-cidr": "10.244.0.0/16", "service-cidr": "10.96.0.0/12"}
+    vpc = ipaddress.ip_network(vpc_cidr)
+    if any(vpc.overlaps(ipaddress.ip_network(cidr)) for cidr in ranges.values()):
+        raise ValueError("Kubernetes pod/service networks must not overlap the VPC")
+    return {**ranges, "cluster-dns": "10.96.0.10"}
 
 
 def sql_literal(value):
