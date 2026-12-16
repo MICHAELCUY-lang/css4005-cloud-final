@@ -1,0 +1,30 @@
+-- EXAMPLE least-privilege roles for PostgreSQL. Adapt it; don't run it blindly.
+-- Run as a superuser, e.g.:
+--   psql -h <db-host> -U postgres -d campus -v admin_pw="'...'" -v rw_pw="'...'" -v ro_pw="'...'" -f postgres_roles.sql
+-- Passwords come from your secret manager, never from this file.
+
+-- Enforce a password policy on the server too (PostgreSQL has no built-in
+-- length rule: use the passwordcheck module, or check before you set it).
+SET password_encryption = 'scram-sha-256';
+
+CREATE ROLE admin   LOGIN PASSWORD :admin_pw;
+CREATE ROLE app_rw  LOGIN PASSWORD :rw_pw   CONNECTION LIMIT 50;
+CREATE ROLE app_ro  LOGIN PASSWORD :ro_pw   CONNECTION LIMIT 10;
+
+REVOKE ALL ON DATABASE campus FROM PUBLIC;
+GRANT CONNECT ON DATABASE campus TO admin, app_rw, app_ro;
+
+-- PostgreSQL 15+ no longer lets PUBLIC create objects in "public".
+REVOKE CREATE ON SCHEMA public FROM PUBLIC;
+GRANT USAGE, CREATE ON SCHEMA public TO admin;
+GRANT USAGE ON SCHEMA public TO app_rw, app_ro;
+
+-- Initialize tables as admin, then deploy with AUTO_CREATE_SCHEMA=false.
+
+GRANT SELECT, INSERT, UPDATE, DELETE ON ALL TABLES IN SCHEMA public TO app_rw;
+GRANT USAGE, SELECT ON ALL SEQUENCES IN SCHEMA public TO app_rw;
+GRANT SELECT ON ALL TABLES IN SCHEMA public TO app_ro;
+
+ALTER DEFAULT PRIVILEGES FOR ROLE admin IN SCHEMA public GRANT SELECT ON TABLES TO app_ro;
+ALTER DEFAULT PRIVILEGES FOR ROLE admin IN SCHEMA public GRANT SELECT, INSERT, UPDATE, DELETE ON TABLES TO app_rw;
+ALTER DEFAULT PRIVILEGES FOR ROLE admin IN SCHEMA public GRANT USAGE, SELECT ON SEQUENCES TO app_rw;

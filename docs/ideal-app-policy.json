@@ -1,0 +1,38 @@
+{
+  "Version": "2012-10-17",
+  "Statement": [
+    {
+      "Sid": "ReadOnlyAppCredentials",
+      "Effect": "Allow",
+      "Action": ["ssm:GetParameter"],
+      "Resource": [
+        "arn:aws:ssm:us-east-1:ACCOUNT_ID:parameter/ci-bryan-final/app_rw",
+        "arn:aws:ssm:us-east-1:ACCOUNT_ID:parameter/ci-bryan-final/secret_key"
+      ]
+    },
+    {
+      "Sid": "AppAttachmentsOnly",
+      "Effect": "Allow",
+      "Action": ["s3:GetObject", "s3:PutObject"],
+      "Resource": "arn:aws:s3:::ci-bryan-final-ACCOUNT_ID-files/items/*"
+    },
+    {
+      "Sid": "CheckAppBucketAvailability",
+      "Effect": "Allow",
+      "Action": ["s3:ListBucket"],
+      "Resource": "arn:aws:s3:::ci-bryan-final-ACCOUNT_ID-files"
+    },
+    {
+      "Sid": "PullOwnRepository",
+      "Effect": "Allow",
+      "Action": ["ecr:BatchGetImage", "ecr:GetDownloadUrlForLayer", "ecr:BatchCheckLayerAvailability"],
+      "Resource": "arn:aws:ecr:us-east-1:ACCOUNT_ID:repository/ci-bryan-final-app"
+    },
+    {
+      "Sid": "RegistryAuthentication",
+      "Effect": "Allow",
+      "Action": "ecr:GetAuthorizationToken",
+      "Resource": "*"
+    }
+  ]
+}

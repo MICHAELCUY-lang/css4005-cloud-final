@@ -1,0 +1,24 @@
+#cloud-config
+package_update: true
+package_upgrade: true
+packages:
+  - python3-boto3
+  - python3-psycopg2
+  - curl
+  - unattended-upgrades
+write_files:
+  - path: /opt/cloud-final/bootstrap.py
+    permissions: '0700'
+    encoding: b64
+    content: ${bootstrap}
+  - path: /opt/cloud-final/backup.py
+    permissions: '0700'
+    encoding: b64
+    content: ${backup}
+  - path: /opt/cloud-final/config.json
+    permissions: '0600'
+    encoding: b64
+    content: ${config}
+runcmd:
+  - [systemctl, disable, --now, ssh]
+  - [python3, /opt/cloud-final/bootstrap.py]

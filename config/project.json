@@ -1,0 +1,18 @@
+{
+  "theme": "campus-library",
+  "resource_prefix": "ci-bryan-final",
+  "vpc_cidr": "10.42.0.0/16",
+  "traffic_pattern": "steady",
+  "rpo": "15 min",
+  "rto": "30 min",
+  "monthly_budget_usd": 15,
+  "db_engine": "postgresql",
+  "clickhouse_required": "no",
+  "cluster": "k3s-fixed-3-nodes",
+  "hpa_cpu_target": 60,
+  "password_min_length": 14,
+  "password_require_symbol": "yes",
+  "alert_cpu_pct": 70,
+  "alert_5xx_per_min": 10,
+  "backup_retention_days": 7
+}

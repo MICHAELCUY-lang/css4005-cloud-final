@@ -1,0 +1,18 @@
+{
+  "theme": null,
+  "resource_prefix": null,
+  "vpc_cidr": null,
+  "traffic_pattern": null,
+  "rpo": null,
+  "rto": null,
+  "monthly_budget_usd": null,
+  "db_engine": null,
+  "clickhouse_required": null,
+  "cluster": null,
+  "hpa_cpu_target": null,
+  "password_min_length": null,
+  "password_require_symbol": null,
+  "alert_cpu_pct": null,
+  "alert_5xx_per_min": null,
+  "backup_retention_days": null
+}
