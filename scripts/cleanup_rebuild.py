@@ -1,6 +1,7 @@
 """Remove only the disposable ci-bryan-rebuild environment after reviewing its destroy plan."""
 
 import json
+import os
 import subprocess
 import time
 from datetime import UTC, datetime
@@ -88,7 +89,9 @@ def main():
         "deleted_snapshots": len(snapshots),
         "main_project_untouched": True,
     }
-    Path("evidence/rebuild-cleanup.json").write_text(json.dumps(proof, indent=2), encoding="utf-8")
+    output = root / os.environ.get("CLOUD_REBUILD_CLEANUP_FILE", "evidence/rebuild-cleanup.json")
+    output.resolve().relative_to(root / "evidence")
+    output.write_text(json.dumps(proof, indent=2), encoding="utf-8")
     print("Disposable rebuild environment removed:", len(changes), "planned resources")
 
 

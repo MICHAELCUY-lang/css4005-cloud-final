@@ -60,7 +60,8 @@ def main():
         "empty_initial_state": True,
         "scope": "Separate full infrastructure build using the same source, changed prefix/CIDR, same Academy account",
     }
-    path = root / "evidence/rebuild.json"
+    path = root / os.environ.get("CLOUD_REBUILD_PROOF_FILE", "evidence/rebuild.json")
+    path.resolve().relative_to(root / "evidence")
 
     def tf(*args):
         with (target / (args[0] + ".log")).open("w", encoding="utf-8") as log:

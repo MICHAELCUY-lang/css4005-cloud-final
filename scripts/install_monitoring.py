@@ -57,6 +57,7 @@ try:
                    check=True, env=environment)
     subprocess.run(['helm','repo','update'],check=True,env=environment)
     subprocess.run(['helm','upgrade','--install','monitoring','prometheus-community/kube-prometheus-stack',
+        '--version','96.4.0',
         '--namespace','monitoring','--create-namespace','-f',str(path),'--wait','--timeout','12m'],check=True,env=environment)
     subprocess.run(['k3s','kubectl','apply','-f','-'],input=base64.b64decode({encoded_dashboard!r}).decode(),
                    text=True,check=True)

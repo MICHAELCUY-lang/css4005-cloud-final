@@ -75,6 +75,10 @@ def render(variant: dict, *, image: str, owner: str, bucket: str, db_host: str, 
                     "automountServiceAccountToken": False,
                     "serviceAccountName": "campus-app",
                     "terminationGracePeriodSeconds": 30,
+                    "tolerations": [
+                        {"key": key, "operator": "Exists", "effect": "NoExecute", "tolerationSeconds": 60}
+                        for key in ["node.kubernetes.io/not-ready", "node.kubernetes.io/unreachable"]
+                    ],
                     "securityContext": {
                         "runAsNonRoot": True,
                         "runAsUser": 10001,
@@ -86,10 +90,26 @@ def render(variant: dict, *, image: str, owner: str, bucket: str, db_host: str, 
                         {
                             "maxSkew": 1,
                             "topologyKey": "topology.kubernetes.io/zone",
-                            "whenUnsatisfiable": "ScheduleAnyway",
+                            "whenUnsatisfiable": "DoNotSchedule",
+                            "nodeTaintsPolicy": "Honor",
+                            "matchLabelKeys": ["pod-template-hash"],
                             "labelSelector": {"matchLabels": labels},
                         }
                     ],
+                    "affinity": {
+                        "podAntiAffinity": {
+                            "preferredDuringSchedulingIgnoredDuringExecution": [
+                                {
+                                    "weight": 100,
+                                    "podAffinityTerm": {
+                                        "topologyKey": "topology.kubernetes.io/zone",
+                                        "matchLabelKeys": ["pod-template-hash"],
+                                        "labelSelector": {"matchLabels": labels},
+                                    },
+                                }
+                            ]
+                        }
+                    },
                     "initContainers": [
                         {
                             "name": "prepare-secrets",
