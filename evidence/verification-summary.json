@@ -1,18 +1,66 @@
 {
   "local_pytest": {
     "tests": 28,
-    "failures": 0,
-    "errors": 0
+    "failures": 0
   },
   "terraform_mock_tests": {
     "passed": 1
   },
   "github_ci": {
-    "url": "https://github.com/MICHAELCUY-lang/css4005-cloud-final/actions/runs/49850513394",
-    "commit": "7c2d70384f83a5e64abeedb010f248acb523eb39",
+    "id": 49904272632,
+    "url": "https://github.com/MICHAELCUY-lang/css4005-cloud-final/actions/runs/49904272632",
+    "sha": "372ebbf4bddefbeb7ee936af21a80d040058967d",
+    "status": "completed",
     "conclusion": "success",
-    "deploy": "skipped"
+    "jobs": [
+      {
+        "name": "test",
+        "id": 153799613611,
+        "started_at": "2026-12-16T21:03:31Z",
+        "completed_at": "2026-12-16T21:04:12Z",
+        "status": "completed",
+        "conclusion": "success",
+        "failed_steps": []
+      },
+      {
+        "name": "secrets",
+        "id": 153799614409,
+        "started_at": "2026-12-16T21:03:31Z",
+        "completed_at": "2026-12-16T21:03:38Z",
+        "status": "completed",
+        "conclusion": "success",
+        "failed_steps": []
+      },
+      {
+        "name": "image",
+        "id": 153800136537,
+        "started_at": "2026-12-16T21:04:15Z",
+        "completed_at": "2026-12-16T21:05:18Z",
+        "status": "completed",
+        "conclusion": "success",
+        "failed_steps": []
+      },
+      {
+        "name": "deploy",
+        "id": 153800943494,
+        "started_at": "2026-12-16T21:05:20Z",
+        "completed_at": "2026-12-16T21:06:19Z",
+        "status": "completed",
+        "conclusion": "success",
+        "failed_steps": []
+      }
+    ]
   },
-  "cloud_application_ready": false,
-  "blocker": "Learner Lab revoked credentials before CIDR correction could be applied"
+  "cloud_application_ready": true,
+  "ready_evidence": "evidence/final-readiness.json",
+  "readiness_scope": "Verified at recorded timestamp; Lab sessions control VM runtime",
+  "last_release_observation": {
+    "requests": 1772,
+    "failures": 0,
+    "p95_ms": 640.0,
+    "samples": "evidence\\final-release-watch.csv",
+    "ci_run": 49904272632,
+    "sha": "372ebbf4bddefbeb7ee936af21a80d040058967d",
+    "scope": "Full six-minute observation around final release; all requests verified TLS with the exported public certificate"
+  }
 }

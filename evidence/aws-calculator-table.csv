@@ -1,0 +1,8 @@
+Service,Monthly USD,Assumptions,Region,Source
+Amazon EC2,30.37,"One t3.medium control plane, Linux, 730 hours",us-east-1,https://calculator.aws/#/estimate?id=7cda3b8b308b694be85f02be332f33e29b80e76e
+Amazon EC2,30.37,"Two t3.small agents, Linux, 730 hours",us-east-1,https://calculator.aws/#/estimate?id=7cda3b8b308b694be85f02be332f33e29b80e76e
+Amazon EC2,15.18,"Two t3.micro database VMs, Linux, 730 hours",us-east-1,https://calculator.aws/#/estimate?id=7cda3b8b308b694be85f02be332f33e29b80e76e
+Amazon EBS,7.36,92 GB aggregate gp3 capacity; seven physical volumes; snapshots excluded,us-east-1,https://calculator.aws/#/estimate?id=7cda3b8b308b694be85f02be332f33e29b80e76e
+Amazon VPC,43.80,One zonal NAT plus three public IPv4; Regional NAT form placeholders are undeployed,us-east-1,https://calculator.aws/#/estimate?id=7cda3b8b308b694be85f02be332f33e29b80e76e
+Elastic Load Balancing,22.27,"One ALB with illustrative 1 GB/hour processed, one LCU assumption",us-east-1,https://calculator.aws/#/estimate?id=7cda3b8b308b694be85f02be332f33e29b80e76e
+TOTAL,149.35,Excludes other variable charges and tax,us-east-1,https://calculator.aws/#/estimate?id=7cda3b8b308b694be85f02be332f33e29b80e76e

@@ -118,7 +118,7 @@ Push to main runs Ruff, 28 pytest cases, Terraform formatting/validation and one
 
 Run 49898236707 completed all four jobs successfully after a maintenance-interrupted attempt was rerun. URL: https://github.com/MICHAELCUY-lang/css4005-cloud-final/actions/runs/49898236707. `evidence/ci-success.json` records job timestamps and commit 5b02ca5c05145149a80e5289d5a8222c3360f85b.
 
-The initial release observation recorded **8 failures from 278 requests** in a 60-second interval covering rollout. A preStop endpoint-propagation delay was added afterward. The full 15-minute recording also spans maintenance and database drills and must not be cited as a release-only result. Subsequent release and rollback observations are recorded separately in the evidence index.
+The initial release observation recorded **8 failures from 278 requests** in a 60-second interval covering rollout. A preStop endpoint-propagation delay was added afterward. The first transition to that policy still recorded 7 failures from 281 requests while replacing pods without the policy. The following rollback/roll-forward observation recorded 0 failures from 1,022 requests. Finally, CI run **49904272632**, commit **372ebbf4bddefbeb7ee936af21a80d040058967d**, completed all jobs and the six-minute release observation recorded **0 failures from 1,772 requests**, p95 640 ms. These are finite observations, not a guarantee of zero downtime. The full earlier recording spans maintenance and database drills and must not be cited as release-only. See `evidence/ci-final.json`, `evidence/graceful-rollout-interval.json`, `evidence/rollback.json` and `evidence/final-release-watch.json`.
 
 ## 10. Security findings
 
@@ -142,7 +142,9 @@ Modules cover network, compute, storage, secrets and monitoring. Provider versio
 
 An Academy service policy denies GetBucketObjectLockConfiguration, called by the provider during bucket refresh. The implementation keeps the policy intact: a narrowly scoped helper handles bucket create/head/tag/delete-empty, while native Terraform resources manage encryption, versioning, public block, lifecycle and TLS-only policy. Ownership and project tags guard destructive helper actions. Non-empty buckets require explicit cleanup.
 
-A full clean destroy/apply timing remains unmeasured. Rebuilding all three k3s nodes while preserving the database demonstrated the cluster-repair path, but does not satisfy a separate full-environment rebuild measurement. `docs/RUNBOOK.md` gives the reproducible apply and teardown procedures.
+A full clean rebuild was attempted twice in a separate 10.43.0.0/16 VPC from empty Terraform state, with 105 planned creates. CloudTrail records Vocareum automation terminating disposable instances during apply. The second attempt also failed while all five original VMs were stopped; the exact lab policy is unverified. Therefore no successful full rebuild time is claimed. The two partial environments were removed by reviewed destroy plans (92 and 91 resources). Read-back found no remaining disposable VPC, volume, snapshot, EIP, active NAT, ALB or bucket. The original five VMs returned to running, all three Kubernetes nodes returned Ready, HTTPS readiness passed for DB and S3, and PostgreSQL streaming resumed on 17 December. See `evidence/rebuild.json`, `evidence/rebuild-cleanup-verification.json` and `evidence/final-readiness.json`.
+
+Rebuilding all three k3s nodes earlier while preserving the database demonstrated the cluster-repair path, but does not replace a successful full-environment rebuild. `docs/RUNBOOK.md` gives apply and teardown procedures. Resolving the Academy automation constraint is still required before claiming that rubric item.
 
 ## 12. Monitoring and logging
 
@@ -152,11 +154,17 @@ CloudWatch dashboards cover ALB requests/5xx/p95, VM CPU, host memory and databa
 
 The private kube-prometheus-stack installation is deployed, with Prometheus scraping app endpoints and node metrics and Grafana reporting database health OK. Kubernetes dashboards and the campus RED dashboard are installed. Grafana/Prometheus are not publicly exposed. This small monitoring deployment is itself not highly available.
 
-The controlled alarm test uses an additional registered target on closed port 18080. It exercises real health-check metrics and removes only the injected target afterward. Firing, resolution and action history are retained in `evidence/alarm-drill.json` and `evidence/cloud-operations.json` when collection completes.
+The controlled alarm test used an additional registered target on closed port 18080. It exercised real health-check metrics and removed only the injected target afterward. The alarm changed from OK to ALARM at 20:55:30 UTC and returned to OK at 20:58:30 UTC. CloudWatch recorded successful SNS actions for both transitions. No email delivery is claimed. Evidence: `evidence/alarm-drill.json` and `evidence/cloud-operations.json`.
+
+![Custom dashboard exported from actual CloudWatch datapoints, covering load, maintenance and drills](evidence/figures/cloudwatch-dashboard.png)
+
+This chart is an export of metric data, not a console screenshot. ALB target response time excludes client-side network/TLS latency and differs from the load generator's end-to-end timing. Replica heartbeat age includes the heartbeat interval and is not a direct measurement of WAL byte lag. Missing datapoints are not filled with zero.
 
 ## 13. High availability, Well-Architected and cost
 
-The zone-B drill stops agent B and the standby DB VM while the zone-A primary remains active. It simulates failure of workload VMs, not physical loss of all AWS AZ services. Observations and external requests are in `evidence/zone-b-drill.json` and `evidence/zone-b-availability.csv`. The server control plane and NAT remain in zone A, so the design cannot claim symmetric zone-failure tolerance.
+The zone-B drill stopped agent B and the standby DB VM while the zone-A primary remained active. It simulated failure of workload VMs, not physical loss of all AWS AZ services. The nine-minute request recording measured **25 failures from 2,532 requests**, p95 703 ms. Both VMs were restarted and the node returned Ready. Observations are in `evidence/zone-b-drill.json` and `evidence/zone-b-availability.csv`. Application pods were already on zone A at this drill's start, so it demonstrates continued service and ingress failure impact rather than app-pod migration from B. The control plane and NAT remain in zone A, so the design cannot claim symmetric zone-failure tolerance.
+
+A separate pod deletion test measured a new ready replacement in **11.688 seconds**, with **0 failures from 452 requests** during its 90-second availability recording. Evidence: `evidence/pod-heal.json` and `evidence/pod-heal-availability.csv`.
 
 | Pillar | Implementation and trade-off |
 |---|---|
@@ -167,7 +175,7 @@ The zone-B drill stops agent B and the standby DB VM while the zone-A primary re
 | Cost optimization | k3s avoids an EKS control-plane charge; one NAT, S3 gateway, short retention and teardown reduce cost |
 | Sustainability | Small DB VMs, demand-driven pod replicas and prompt shutdown/teardown reduce unused capacity |
 
-At published us-east-1 on-demand rates and 730 hours/month, the baseline is **USD 143.505/month**, before LCU usage, transfer, S3/ECR, logs, snapshots, surplus T3 CPU credits and tax. One illustrative ALB LCU adds USD 5.84/month. This estimate assumes no Free Tier discount and is reconstructed from published prices, not an exported Pricing Calculator quote. It exceeds the chosen USD 15 continuous-month target. Academy credit supports limited lab operation, not an unlimited free deployment.
+At published us-east-1 on-demand rates and 730 hours/month, the baseline is **USD 143.505/month**, before LCU usage, transfer, S3/ECR, logs, snapshots, surplus T3 CPU credits and tax. One illustrative ALB LCU adds USD 5.84/month. The [saved AWS Pricing Calculator scenario](https://calculator.aws/#/estimate?id=7cda3b8b308b694be85f02be332f33e29b80e76e) shows **USD 149.35/month** after per-service rounding and includes that illustrative LCU. It assumes 1 GB/hour processed by the ALB, not a prediction of actual traffic. The quote aggregates the 92 GB storage capacity; the physical deployment has seven volumes. The VPC form required Regional NAT inputs even for the zonal NAT estimate; those input placeholders are explicitly labelled as undeployed in its description. The quoted VPC subtotal is USD 43.80, matching one zonal NAT plus three IPv4 addresses; no extra regional NAT is deployed. Native Calculator downloads were not retrievable; the verified public share link and a local transcription of its UI table are supplied in evidence/aws-calculator.json and evidence/aws-calculator-table.csv. Both estimates assume no Free Tier discount and exceed the chosen USD 15 continuous-month target. Academy credit supports limited lab operation, not an unlimited free deployment.
 
 | Baseline component | USD/month |
 |---|---|
@@ -180,7 +188,7 @@ At published us-east-1 on-demand rates and 730 hours/month, the baseline is **US
 | 92 GiB gp3 | 7.360 |
 | Total before variable charges | 143.505 |
 
-The Academy page showed **USD 30.10 used of USD 50**, leaving USD 19.90, during this session. This is cumulative account credit use and cannot all be attributed to this project. `evidence/cost-estimate.json` records the scope and rates. Sources: [AWS EC2 rightsizing price examples](https://docs.aws.amazon.com/prescriptive-guidance/latest/optimize-costs-microsoft-workloads/right-size-selection.html), [VPC pricing](https://aws.amazon.com/vpc/pricing/), [ALB pricing](https://aws.amazon.com/elasticloadbalancing/pricing/) and [AWS gp3 pricing example](https://docs.aws.amazon.com/prescriptive-guidance/latest/optimize-costs-microsoft-workloads/ebs-migrate-gp2-gp3.html).
+On 16 December, the Academy page showed **USD 30.10 used of USD 50**, leaving USD 19.90. This is cumulative account credit use and cannot all be attributed to this project. `evidence/cost-estimate.json` records the scope and rates. Sources: [AWS EC2 rightsizing price examples](https://docs.aws.amazon.com/prescriptive-guidance/latest/optimize-costs-microsoft-workloads/right-size-selection.html), [VPC pricing](https://aws.amazon.com/vpc/pricing/), [ALB pricing](https://aws.amazon.com/elasticloadbalancing/pricing/) and [AWS gp3 pricing example](https://docs.aws.amazon.com/prescriptive-guidance/latest/optimize-costs-microsoft-workloads/ebs-migrate-gp2-gp3.html).
 
 Keep the deployment only for the required demonstration period. After grading, remove the dedicated runner, empty only project buckets/ECR, destroy Terraform resources and delete project backup snapshots. Verify no project ALB, NAT/EIP, VM, volume, image or bucket remains. Teardown has not been executed; the live environment is retained for defense. Record the required demo first if tearing down before defense.
 

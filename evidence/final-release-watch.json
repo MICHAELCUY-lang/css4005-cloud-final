@@ -1,0 +1,9 @@
+{
+  "requests": 1772,
+  "failures": 0,
+  "p95_ms": 640.0,
+  "samples": "evidence\\final-release-watch.csv",
+  "ci_run": 49904272632,
+  "sha": "372ebbf4bddefbeb7ee936af21a80d040058967d",
+  "scope": "Full six-minute observation around final release; all requests verified TLS with the exported public certificate"
+}

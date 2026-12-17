@@ -11,9 +11,9 @@ Deck presentasi tersimpan di Spaces pada percakapan ini. Ekspor sebagai PowerPoi
 3. Keamanan, 50 detik: bedakan security group, NACL, SQL role dan secret runtime. Jelaskan hasil penolakan akses dan URL kedaluwarsa.
 4. Load test/HPA, 60 detik: 17.478 request, 1 gagal, p95 969 ms, replika 2 ke 6 lalu kembali 2. Target generator 200 rps bukan throughput aktual.
 5. Pemulihan database, 60 detik: fencing, promote, ubah endpoint, readiness; RTO 49,578 detik. Nol kehilangan baris hanya hasil drill terkendali. Restore 0,474 detik menggunakan database kecil.
-6. CI/CD, 55 detik: tes, scan, ECR git SHA, SSM deploy, readiness. Jelaskan delapan kegagalan awal dan perbaikan preStop. Gunakan hasil ulang aktual pada indeks bukti.
+6. CI/CD, 55 detik: tes, scan, ECR git SHA, SSM deploy, readiness. Jelaskan 8/278 kegagalan awal dan preStop 10 detik. Pengamatan rilis terakhir: 0/1.772 selama enam menit; bukan jaminan nol downtime.
 7. Monitoring, 40 detik: request_id, metrik, delapan alarm, firing/resolving dan SNS tanpa subscriber manusia.
-8. Biaya dan batas HA, 50 detik: estimasi dasar USD 143,505/730 jam melampaui USD 15. Academy memakai kredit, sehingga teardown tetap diperlukan. Satu server kontrol/NAT membatasi toleransi zona A.
+8. Biaya dan batas HA, 50 detik: baseline USD 143,505/730 jam, Calculator USD 149,35 dengan ilustrasi 1 LCU. Keduanya melampaui USD 15. Academy memakai kredit. Satu server kontrol/NAT membatasi toleransi zona A.
 9. Penutup teknis, 20 detik: perbaikan CIDR, sizing, dan pemulihan terukur; sebutkan langkah produksi berikutnya.
 
 ## Pertanyaan yang harus bisa dijelaskan
@@ -43,6 +43,8 @@ Deck presentasi tersimpan di Spaces pada percakapan ini. Ekspor sebagai PowerPoi
 **Apa yang gagal jika zona A hilang?** Server kontrol dan NAT ada di A. Pod yang sudah berjalan mungkin masih melayani sebagian, tetapi penjadwalan dan egress terpengaruh. Drill zona B tidak membuktikan toleransi simetris.
 
 **Mengapa tidak gratis 24/7?** Kredit Academy menanggung pemakaian terbatas. Tarif resource tetap ada. Estimasi dasar melewati USD 15/bulan, sehingga masa operasi pendek dan teardown diperlukan.
+
+**Apakah full clean rebuild sudah lulus?** Belum. Dua percobaan dari state kosong menghasilkan rencana 105 create, tetapi CloudTrail mencatat automasi Vocareum menghentikan VM salinan. Percobaan kedua juga gagal ketika lima VM utama berhenti. Kebijakan tepatnya belum diketahui. Salinan dibersihkan, layanan utama kembali siap, dan tidak ada angka waktu sukses yang dibuat-buat.
 
 **Apa yang belum dibuktikan?** Full clean destroy/apply yang diukur, toleransi fisik seluruh AZ, email manusia, beban produksi besar, sertifikat publik, dan teardown akhir. Jelaskan batas ini dengan jujur.
 

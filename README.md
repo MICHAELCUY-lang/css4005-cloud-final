@@ -112,5 +112,7 @@ Konfigurasi mengikuti dokumentasi [k3s](https://docs.k3s.io/installation/configu
 AI digunakan untuk membantu implementasi dan pemeriksaan; pemilik proyek tetap perlu memahami
 setiap file sebelum presentasi dan ujian lisan.
 
-Hasil CI yang teramati: [run deployment lulus](https://github.com/MICHAELCUY-lang/css4005-cloud-final/actions/runs/49898236707).
+Hasil CI aplikasi yang teramati: [run deployment lulus](https://github.com/MICHAELCUY-lang/css4005-cloud-final/actions/runs/49904272632), SHA `372ebbf4bddefbeb7ee936af21a80d040058967d`. Revisi dokumentasi/bukti setelahnya tidak mengubah aplikasi yang telah diuji.
 Detail kondisi dan batas pengujian: [status proyek](docs/STATUS.md).
+
+Paket pengumpulan memuat laporan PDF, source, dan [indeks bukti](evidence/INDEX.md). Presentasi tersimpan di Spaces pada percakapan ini; ekspor PowerPoint dari panel presentasi. Panduan durasi dan tanya jawab ada di [DEFENSE.md](docs/DEFENSE.md).

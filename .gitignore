@@ -28,3 +28,4 @@ crash.log
 /secrets/
 .tools/
 tmp/
+/output/*.zip

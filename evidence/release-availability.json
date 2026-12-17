@@ -1,0 +1,6 @@
+{
+  "requests": 2907,
+  "failures": 3,
+  "p95_ms": 766.0,
+  "samples": "evidence\\release-availability.csv"
+}

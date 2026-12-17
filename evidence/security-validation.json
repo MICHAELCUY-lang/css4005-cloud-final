@@ -1,0 +1,21 @@
+{
+  "checked_at": "2026-12-17T16:53:40.571105+00:00",
+  "tool": "Gitleaks 8.24.3",
+  "native_archive_sha256": "3f1a35578631dbfe633cc5b49e6c906e55ff14a4bfd7336a10fb27fe33b6dcd2",
+  "staged_revision_scan": "passed, no findings",
+  "submission_directory_scan": {
+    "initial_findings": 1,
+    "reviewed_synthetic_fixture": "tests/test_app.py:98, password-policy test input, not a credential",
+    "exception_scope": "Exact generic-api-key fingerprint for this file and line in the extracted archive only",
+    "after_exact_exception": "passed, no other findings"
+  },
+  "local_validation": {
+    "pytest_passed": 28,
+    "ruff": "passed, 54 files formatted",
+    "terraform_validate": "passed",
+    "terraform_mock_tests_passed": 1
+  },
+  "ci_application_sha": "372ebbf4bddefbeb7ee936af21a80d040058967d",
+  "ci_run": 49904272632,
+  "scope": "Documentation, sanitized evidence and operational helper revision; deployed application remains the tested CI SHA."
+}

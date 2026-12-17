@@ -31,7 +31,7 @@ def main():
             **kwargs,
         )
         return [
-            {"at": d["Timestamp"].isoformat(), "value": d[stat]}
+            {"at": d["Timestamp"].isoformat(), "value": d["ExtendedStatistics"][stat] if stat == "p95" else d[stat]}
             for d in sorted(response["Datapoints"], key=lambda x: x["Timestamp"])
         ]
 

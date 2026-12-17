@@ -1,0 +1,43 @@
+{
+  "observed_date": "2026-12-17",
+  "source": "https://calculator.aws/#/estimate?id=7cda3b8b308b694be85f02be332f33e29b80e76e",
+  "monthly_usd": 149.35,
+  "upfront_usd": 0,
+  "annual_usd": 1792.2,
+  "includes_illustrative_one_lcu": true,
+  "method": "Saved public Calculator quote and UI table transcribed to local CSV; native download API timed out",
+  "storage_model": "92 GB aggregate capacity, equivalent base gp3 storage price to seven deployed volumes",
+  "vpc_form_caveat": "Regional NAT fields were required by form validation; they are labelled as undeployed. Verified VPC subtotal 43.80 USD equals one zonal NAT and three IPv4 addresses.",
+  "rows": [
+    {
+      "service": "Amazon EC2",
+      "monthly_usd": 30.37,
+      "assumptions": "One t3.medium control plane, Linux, 730 hours"
+    },
+    {
+      "service": "Amazon EC2",
+      "monthly_usd": 30.37,
+      "assumptions": "Two t3.small agents, Linux, 730 hours"
+    },
+    {
+      "service": "Amazon EC2",
+      "monthly_usd": 15.18,
+      "assumptions": "Two t3.micro database VMs, Linux, 730 hours"
+    },
+    {
+      "service": "Amazon EBS",
+      "monthly_usd": 7.36,
+      "assumptions": "92 GB aggregate gp3 capacity; seven physical volumes; snapshots excluded"
+    },
+    {
+      "service": "Amazon VPC",
+      "monthly_usd": 43.8,
+      "assumptions": "One zonal NAT plus three public IPv4; Regional NAT form placeholders are undeployed"
+    },
+    {
+      "service": "Elastic Load Balancing",
+      "monthly_usd": 22.27,
+      "assumptions": "One ALB with illustrative 1 GB/hour processed, one LCU assumption"
+    }
+  ]
+}

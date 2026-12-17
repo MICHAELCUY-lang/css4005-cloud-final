@@ -1,0 +1,178 @@
+{
+  "started_at": "2026-12-17T16:35:48.260500+00:00",
+  "prefix": "ci-bryan-rebuild",
+  "isolated_vpc": "10.43.0.0/16",
+  "empty_initial_state": true,
+  "scope": "Separate full infrastructure build using the same source, changed prefix/CIDR, same Academy account",
+  "planned_creates": 105,
+  "status": "blocked_by_lab_automation",
+  "clean_rebuild_passed": false,
+  "reason": "Vocareum terminated disposable instances during apply, including when original VMs were stopped. Exact lab policy unverified.",
+  "cloudtrail_termination_events": [
+    {
+      "event_time": "2026-12-17T16:38:59Z",
+      "actor": "arn:aws:sts::470415945184:assumed-role/vocareum/sys6929126",
+      "instances": [
+        {
+          "instanceId": "i-051f6c11332c9a849"
+        }
+      ]
+    },
+    {
+      "event_time": "2026-12-17T16:38:58Z",
+      "actor": "arn:aws:sts::470415945184:assumed-role/vocareum/sys6929126",
+      "instances": [
+        {
+          "instanceId": "i-051f6c11332c9a849"
+        }
+      ]
+    },
+    {
+      "event_time": "2026-12-17T16:38:57Z",
+      "actor": "arn:aws:sts::470415945184:assumed-role/vocareum/sys6929126",
+      "instances": [
+        {
+          "instanceId": "i-0f127c7b9adec9333"
+        }
+      ]
+    },
+    {
+      "event_time": "2026-12-17T16:38:57Z",
+      "actor": "arn:aws:sts::470415945184:assumed-role/vocareum/sys6929126",
+      "instances": [
+        {
+          "instanceId": "i-051f6c11332c9a849"
+        }
+      ]
+    },
+    {
+      "event_time": "2026-12-17T16:38:56Z",
+      "actor": "arn:aws:sts::470415945184:assumed-role/vocareum/sys6929126",
+      "instances": [
+        {
+          "instanceId": "i-051f6c11332c9a849"
+        }
+      ]
+    },
+    {
+      "event_time": "2026-12-17T16:38:56Z",
+      "actor": "arn:aws:sts::470415945184:assumed-role/vocareum/sys6929126",
+      "instances": [
+        {
+          "instanceId": "i-0f127c7b9adec9333"
+        }
+      ]
+    },
+    {
+      "event_time": "2026-12-17T16:38:55Z",
+      "actor": "arn:aws:sts::470415945184:assumed-role/vocareum/sys6929126",
+      "instances": [
+        {
+          "instanceId": "i-0f127c7b9adec9333"
+        }
+      ]
+    },
+    {
+      "event_time": "2026-12-17T16:38:55Z",
+      "actor": "arn:aws:sts::470415945184:assumed-role/vocareum/sys6929126",
+      "instances": [
+        {
+          "instanceId": "i-054c112e30e173ed4"
+        }
+      ]
+    },
+    {
+      "event_time": "2026-12-17T16:38:54Z",
+      "actor": "arn:aws:sts::470415945184:assumed-role/vocareum/sys6929126",
+      "instances": [
+        {
+          "instanceId": "i-0f127c7b9adec9333"
+        }
+      ]
+    },
+    {
+      "event_time": "2026-12-17T16:38:54Z",
+      "actor": "arn:aws:sts::470415945184:assumed-role/vocareum/sys6929126",
+      "instances": [
+        {
+          "instanceId": "i-054c112e30e173ed4"
+        }
+      ]
+    },
+    {
+      "event_time": "2026-12-17T16:38:53Z",
+      "actor": "arn:aws:sts::470415945184:assumed-role/vocareum/sys6929126",
+      "instances": [
+        {
+          "instanceId": "i-054c112e30e173ed4"
+        }
+      ]
+    },
+    {
+      "event_time": "2026-12-17T16:38:53Z",
+      "actor": "arn:aws:sts::470415945184:assumed-role/vocareum/sys6929126",
+      "instances": [
+        {
+          "instanceId": "i-0c28f75d12704c693"
+        }
+      ]
+    },
+    {
+      "event_time": "2026-12-17T16:38:52Z",
+      "actor": "arn:aws:sts::470415945184:assumed-role/vocareum/sys6929126",
+      "instances": [
+        {
+          "instanceId": "i-0c28f75d12704c693"
+        }
+      ]
+    },
+    {
+      "event_time": "2026-12-17T16:38:51Z",
+      "actor": "arn:aws:sts::470415945184:assumed-role/vocareum/sys6929126",
+      "instances": [
+        {
+          "instanceId": "i-0c28f75d12704c693"
+        }
+      ]
+    },
+    {
+      "event_time": "2026-12-16T21:10:41Z",
+      "actor": "arn:aws:sts::470415945184:assumed-role/vocareum/sys6929126",
+      "instances": [
+        {
+          "instanceId": "i-002d305f1fec86064"
+        }
+      ]
+    },
+    {
+      "event_time": "2026-12-16T21:10:39Z",
+      "actor": "arn:aws:sts::470415945184:assumed-role/vocareum/sys6929126",
+      "instances": [
+        {
+          "instanceId": "i-02b1e3d9ac3cd0b1f"
+        }
+      ]
+    },
+    {
+      "event_time": "2026-12-16T21:10:37Z",
+      "actor": "arn:aws:sts::470415945184:assumed-role/vocareum/sys6929126",
+      "instances": [
+        {
+          "instanceId": "i-0e840a69dcab0842a"
+        }
+      ]
+    },
+    {
+      "event_time": "2026-12-16T21:10:35Z",
+      "actor": "arn:aws:sts::470415945184:assumed-role/vocareum/sys6929126",
+      "instances": [
+        {
+          "instanceId": "i-0a5288f2923f6148f"
+        }
+      ]
+    }
+  ],
+  "cleanup_evidence": "rebuild-cleanup.json; rebuild-cleanup-verification.json",
+  "main_recovered_evidence": "final-readiness.json; cloud-configuration.json",
+  "event_scope": "Deduplicated Vocareum termination events matching disposable instance IDs from apply logs; other account events excluded."
+}

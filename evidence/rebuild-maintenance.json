@@ -1,0 +1,17 @@
+{
+  "started_at": "2026-12-17T16:35:14.839413+00:00",
+  "original_vm_ids": [
+    "i-061fd968d59d594a0",
+    "i-0aad3a7abb4273bb5",
+    "i-0aad7c0cab64602d5",
+    "i-0bb3739b5247a7d35",
+    "i-094768ee3367c5910"
+  ],
+  "reason": "Avoid simultaneous original and disposable VM capacity in Academy",
+  "originals_stopped_at": "2026-12-17T16:35:47.784606+00:00",
+  "originals_restart_requested_at": "2026-12-17T16:41:55.912428+00:00",
+  "terminated_disposable_vm_ids": [
+    "i-0d14432ca0c18a40b"
+  ],
+  "rebuild_exit_code": 1
+}

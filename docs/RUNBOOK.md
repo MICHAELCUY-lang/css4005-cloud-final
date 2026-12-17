@@ -87,17 +87,16 @@ Gunakan domain dan sertifikat terverifikasi jika ingin menghilangkan peringatan 
 5. Merge/push ke `main` akan build, scan, push ECR, deploy dan memeriksa readiness.
 
 Runner proyek sudah didaftarkan dengan persetujuan pengguna dan deployment main sudah aktif.
-Run 49898236707 berhasil sampai deployment. Periksa status runner setelah setiap sesi lab dimulai.
+Run 49904272632 berhasil sampai deployment. Periksa status runner setelah setiap sesi lab dimulai.
 
 ## 5. Bukti operasi
 
 - Upload lampiran; periksa respons redirect ke S3; uji URL segera dan setelah 60 detik.
 - Lakukan load test menggunakan `scripts/load_test.py` dan simpan output, metrik HPA serta grafik.
 - Rolling update: jalankan trafik terus-menerus saat release commit baru; hitung kegagalan.
-- Rollback: `sudo k3s kubectl -n ci-bryan-final rollout undo deployment/campus-app`,
-  lalu `rollout status` dan verifikasi `/info` serta data CRUD.
+- Rollback yang telah diuji: deploy ulang image immutable SHA lama yang sudah dipindai menggunakan renderer saat ini, lalu verifikasi `/info`, readiness dan CRUD. Pertahankan endpoint DB dan secret saat ini. `rollout undo` hanya alternatif; ConfigMap versi aplikasi tidak ikut kembali otomatis, sehingga nilainya harus diselaraskan agar `/info` tidak menampilkan versi yang keliru.
 - Bunuh satu pod; buktikan controller membuat penggantinya dan endpoint tetap melayani.
-- Drill zone B: hentikan agent B, amati pod berpindah ke zone A. Simpan waktu dan dampaknya.
+- Drill zone B: hentikan agent B dan standby DB, catat lokasi pod sebelum/sesudah dan dampaknya. Pada drill tercatat, app pod sudah berada di A; migrasi app pod dari B tidak terbukti.
   Jangan menyatakan semua kegagalan zone tertangani: server kontrol dan NAT ada di zone A.
 - PostgreSQL: tampilkan replikasi; buktikan `app_ro` ditolak untuk INSERT dan `app_rw` ditolak untuk CREATE TABLE.
 - Sebagai admin DB, coba password lemah dan simpan error yang sudah disanitasi.

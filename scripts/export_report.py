@@ -83,8 +83,10 @@ def main():
     styles["Heading1"].leading = 19
     styles["Heading1"].textColor = INK
     styles["Heading1"].spaceBefore = 16
+    styles["Heading1"].keepWithNext = True
     styles["Heading2"].fontSize = 11
     styles["Heading2"].textColor = INK
+    styles["Heading2"].keepWithNext = True
     story = []
     lines = Path("REPORT.md").read_text(encoding="utf-8").splitlines()
     index = 0
@@ -170,7 +172,8 @@ def main():
                 text = "&#8226; " + markup(text[2:])
             else:
                 text = markup(text)
-            story.append(Paragraph(text, styles["ReportBody"]))
+            body = Paragraph(text, styles["ReportBody"])
+            story.append(KeepTogether([body]) if text.startswith("Keep the deployment") else body)
         index += 1
 
     def footer(canvas, doc):

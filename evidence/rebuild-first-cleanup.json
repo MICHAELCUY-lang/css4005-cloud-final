@@ -1,0 +1,9 @@
+{
+  "checked_at": "2026-12-17T16:34:12.268125+00:00",
+  "prefix": "ci-bryan-rebuild",
+  "destroyed_resources": 92,
+  "destroy_seconds": 121.078,
+  "deleted_object_versions": 0,
+  "deleted_snapshots": 0,
+  "main_project_untouched": true
+}

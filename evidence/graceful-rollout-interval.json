@@ -1,0 +1,16 @@
+{
+  "ci_run": 49902095259,
+  "release_window_utc": [
+    "2026-12-16T20:54:40Z",
+    "2026-12-16T20:55:40Z"
+  ],
+  "requests": 281,
+  "failures": 7,
+  "explanation": "First transition to preStop still removed older pods without that lifecycle policy. Later rollback and roll-forward ran with preStop on all pods.",
+  "rollback_and_rollforward_observation": {
+    "start_utc": "2026-12-16T20:57:01Z",
+    "requests": 1022,
+    "failures": 0
+  },
+  "raw_samples": "evidence/graceful-rollout.csv"
+}
