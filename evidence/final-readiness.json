@@ -1,5 +1,5 @@
 {
-  "checked_at": "2026-12-17T16:48:50.526216+00:00",
+  "checked_at": "2026-12-17T18:10:39.894581+00:00",
   "tls_certificate_validated": true,
   "healthz": {
     "status": "ok"
@@ -14,9 +14,9 @@
   "info": {
     "app": "campus-library",
     "owner": "MICHAEL BRYAN MANDEY (S26078853)",
-    "version": "372ebbf4bddefbeb7ee936af21a80d040058967d",
-    "git_sha": "372ebbf4bddefbeb7ee936af21a80d040058967d",
-    "hostname": "campus-app-744f45d54c-tfqns",
+    "version": "0f23d3c9be3547842ea46318316456a64baf4bd3",
+    "git_sha": "0f23d3c9be3547842ea46318316456a64baf4bd3",
+    "hostname": "campus-app-57fdcb6694-zzkkr",
     "db_engine": "postgresql",
     "storage_backend": "s3",
     "analytics": false

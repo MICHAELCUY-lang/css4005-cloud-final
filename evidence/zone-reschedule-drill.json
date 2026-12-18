@@ -1,0 +1,253 @@
+{
+  "started_at": "2026-12-17T18:03:07.132372+00:00",
+  "prefix": "ci-bryan-final",
+  "scope": "All project workload VMs in zone B stopped; physical AWS zone services remain available",
+  "before": [
+    {
+      "name": "campus-app-7cc9f6d587-62hrs",
+      "uid": "4fa19f5e-e062-4b90-bf78-4d6b0a957d3b",
+      "node": "ip-10-42-10-11",
+      "deleting": false,
+      "ready": true
+    },
+    {
+      "name": "campus-app-7cc9f6d587-v5mdp",
+      "uid": "6da0576e-b58c-486f-abcc-33c6c365940a",
+      "node": "ip-10-42-11-10",
+      "deleting": false,
+      "ready": true
+    }
+  ],
+  "stopped_ids": [
+    "i-0aad3a7abb4273bb5",
+    "i-0bb3739b5247a7d35"
+  ],
+  "samples": [
+    {
+      "at": "2026-12-17T18:03:14.502648+00:00",
+      "elapsed_seconds": 7.359,
+      "pods": [
+        {
+          "name": "campus-app-7cc9f6d587-62hrs",
+          "uid": "4fa19f5e-e062-4b90-bf78-4d6b0a957d3b",
+          "node": "ip-10-42-10-11",
+          "deleting": false,
+          "ready": true
+        },
+        {
+          "name": "campus-app-7cc9f6d587-v5mdp",
+          "uid": "6da0576e-b58c-486f-abcc-33c6c365940a",
+          "node": "ip-10-42-11-10",
+          "deleting": false,
+          "ready": true
+        }
+      ]
+    },
+    {
+      "at": "2026-12-17T18:03:41.913673+00:00",
+      "elapsed_seconds": 34.765,
+      "pods": [
+        {
+          "name": "campus-app-7cc9f6d587-62hrs",
+          "uid": "4fa19f5e-e062-4b90-bf78-4d6b0a957d3b",
+          "node": "ip-10-42-10-11",
+          "deleting": false,
+          "ready": true
+        },
+        {
+          "name": "campus-app-7cc9f6d587-v5mdp",
+          "uid": "6da0576e-b58c-486f-abcc-33c6c365940a",
+          "node": "ip-10-42-11-10",
+          "deleting": false,
+          "ready": true
+        }
+      ]
+    },
+    {
+      "at": "2026-12-17T18:04:08.800157+00:00",
+      "elapsed_seconds": 61.656,
+      "pods": [
+        {
+          "name": "campus-app-7cc9f6d587-62hrs",
+          "uid": "4fa19f5e-e062-4b90-bf78-4d6b0a957d3b",
+          "node": "ip-10-42-10-11",
+          "deleting": false,
+          "ready": true
+        },
+        {
+          "name": "campus-app-7cc9f6d587-v5mdp",
+          "uid": "6da0576e-b58c-486f-abcc-33c6c365940a",
+          "node": "ip-10-42-11-10",
+          "deleting": false,
+          "ready": false
+        }
+      ]
+    },
+    {
+      "at": "2026-12-17T18:04:34.740843+00:00",
+      "elapsed_seconds": 87.594,
+      "pods": [
+        {
+          "name": "campus-app-7cc9f6d587-62hrs",
+          "uid": "4fa19f5e-e062-4b90-bf78-4d6b0a957d3b",
+          "node": "ip-10-42-10-11",
+          "deleting": false,
+          "ready": true
+        },
+        {
+          "name": "campus-app-7cc9f6d587-v5mdp",
+          "uid": "6da0576e-b58c-486f-abcc-33c6c365940a",
+          "node": "ip-10-42-11-10",
+          "deleting": false,
+          "ready": false
+        }
+      ]
+    },
+    {
+      "at": "2026-12-17T18:05:01.455405+00:00",
+      "elapsed_seconds": 114.312,
+      "pods": [
+        {
+          "name": "campus-app-7cc9f6d587-62hrs",
+          "uid": "4fa19f5e-e062-4b90-bf78-4d6b0a957d3b",
+          "node": "ip-10-42-10-11",
+          "deleting": false,
+          "ready": true
+        },
+        {
+          "name": "campus-app-7cc9f6d587-pfvbt",
+          "uid": "c5af2a21-0c05-41ad-b3f0-8cc91980ed5c",
+          "node": "ip-10-42-10-11",
+          "deleting": false,
+          "ready": false
+        },
+        {
+          "name": "campus-app-7cc9f6d587-v5mdp",
+          "uid": "6da0576e-b58c-486f-abcc-33c6c365940a",
+          "node": "ip-10-42-11-10",
+          "deleting": true,
+          "ready": false
+        }
+      ]
+    },
+    {
+      "at": "2026-12-17T18:05:28.103539+00:00",
+      "elapsed_seconds": 140.953,
+      "pods": [
+        {
+          "name": "campus-app-7cc9f6d587-62hrs",
+          "uid": "4fa19f5e-e062-4b90-bf78-4d6b0a957d3b",
+          "node": "ip-10-42-10-11",
+          "deleting": false,
+          "ready": true
+        },
+        {
+          "name": "campus-app-7cc9f6d587-pfvbt",
+          "uid": "c5af2a21-0c05-41ad-b3f0-8cc91980ed5c",
+          "node": "ip-10-42-10-11",
+          "deleting": false,
+          "ready": true
+        },
+        {
+          "name": "campus-app-7cc9f6d587-v5mdp",
+          "uid": "6da0576e-b58c-486f-abcc-33c6c365940a",
+          "node": "ip-10-42-11-10",
+          "deleting": true,
+          "ready": false
+        }
+      ]
+    },
+    {
+      "at": "2026-12-17T18:05:55.305305+00:00",
+      "elapsed_seconds": 168.156,
+      "pods": [
+        {
+          "name": "campus-app-7cc9f6d587-62hrs",
+          "uid": "4fa19f5e-e062-4b90-bf78-4d6b0a957d3b",
+          "node": "ip-10-42-10-11",
+          "deleting": false,
+          "ready": true
+        },
+        {
+          "name": "campus-app-7cc9f6d587-pfvbt",
+          "uid": "c5af2a21-0c05-41ad-b3f0-8cc91980ed5c",
+          "node": "ip-10-42-10-11",
+          "deleting": false,
+          "ready": true
+        },
+        {
+          "name": "campus-app-7cc9f6d587-v5mdp",
+          "uid": "6da0576e-b58c-486f-abcc-33c6c365940a",
+          "node": "ip-10-42-11-10",
+          "deleting": true,
+          "ready": false
+        }
+      ]
+    },
+    {
+      "at": "2026-12-17T18:06:25.156626+00:00",
+      "elapsed_seconds": 198.015,
+      "pods": [
+        {
+          "name": "campus-app-7cc9f6d587-62hrs",
+          "uid": "4fa19f5e-e062-4b90-bf78-4d6b0a957d3b",
+          "node": "ip-10-42-10-11",
+          "deleting": false,
+          "ready": true
+        },
+        {
+          "name": "campus-app-7cc9f6d587-pfvbt",
+          "uid": "c5af2a21-0c05-41ad-b3f0-8cc91980ed5c",
+          "node": "ip-10-42-10-11",
+          "deleting": false,
+          "ready": true
+        },
+        {
+          "name": "campus-app-7cc9f6d587-v5mdp",
+          "uid": "6da0576e-b58c-486f-abcc-33c6c365940a",
+          "node": "ip-10-42-11-10",
+          "deleting": true,
+          "ready": false
+        }
+      ]
+    }
+  ],
+  "stop_requested_at": "2026-12-17T18:03:07.852335+00:00",
+  "rescheduled_ready_seconds": 140.953,
+  "rescheduled_pods": [
+    {
+      "name": "campus-app-7cc9f6d587-62hrs",
+      "uid": "4fa19f5e-e062-4b90-bf78-4d6b0a957d3b",
+      "node": "ip-10-42-10-11",
+      "deleting": false,
+      "ready": true
+    },
+    {
+      "name": "campus-app-7cc9f6d587-pfvbt",
+      "uid": "c5af2a21-0c05-41ad-b3f0-8cc91980ed5c",
+      "node": "ip-10-42-10-11",
+      "deleting": false,
+      "ready": true
+    }
+  ],
+  "restart_requested_at": "2026-12-17T18:07:10.425792+00:00",
+  "after_recovery": [
+    {
+      "name": "campus-app-57fdcb6694-48fbf",
+      "uid": "b62d4a22-5cf9-4861-8970-5ec7625d30f8",
+      "node": "ip-10-42-11-10",
+      "deleting": false,
+      "ready": true
+    },
+    {
+      "name": "campus-app-57fdcb6694-zzkkr",
+      "uid": "8d395c4c-80db-4d80-9000-67ac2e76a697",
+      "node": "ip-10-42-10-11",
+      "deleting": false,
+      "ready": true
+    }
+  ],
+  "balanced_after_recovery": true,
+  "completed_at": "2026-12-17T18:08:02.923349+00:00",
+  "passed": true
+}

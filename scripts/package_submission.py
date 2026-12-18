@@ -10,7 +10,22 @@ def main():
     root = Path.cwd().resolve()
     target = root / "output/CSS4005-MICHAEL-BRYAN-MANDEY-S26078853.zip"
     directories = ["app", "config", "deploy", "docs", "evidence", "infra", "scripts", "tests", ".github"]
-    extensions = {".py", ".json", ".yaml", ".yml", ".toml", ".tf", ".tftpl", ".hcl", ".md", ".txt", ".csv", ".png"}
+    extensions = {
+        ".py",
+        ".json",
+        ".yaml",
+        ".yml",
+        ".toml",
+        ".tf",
+        ".tftpl",
+        ".hcl",
+        ".md",
+        ".txt",
+        ".csv",
+        ".png",
+        ".jpg",
+        ".jpeg",
+    }
     forbidden_parts = {".git", ".terraform", ".venv", "__pycache__", "raw", "secrets"}
     # infra/modules/secrets contains Terraform code, not runtime secret values.
     files = []

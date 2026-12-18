@@ -1,0 +1,6 @@
+{
+  "requests": 2296,
+  "failures": 55,
+  "p95_ms": 1656.0,
+  "samples": "evidence\\zone-reschedule-availability.csv"
+}

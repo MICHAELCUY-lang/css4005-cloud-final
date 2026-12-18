@@ -1,0 +1,23 @@
+{
+  "checked_at": "2026-12-17T17:54:58.182077+00:00",
+  "primary_id": "i-0aad7c0cab64602d5",
+  "row_count_and_checksum": "3|9314b5423c5f716f201e53cd78d25d21",
+  "logical_backup_service": "succeeded",
+  "snapshot_service": "succeeded",
+  "maintenance_applied": false,
+  "approval_status": "automatic_review_rejected_pending_explicit_live_vm_teardown_approval",
+  "preserved_resources": [
+    "primary database VM and disks",
+    "files bucket and every object",
+    "backup bucket and every object",
+    "VPC, subnets, NAT and ALB",
+    "ECR and SSM secrets"
+  ],
+  "planned_replaced_roles": [
+    "server",
+    "agent_a",
+    "agent_b",
+    "replica"
+  ],
+  "plan": "13 deletes: four replaceable VMs, three target attachments, five CPU alarms and one dashboard. Recreate those and restore runner/monitoring afterward."
+}

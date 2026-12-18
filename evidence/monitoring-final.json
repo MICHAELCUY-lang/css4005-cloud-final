@@ -1,0 +1,180 @@
+{
+  "checked_at": "2026-12-17T18:09:16.394876+00:00",
+  "grafana_health": {
+    "database": "ok",
+    "version": "13.4.0",
+    "commit": "e360c799eda31299e1a21c9c4054af28750ded35"
+  },
+  "dashboard": {
+    "uid": "campus-app",
+    "title": "campus-app",
+    "panels": [
+      "Requests per second by route",
+      "p95 latency (s)",
+      "5xx errors per second",
+      "Items in DB",
+      "DB up",
+      "HPA current and desired replicas",
+      "Application container restarts"
+    ]
+  },
+  "queries": {
+    "app_scrape": {
+      "status": "success",
+      "data": {
+        "resultType": "vector",
+        "result": [
+          {
+            "metric": {
+              "__name__": "up",
+              "instance": "10.244.1.29:9100",
+              "job": "campus-app"
+            },
+            "value": [
+              1797530956.397,
+              "1"
+            ]
+          },
+          {
+            "metric": {
+              "__name__": "up",
+              "instance": "10.244.2.43:9100",
+              "job": "campus-app"
+            },
+            "value": [
+              1797530956.397,
+              "1"
+            ]
+          },
+          {
+            "metric": {
+              "__name__": "up",
+              "instance": "10.244.2.45:8000",
+              "job": "campus-app"
+            },
+            "value": [
+              1797530956.397,
+              "1"
+            ]
+          },
+          {
+            "metric": {
+              "__name__": "up",
+              "instance": "10.244.1.38:8000",
+              "job": "campus-app"
+            },
+            "value": [
+              1797530956.397,
+              "1"
+            ]
+          }
+        ]
+      }
+    },
+    "app_requests": {
+      "status": "success",
+      "data": {
+        "resultType": "vector",
+        "result": [
+          {
+            "metric": {},
+            "value": [
+              1797530956.4,
+              "1.4864135555555553"
+            ]
+          }
+        ]
+      }
+    },
+    "app_p95": {
+      "status": "success",
+      "data": {
+        "resultType": "vector",
+        "result": [
+          {
+            "metric": {},
+            "value": [
+              1797530956.401,
+              "0.03392426472515085"
+            ]
+          }
+        ]
+      }
+    },
+    "ready_pods": {
+      "status": "success",
+      "data": {
+        "resultType": "vector",
+        "result": [
+          {
+            "metric": {},
+            "value": [
+              1797530956.404,
+              "2"
+            ]
+          }
+        ]
+      }
+    },
+    "hpa_current": {
+      "status": "success",
+      "data": {
+        "resultType": "vector",
+        "result": [
+          {
+            "metric": {},
+            "value": [
+              1797530956.406,
+              "2"
+            ]
+          }
+        ]
+      }
+    },
+    "hpa_desired": {
+      "status": "success",
+      "data": {
+        "resultType": "vector",
+        "result": [
+          {
+            "metric": {},
+            "value": [
+              1797530956.407,
+              "2"
+            ]
+          }
+        ]
+      }
+    },
+    "app_restarts": {
+      "status": "success",
+      "data": {
+        "resultType": "vector",
+        "result": [
+          {
+            "metric": {},
+            "value": [
+              1797530956.409,
+              "0"
+            ]
+          }
+        ]
+      }
+    },
+    "ready_nodes": {
+      "status": "success",
+      "data": {
+        "resultType": "vector",
+        "result": [
+          {
+            "metric": {},
+            "value": [
+              1797530956.411,
+              "3"
+            ]
+          }
+        ]
+      }
+    }
+  }
+}

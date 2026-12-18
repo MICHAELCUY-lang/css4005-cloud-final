@@ -1,0 +1,37 @@
+{
+  "ci_run": 50119783462,
+  "sha": "0f23d3c9be3547842ea46318316456a64baf4bd3",
+  "deploy_job": {
+    "started_at": "2026-12-17T17:58:09Z",
+    "completed_at": "2026-12-17T17:59:22Z"
+  },
+  "job_overlap_requests": {
+    "requests": 323,
+    "failures": 0,
+    "p95_ms": 1703.0
+  },
+  "deploy_start_through_watch_end": {
+    "requests": 1229,
+    "failures": 0,
+    "p95_ms": 921.0
+  },
+  "full_recording": {
+    "requests": 1611,
+    "failures": 2,
+    "p95_ms": 1594.0
+  },
+  "pre_deploy_connection_errors": [
+    {
+      "timestamp": "2026-12-17T17:57:39.285053+00:00",
+      "status": "0",
+      "latency_ms": "5453.0"
+    },
+    {
+      "timestamp": "2026-12-17T17:58:06.290016+00:00",
+      "status": "0",
+      "latency_ms": "5218.0"
+    }
+  ],
+  "method": "CSV timestamps are completion time; overlap includes inferred request start from latency. Job window encloses the actual rollout. Non-HTTP status 0 means client connection/timeout error, without enough detail to assign its cause.",
+  "samples": "evidence/zone-policy-release-watch.csv"
+}

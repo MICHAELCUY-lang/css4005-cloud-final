@@ -1,0 +1,9 @@
+{
+  "checked_at": "2026-12-17T17:59:27.915631+00:00",
+  "backend": "local NTFS within the student workspace",
+  "state_tracked_by_git": false,
+  "state_ignored_by_git": true,
+  "access_review": "Owner Bryan, SYSTEM and Administrators FullControl; CodexSandboxUsers read/execute for this local task. No Everyone or generic Users grant shown.",
+  "sensitive_state_contents_not_exported": true,
+  "limitations": "Local access control, not a remote locked team backend. Sensitive marking and gitignore do not encrypt state. Runtime snapshots/state/plans remain outside submission."
+}

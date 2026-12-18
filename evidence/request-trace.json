@@ -1,0 +1,26 @@
+{
+  "checked_at": "2026-12-17T18:07:05.832691+00:00",
+  "prefix": "ci-bryan-final",
+  "request_id": "defense-ebd38e23-c221-463c-a51a-a1ce49033884",
+  "request_http_status": 200,
+  "returned_request_id": "defense-ebd38e23-c221-463c-a51a-a1ce49033884",
+  "query": "fields @timestamp, @message | filter @message like /defense-ebd38e23-c221-463c-a51a-a1ce49033884/ | sort @timestamp asc",
+  "saved_query_template": "ci-bryan-final/trace-request",
+  "results": [
+    [
+      {
+        "field": "@timestamp",
+        "value": "2026-12-17 18:06:49.330"
+      },
+      {
+        "field": "@message",
+        "value": "2026-12-17T18:06:48.603283345Z stdout F {\"ts\": \"2026-12-17T18:06:48.602+00:00\", \"level\": \"INFO\", \"logger\": \"campus\", \"msg\": \"request\", \"request_id\": \"defense-ebd38e23-c221-463c-a51a-a1ce49033884\", \"method\": \"GET\", \"path\": \"/readyz\", \"status\": 200, \"duration_ms\": 12.4}"
+      },
+      {
+        "field": "@ptr",
+        "value": "hotstore:NDcwNDE1OTQ1MTg0Oi9jaS1icnlhbi1maW5hbC9hcHAfMTc5NzUzMDgxMx8xNzk3NTMwODEzNjAwHzQ2NTU1NzE5NTE4MzgxMTM2NDYfNR8xNzk3NTMwODA5MzMw"
+      }
+    ]
+  ],
+  "passed": true
+}

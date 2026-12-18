@@ -1,0 +1,45 @@
+{
+  "id": 50119783462,
+  "url": "https://github.com/MICHAELCUY-lang/css4005-cloud-final/actions/runs/50119783462",
+  "sha": "0f23d3c9be3547842ea46318316456a64baf4bd3",
+  "status": "completed",
+  "conclusion": "success",
+  "jobs": [
+    {
+      "name": "secrets",
+      "id": 154538564454,
+      "started_at": "2026-12-17T17:56:15Z",
+      "completed_at": "2026-12-17T17:56:21Z",
+      "status": "completed",
+      "conclusion": "success",
+      "failed_steps": []
+    },
+    {
+      "name": "test",
+      "id": 154538564943,
+      "started_at": "2026-12-17T17:56:15Z",
+      "completed_at": "2026-12-17T17:56:54Z",
+      "status": "completed",
+      "conclusion": "success",
+      "failed_steps": []
+    },
+    {
+      "name": "image",
+      "id": 154539047179,
+      "started_at": "2026-12-17T17:57:02Z",
+      "completed_at": "2026-12-17T17:58:08Z",
+      "status": "completed",
+      "conclusion": "success",
+      "failed_steps": []
+    },
+    {
+      "name": "deploy",
+      "id": 154539893629,
+      "started_at": "2026-12-17T17:58:09Z",
+      "completed_at": "2026-12-17T17:59:22Z",
+      "status": "completed",
+      "conclusion": "success",
+      "failed_steps": []
+    }
+  ]
+}

@@ -1,0 +1,32 @@
+{
+  "id": 50118084485,
+  "url": "https://github.com/MICHAELCUY-lang/css4005-cloud-final/actions/runs/50118084485",
+  "sha": "28b473daf5a0b8d35d542ba99876a45d2eb766c9",
+  "status": "completed",
+  "conclusion": "failure",
+  "purpose": "Controlled test failure on isolated codex/ci-gate-proof branch; main deployment unchanged",
+  "jobs": [
+    {
+      "name": "secrets",
+      "conclusion": "success",
+      "failed_steps": []
+    },
+    {
+      "name": "test",
+      "conclusion": "failure",
+      "failed_steps": [
+        "Run pytest -q"
+      ]
+    },
+    {
+      "name": "image",
+      "conclusion": "skipped",
+      "failed_steps": []
+    },
+    {
+      "name": "deploy",
+      "conclusion": "skipped",
+      "failed_steps": []
+    }
+  ]
+}

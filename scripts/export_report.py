@@ -39,31 +39,63 @@ def markup(text):
 
 
 def architecture():
-    drawing = Drawing(475, 255)
-    drawing.add(Rect(5, 5, 465, 210, fillColor=colors.HexColor("#f4f7f9"), strokeColor=INK))
-    drawing.add(String(15, 198, "VPC 10.42.0.0/16 | AWS Academy Learner Lab", fontSize=9, fillColor=INK))
-    for x, zone in [(15, "ZONE A"), (252, "ZONE B")]:
-        drawing.add(Rect(x, 20, 210, 160, fillColor=colors.white, strokeColor=colors.HexColor("#a4b5c1")))
-        drawing.add(String(x + 9, 165, zone, fontName="Helvetica-Bold", fontSize=8, fillColor=INK))
+    drawing = Drawing(475, 356)
+    drawing.add(Rect(5, 80, 465, 270, fillColor=colors.HexColor("#f4f7f9"), strokeColor=INK))
+    drawing.add(String(15, 337, "AWS Academy: VPC 10.42.0.0/16", fontSize=9, fillColor=INK))
+    for x, zone in [(15, "us-east-1a"), (248, "us-east-1b")]:
+        drawing.add(Rect(x, 95, 212, 200, fillColor=colors.white, strokeColor=colors.HexColor("#a4b5c1")))
+        drawing.add(String(x + 10, 280, zone, fontName="Helvetica-Bold", fontSize=8, fillColor=INK))
     boxes = [
-        (160, 225, 155, 25, "HTTPS Application Load Balancer"),
-        (26, 112, 188, 32, "k3s server + agent A | 10.42.10.0/24"),
-        (263, 112, 188, 32, "k3s agent B | 10.42.11.0/24"),
-        (26, 42, 188, 32, "PostgreSQL primary | 10.42.20.10"),
-        (263, 42, 188, 32, "PostgreSQL replica | 10.42.21.10"),
+        (150, 305, 175, 23, "HTTPS ALB across both public subnets"),
+        (25, 227, 192, 37, "Public 10.42.0.0/24\nALB + one NAT gateway"),
+        (258, 227, 192, 37, "Public 10.42.1.0/24\nALB"),
+        (25, 173, 192, 34, "App 10.42.10.0/24\nk3s server + agent A, Traefik"),
+        (258, 173, 192, 34, "App 10.42.11.0/24\nk3s agent B, Traefik"),
+        (25, 118, 192, 34, "DB 10.42.20.0/24\nPostgreSQL primary 10.42.20.10"),
+        (258, 118, 192, 34, "DB 10.42.21.0/24\nPostgreSQL replica 10.42.21.10"),
+        (5, 35, 110, 30, "Private S3\nattachments + backups"),
+        (124, 35, 110, 30, "ECR\nimmutable SHA images"),
+        (243, 35, 110, 30, "SSM\nSecureString + access"),
+        (362, 35, 108, 30, "CloudWatch\nmetrics, logs, alarms"),
+        (124, 0, 229, 23, "GitHub Actions: gates, ECR push, SSM deploy"),
     ]
-    for x, y, width, height, label in boxes:
-        drawing.add(Rect(x, y, width, height, fillColor=colors.HexColor("#e5edf3"), strokeColor=INK))
-        drawing.add(String(x + width / 2, y + height / 2 - 2, label, textAnchor="middle", fontSize=7.2, fillColor=INK))
     for x1, y1, x2, y2 in [
-        (200, 225, 120, 144),
-        (275, 225, 355, 144),
-        (120, 112, 120, 74),
-        (355, 112, 120, 74),
-        (214, 58, 263, 58),
+        (200, 305, 121, 264),
+        (275, 305, 354, 264),
+        (121, 227, 121, 207),
+        (354, 227, 354, 207),
+        (121, 173, 121, 152),
+        (354, 173, 121, 152),
+        (217, 135, 258, 135),
+        (60, 80, 60, 65),
+        (179, 80, 179, 65),
+        (298, 80, 298, 65),
+        (416, 80, 416, 65),
+        (179, 23, 179, 35),
+        (298, 23, 298, 35),
     ]:
         drawing.add(Line(x1, y1, x2, y2, strokeColor=INK, strokeWidth=1))
-    drawing.add(String(237, 83, "streaming replication", textAnchor="middle", fontSize=7, fillColor=INK))
+    for x, y, width, height, label in boxes:
+        drawing.add(Rect(x, y, width, height, fillColor=colors.HexColor("#e5edf3"), strokeColor=INK))
+        lines = label.split("\n")
+        for number, line in enumerate(lines):
+            baseline = y + height / 2 + (len(lines) - 1) * 4 - number * 9 - 2
+            drawing.add(String(x + width / 2, baseline, line, textAnchor="middle", fontSize=7.2, fillColor=INK))
+    drawing.add(
+        String(
+            237, 102, "Primary to replica: asynchronous WAL streaming", textAnchor="middle", fontSize=7, fillColor=INK
+        )
+    )
+    drawing.add(
+        String(
+            237,
+            84,
+            "Private egress: NAT in A; S3 uses a gateway endpoint",
+            textAnchor="middle",
+            fontSize=7,
+            fillColor=INK,
+        )
+    )
     return drawing
 
 
@@ -121,7 +153,7 @@ def main():
                     ]
                 )
             )
-            if rows[0][0].getPlainText() == "Pillar":
+            if rows[0][0].getPlainText() in {"Pillar", "Baseline component"}:
                 story.append(KeepTogether([table, Spacer(1, 8)]))
             else:
                 story.extend([table, Spacer(1, 8)])

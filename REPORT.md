@@ -1,6 +1,6 @@
 # CSS4005 Final Project Report
 
-**Operational implementation with measured evidence.** Campus Library runs on AWS Academy behind an HTTPS ALB. Tests below distinguish measured outcomes from design targets and untested scenarios. Configuration is a project selection requested by the student, not an instructor-issued personal variant.
+**Operational implementation with measured evidence.** Campus Library was deployed to AWS Academy behind an HTTPS ALB. Tests below distinguish measured outcomes from design targets and untested scenarios. The last operational verification was on 17 December 2026; later demonstrations require an active Learner Lab session. Configuration is a project selection requested by the student, not an instructor-issued personal variant.
 
 ## 0. Cover
 
@@ -11,26 +11,33 @@
 | Platform | AWS Academy Learner Lab, us-east-1 |
 | Availability zones | us-east-1a and us-east-1b |
 | Repository | https://github.com/MICHAELCUY-lang/css4005-cloud-final |
-| Report date | 17 December 2026, local time; operational evidence uses UTC |
-| Demo | Live deployment retained; no demo video recorded |
+| Endpoint, when lab is active | https://ci-bryan-final-alb-192347783.us-east-1.elb.amazonaws.com |
+| Report date | 18 December 2026; operational evidence uses UTC |
+| Last operational verification | 17 December 2026, 18:10 UTC |
+| Demo | Resources retained at last check; video omitted |
 
 ## 1. Variant applied
 
-The student chose to skip the missing personal variant. Values below are explicit project choices in `config/project.json`. An official variant may change assessment eligibility and must be reconciled if the instructor supplies one.
+The student chose to skip the missing personal variant. Values below are explicit project choices in `config/project.json`. The rubric caps the report at 12/20 when the official variant is ignored; these choices must be reconciled with the instructor's row to remove that assessment gap.
 
 | Field | Chosen value | Implementation / evidence |
 |---|---|---|
-| theme / prefix | campus-library / ci-bryan-final | /info and AWS tags |
+| theme | campus-library | APP_NAME in /info; config/project.json |
+| resource_prefix | ci-bryan-final | Resource names and Project tags |
 | VPC | 10.42.0.0/16 | Six subnets, two zones |
 | traffic | steady | Measured HTTPS load and HPA samples |
-| RPO / RTO | 15 min / 30 min | Controlled failover: 49.578 s, zero observed lost rows |
+| rpo | 15 min | Logical backup every 10 min; async streaming |
+| rto | 30 min | Restore 0.474 s; controlled failover 49.578 s |
 | monthly budget | USD 15 | Continuous deployment exceeds this target |
-| database | PostgreSQL, no ClickHouse | Separate primary and replica VMs |
+| db_engine | PostgreSQL | Separate primary and replica VMs |
+| clickhouse_required | no | Analytics disabled; /info |
 | cluster | k3s-fixed-3-nodes | One server, two agents |
 | HPA | CPU 60%, 2 to 6 replicas | Actual scale-up and scale-down recorded |
-| password | At least 14 characters, symbol required | credcheck and application configuration |
-| alerts | CPU 70%, target 5xx >10/min | CloudWatch alarms |
-| backup retention | 7 days | Object lifecycle and snapshot cleanup |
+| password_min_length | 14 | credcheck, app checker and CI password test |
+| password_require_symbol | yes | credcheck, app checker and CI password test |
+| alert_cpu_pct | 70 | Five EC2 CPU alarms, two 5-minute periods |
+| alert_5xx_per_min | 10 | ALB target 5xx alarm, two 1-minute periods |
+| backup_retention_days | 7 | Object lifecycle and snapshot cleanup |
 
 ## 2. Architecture
 
@@ -56,6 +63,21 @@ AWS operates facilities, hardware, virtualization and managed service infrastruc
 
 Only the ALB accepts internet 80/443. HTTP redirects to HTTPS. Security-group references permit ALB-to-node 80, cluster-private control/kubelet/overlay traffic, app-to-DB 5432 and DB replication 5432. Database NACLs add subnet filtering and ephemeral return ports. All five permanent VMs have private addresses only and use SSM instead of inbound SSH.
 
+| Rule | Source and destination | Protocol / port | Purpose |
+|---|---|---|---|
+| Public ingress | Internet to ALB SG | TCP 80, 443 | HTTP redirect and HTTPS |
+| Ingress path | ALB SG to app SG | TCP 80 | Traefik and readiness checks |
+| API | App SG to itself | TCP 6443 | Private Kubernetes API |
+| Kubelet | App SG to itself | TCP 10250 | Node and metrics control |
+| Host metrics | App SG to itself | TCP 9100 | Prometheus node exporter |
+| Overlay | App SG to itself | UDP 8472 | Flannel VXLAN |
+| SQL application | App SG to DB SG | TCP 5432 | SQL roles over private network |
+| Replication | DB SG to itself | TCP 5432 | Primary/standby traffic |
+| ALB egress | ALB SG to app SG | TCP 80 | Restricted backend forwarding |
+| Private egress | App and DB SG outbound | All | Updates, AWS APIs and private traffic; internet route uses NAT |
+
+There is no SSH ingress rule. The DB NACL allows inbound 5432 only from the four app/DB /24 subnets, plus TCP 1024–65535 return traffic. Outbound rules permit HTTP/HTTPS for updates, private 5432 and private ephemeral replies. Unmatched traffic is denied. The broad inbound ephemeral rule supports responses to outbound connections; SG state tracking still rejects unsolicited sessions. Exact rules are in `infra/modules/network/main.tf`.
+
 A temporary no-ingress VM in the public subnet attempted TCP 5432 to both database private IPs. Both attempts failed. The VM and its security group were removed afterward. Evidence: `evidence/public-db-isolation.json`. This verifies the tested source tier; it does not substitute for auditing every future network change.
 
 ## 4. Compute, Linux and Kubernetes
@@ -68,9 +90,13 @@ The first k3s pod range overlapped the VPC. Rebuilding the three cluster nodes w
 
 The app has two baseline replicas, requests of 100m CPU/128 MiB, limits of 500m/512 MiB, startup/liveness/readiness probes and a PDB with minAvailable 1. Readiness checks database and storage. Zone-spread preferences allow degraded operation when capacity fails. Traefik has two replicas with required zone anti-affinity and a rollout policy allowing one unavailable ingress replica. A pod preStop delay lets endpoint removal propagate before uvicorn shuts down.
 
+The latest scheduling policy groups spread calculations by `pod-template-hash`, preventing old rollout pods from distorting the new revision's zone balance. `DoNotSchedule` enforces maxSkew 1 among eligible zones, and `nodeTaintsPolicy: Honor` excludes failed, untolerated nodes so both replacements can use the surviving zone. Stateless app pods tolerate NotReady/Unreachable NoExecute taints for 60 seconds. The [Kubernetes topology-spread reference](https://kubernetes.io/docs/concepts/scheduling-eviction/topology-spread-constraints/) describes these selectors and eligibility rules. Real rollout and failure evidence, rather than configuration alone, checks the result.
+
 ## 5. Load balancing and autoscaling
 
 ALB health checks `/readyz` on private nodes. TLS uses a lab self-signed certificate imported into ACM. Automated tests validate the exported public certificate explicitly. Browsers require certificate trust handling. A production deployment needs a domain and trusted certificate.
+
+The selected fixed-three-node variant uses a capacity plan instead of a node autoscaler. Six app replicas request 600m CPU and 768 MiB in aggregate, with combined limits of 3 CPU and 3 GiB. The three nodes provide 6 vCPU and 8 GiB before OS/control-plane reservations. Grafana, Prometheus, ingress and node services also consume capacity; requests are scheduling reservations, while limits can overlap and cause contention. Keep two app replicas under steady load, let HPA target 60% CPU within 2–6, and add/re-size agents through Terraform before raising maxReplicas. CPU alarms at 70% and memory/pending-pod monitoring indicate when to reassess. Fixed node count remains three during HPA tests; no VM scale-out is claimed.
 
 The 180-second test used 64 concurrent workers with a target rate of 200 requests/second. The generator completed 17,478 requests, with 1 failure (0.0057%) and overall p95 latency 969 ms. The achieved throughput was below the configured target; client/network latency and concurrency constrain this closed-loop generator. This test does not establish sustained production capacity or an SLA.
 
@@ -120,6 +146,14 @@ Run 49898236707 completed all four jobs successfully after a maintenance-interru
 
 The initial release observation recorded **8 failures from 278 requests** in a 60-second interval covering rollout. A preStop endpoint-propagation delay was added afterward. The first transition to that policy still recorded 7 failures from 281 requests while replacing pods without the policy. The following rollback/roll-forward observation recorded 0 failures from 1,022 requests. Finally, CI run **49904272632**, commit **372ebbf4bddefbeb7ee936af21a80d040058967d**, completed all jobs and the six-minute release observation recorded **0 failures from 1,772 requests**, p95 640 ms. These are finite observations, not a guarantee of zero downtime. The full earlier recording spans maintenance and database drills and must not be cited as release-only. See `evidence/ci-final.json`, `evidence/graceful-rollout-interval.json`, `evidence/rollback.json` and `evidence/final-release-watch.json`.
 
+A controlled negative test on the isolated `codex/ci-gate-proof` branch demonstrates a blocked release. [Run 50118084485](https://github.com/MICHAELCUY-lang/css4005-cloud-final/actions/runs/50118084485) failed at pytest; image and deploy jobs were skipped while the secret scan passed. Its single intentionally failing test never entered main. This verifies the dependency gate rather than claiming a vulnerability was found. See `evidence/ci-blocked-release.json`.
+
+The latest application release is [run 50119783462](https://github.com/MICHAELCUY-lang/css4005-cloud-final/actions/runs/50119783462), SHA `0f23d3c9be3547842ea46318316456a64baf4bd3`. All four jobs passed. The 73-second deploy-job window encloses the rollout and overlaps **323 requests, 0 failures**. From deploy start through the end of the recording, **1,229 requests had 0 failures**, p95 921 ms. The entire six-minute recording contains 1,611 requests and two status-0 connection errors; both completed before deploy started, so their cause cannot be assigned to that rollout. See `evidence/ci-zone-policy.json` and `evidence/zone-policy-release-interval.json`.
+
+![ci-bryan-final: successful CI run 50119783462 with all four jobs passing](evidence/figures/ci-success.jpg)
+
+![ci-bryan-final: isolated negative test run 50118084485 blocks image and deployment](evidence/figures/ci-blocked.jpg)
+
 ## 10. Security findings
 
 | Check | Finding | Severity | Outcome |
@@ -146,6 +180,8 @@ A full clean rebuild was attempted twice in a separate 10.43.0.0/16 VPC from emp
 
 Rebuilding all three k3s nodes earlier while preserving the database demonstrated the cluster-repair path, but does not replace a successful full-environment rebuild. `docs/RUNBOOK.md` gives apply and teardown procedures. Resolving the Academy automation constraint is still required before claiming that rubric item.
 
+An alternative maintenance plan retains the original primary VM/data and both buckets while recreating the three app nodes and standby after the copy test. Its reviewed plan has 13 deletes: four replaceable VMs, three target attachments, five CPU alarms and one dashboard. A fresh logical backup and snapshot succeeded, and the original table checksum covers three rows. This live maintenance has **not** been executed; see `evidence/rebuild-maintenance-plan.json`. Local state is outside Git and the ZIP, with the reviewed NTFS access boundary recorded in `evidence/state-protection.json`.
+
 ## 12. Monitoring and logging
 
 CloudWatch centralizes app and PostgreSQL logs with seven-day retention. A real query returned JSON request events containing method, path, status, duration_ms and request_id. The saved request query supports tracing by a chosen ID. Host agents publish memory/disk metrics; database timers publish connections, disk usage and replication heartbeat lag.
@@ -156,6 +192,8 @@ The private kube-prometheus-stack installation is deployed, with Prometheus scra
 
 The controlled alarm test used an additional registered target on closed port 18080. It exercised real health-check metrics and removed only the injected target afterward. The alarm changed from OK to ALARM at 20:55:30 UTC and returned to OK at 20:58:30 UTC. CloudWatch recorded successful SNS actions for both transitions. No email delivery is claimed. Evidence: `evidence/alarm-drill.json` and `evidence/cloud-operations.json`.
 
+The final private Grafana API read-back verified seven campus dashboard panels, including app RED, DB status, HPA current/desired replicas and container restarts. Prometheus returned two ready app pods, three Ready nodes, HPA current/desired 2/2 and zero current app container restarts. A separate HTTPS request carrying a unique request_id returned 200 and was matched in centralized logs using the recorded query. See `evidence/monitoring-final.json` and `evidence/request-trace.json`; the query template remains managed by Terraform.
+
 ![Custom dashboard exported from actual CloudWatch datapoints, covering load, maintenance and drills](evidence/figures/cloudwatch-dashboard.png)
 
 This chart is an export of metric data, not a console screenshot. ALB target response time excludes client-side network/TLS latency and differs from the load generator's end-to-end timing. Replica heartbeat age includes the heartbeat interval and is not a direct measurement of WAL byte lag. Missing datapoints are not filled with zero.
@@ -164,16 +202,21 @@ This chart is an export of metric data, not a console screenshot. ALB target res
 
 The zone-B drill stopped agent B and the standby DB VM while the zone-A primary remained active. It simulated failure of workload VMs, not physical loss of all AWS AZ services. The nine-minute request recording measured **25 failures from 2,532 requests**, p95 703 ms. Both VMs were restarted and the node returned Ready. Observations are in `evidence/zone-b-drill.json` and `evidence/zone-b-availability.csv`. Application pods were already on zone A at this drill's start, so it demonstrates continued service and ingress failure impact rather than app-pod migration from B. The control plane and NAT remain in zone A, so the design cannot claim symmetric zone-failure tolerance.
 
+Two subsequent drills began with a real ready app pod in each zone. With the earlier eviction policy, its replacement became Ready in A after 388.765 seconds (55 failures from 2,296 requests). After the per-revision spread policy and 60-second eviction tolerations, the latest drill measured **140.953 seconds** to a ready replacement in A. Its six-minute recording contained **52 failures from 1,362 requests**, p95 2,344 ms. These figures include ingress health-check convergence and VM restart effects, so the drill does not demonstrate uninterrupted service. Both VMs were restarted, primary/standby streaming resumed and app replicas returned to one per zone. See `evidence/zone-reschedule-drill.json`, `evidence/zone-reschedule-availability.csv` and the preserved `evidence/zone-reschedule-initial.json`.
+
 A separate pod deletion test measured a new ready replacement in **11.688 seconds**, with **0 failures from 452 requests** during its 90-second availability recording. Evidence: `evidence/pod-heal.json` and `evidence/pod-heal-availability.csv`.
 
-| Pillar | Implementation and trade-off |
-|---|---|
-| Operational excellence | Terraform, guarded SSM commands, CI gates and recorded recovery procedures; full clean rebuild timing still needed |
-| Security | Private tiers, runtime secrets, restricted containers, encrypted disks/buckets, SQL denials and scans; lab IAM and certificate trust remain gaps |
-| Reliability | Pod replicas, two ingress zones, standby DB and tested restore/failover; one control plane/NAT and manual DB promotion limit HA |
-| Performance efficiency | Measured HPA 2 to 6 and back; server resized from observed contention; fixed agents cap scaling |
-| Cost optimization | k3s avoids an EKS control-plane charge; one NAT, S3 gateway, short retention and teardown reduce cost |
-| Sustainability | Small DB VMs, demand-driven pod replicas and prompt shutdown/teardown reduce unused capacity |
+**Operational excellence.** Terraform modules, guarded SSM commands and CI gates make changes repeatable. The runbook records restore, fencing and rollback steps, and the negative CI test shows a failed check blocks downstream jobs. Full clean rebuild timing remains unproven under the documented lab constraint; the maintenance alternative has been prepared rather than claimed as executed.
+
+**Security.** Private tiers, SG references, DB NACLs, encrypted disks/buckets and runtime secrets reduce exposure. Live denied SQL actions and the public-tier DB probe test the controls rather than relying only on configuration. Gitleaks and Trivy complement these checks. The broader LabInstanceProfile is an accepted lab exception with an ideal policy supplied; self-signed TLS still requires explicit trust handling.
+
+**Reliability.** Two app replicas, ingress in two zones, a streaming standby and actual restore/failover drills provide several recovery paths. The caught-up standby retained all three test rows during a 49.578-second failover. Zone-A control-plane/NAT loss remains unsupported, monitoring is not redundant, and asynchronous WAL delivery can lose outstanding writes. Application node failures therefore need separate evidence from database failover.
+
+**Performance efficiency.** The measured load test completed 17,478 requests, with HPA scaling from two to six pods and back. Observed memory contention justified a larger control-plane VM. The fixed-node capacity plan distinguishes pod scaling from VM scaling, and the new scheduling policy limits rollout imbalance. Production sizing would need longer runs and a generator that can sustain its target rate.
+
+**Cost optimization.** Applied choices include one NAT instead of two, an S3 gateway endpoint, small database VMs and short log/backup retention. Self-managed k3s avoids a separate EKS control-plane charge. These choices reduce expense but also reduce redundancy. The Calculator baseline still exceeds USD 15/month, so a short demonstration period and teardown after grading are necessary to limit Academy credit use.
+
+**Sustainability.** HPA scale-down removes idle app replicas, while small DB VMs and short retention reduce allocated capacity and stored data. Fixed VMs continue consuming resources after pods scale in, so lab shutdown and final teardown matter more than pod count alone. Reuse the same environment for rehearsals and retain sanitized evidence instead of keeping duplicate test environments running.
 
 At published us-east-1 on-demand rates and 730 hours/month, the baseline is **USD 143.505/month**, before LCU usage, transfer, S3/ECR, logs, snapshots, surplus T3 CPU credits and tax. One illustrative ALB LCU adds USD 5.84/month. The [saved AWS Pricing Calculator scenario](https://calculator.aws/#/estimate?id=7cda3b8b308b694be85f02be332f33e29b80e76e) shows **USD 149.35/month** after per-service rounding and includes that illustrative LCU. It assumes 1 GB/hour processed by the ALB, not a prediction of actual traffic. The quote aggregates the 92 GB storage capacity; the physical deployment has seven volumes. The VPC form required Regional NAT inputs even for the zonal NAT estimate; those input placeholders are explicitly labelled as undeployed in its description. The quoted VPC subtotal is USD 43.80, matching one zonal NAT plus three IPv4 addresses; no extra regional NAT is deployed. Native Calculator downloads were not retrievable; the verified public share link and a local transcription of its UI table are supplied in evidence/aws-calculator.json and evidence/aws-calculator-table.csv. Both estimates assume no Free Tier discount and exceed the chosen USD 15 continuous-month target. Academy credit supports limited lab operation, not an unlimited free deployment.
 

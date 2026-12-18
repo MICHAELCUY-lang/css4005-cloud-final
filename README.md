@@ -112,7 +112,7 @@ Konfigurasi mengikuti dokumentasi [k3s](https://docs.k3s.io/installation/configu
 AI digunakan untuk membantu implementasi dan pemeriksaan; pemilik proyek tetap perlu memahami
 setiap file sebelum presentasi dan ujian lisan.
 
-Hasil CI aplikasi yang teramati: [run deployment lulus](https://github.com/MICHAELCUY-lang/css4005-cloud-final/actions/runs/49904272632), SHA `372ebbf4bddefbeb7ee936af21a80d040058967d`. Revisi dokumentasi/bukti setelahnya tidak mengubah aplikasi yang telah diuji.
+Hasil CI aplikasi terbaru: [run deployment lulus](https://github.com/MICHAELCUY-lang/css4005-cloud-final/actions/runs/50119783462), SHA `0f23d3c9be3547842ea46318316456a64baf4bd3`. Interval job deploy mencatat 323 request tanpa kegagalan; dua error koneksi dalam rekaman penuh terjadi sebelum deploy dimulai. Revisi dokumentasi/bukti setelahnya tidak mengubah aplikasi yang telah diuji.
 Detail kondisi dan batas pengujian: [status proyek](docs/STATUS.md).
 
 Paket pengumpulan memuat laporan PDF, source, dan [indeks bukti](evidence/INDEX.md). Presentasi tersimpan di Spaces pada percakapan ini; ekspor PowerPoint dari panel presentasi. Panduan durasi dan tanya jawab ada di [DEFENSE.md](docs/DEFENSE.md).
